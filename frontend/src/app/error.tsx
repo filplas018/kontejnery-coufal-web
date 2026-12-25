@@ -3,6 +3,7 @@
 import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 
+import { BUTTON_BASE } from "@/components/ButtonLink";
 import { Container } from "@/components/Container";
 import { Hero } from "@/components/Hero";
 
@@ -19,7 +20,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <button
           type="button"
           onClick={reset}
-          className="rounded-full bg-brand-500 px-7 py-3 font-medium text-on-brand transition-colors hover:bg-brand-400"
+          className={`${BUTTON_BASE} bg-brand-500 text-on-brand hover:bg-brand-600`}
         >
           Zkusit znovu
         </button>

@@ -16,13 +16,13 @@ type Props = {
 export function LocationCard({ location, tone = "light", title, children }: Props) {
   const dark = tone === "dark";
   const muted = dark ? "text-white/70" : "text-ink/70";
-  const icon = `mt-0.5 size-5 shrink-0 ${dark ? "text-brand-500" : "text-brand-700"}`;
+  const icon = `mt-0.5 size-5 shrink-0 ${dark ? "text-brand-400" : "text-brand-700"}`;
   const link = `font-medium underline-offset-4 hover:underline ${dark ? "text-white" : "text-ink"}`;
   const address = [location.street, location.city].filter(Boolean).join(", ");
 
   return (
-    <div data-reveal className={`p-8 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}>
-      <h3 className="text-2xl font-semibold">{title ?? location.name}</h3>
+    <div data-reveal className={`border-t-4 border-brand-500 p-8 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}>
+      <h3 className="display-heading text-2xl">{title ?? location.name}</h3>
       <ul className="mt-6 grid gap-4">
         {address && (
           <li className="flex gap-3">

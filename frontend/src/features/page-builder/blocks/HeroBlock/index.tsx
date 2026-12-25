@@ -4,7 +4,7 @@ import type { BlockItems } from "@/lib/directus/pages";
 
 export function HeroBlock({ block }: { block: BlockItems["block_hero"] }) {
   return (
-    <Hero title={block.title} text={block.text} imageUrl={block.image} size={block.size ?? "page"}>
+    <Hero title={block.title} text={block.text} imageUrl={block.image} videoUrl={block.video} size={block.size ?? "page"}>
       {block.buttons?.map((button, index) => (
         // Na tmavém hero je obrysové tlačítko světlé
         <ButtonLink

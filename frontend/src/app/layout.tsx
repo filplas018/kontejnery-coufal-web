@@ -1,5 +1,7 @@
 import "./globals.css";
 
+import localFont from "next/font/local";
+
 import { ScrollEffects } from "@/components/ScrollEffects";
 import { SentryInit } from "@/components/SentryInit";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,6 +16,16 @@ import { getServices } from "@/lib/directus/services";
 import { getSiteSettings } from "@/lib/directus/settings";
 import { getRuntimeEnv } from "@/lib/runtime-env";
 import { buildBusiness } from "@/lib/structured-data";
+
+// Archivo (OFL, soubor v app/fonts, latinka s českou diakritikou) – variabilní tloušťka i šířka; nadpisy
+// používají rozšířený řez (font-stretch v globals.css). Next.js ho servíruje z vlastní domény.
+const archivo = localFont({
+  src: "./fonts/Archivo-Variable.woff2",
+  variable: "--font-archivo",
+  display: "swap",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
 
 // Animace při scrollu skrývají prvky jen s JavaScriptem a bez „omezit pohyb“ – třídu je nutné nastavit
 // před prvním vykreslením, jinak by obsah nejdřív blikl. Pojistka: když se sledování do 3 s nespustí
@@ -33,7 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     // suppressHydrationWarning: skript níže přidá <html> třídu reveal-ready ještě před hydratací
-    <html lang="cs" suppressHydrationWarning>
+    <html lang="cs" suppressHydrationWarning className={archivo.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOTSTRAP }} />
         {/* Firma pro vyhledávače: sídlo = první provozovna, jako kontakty v hlavičce */}

@@ -11,7 +11,7 @@ export function TextBlock({ block }: { block: BlockItems["block_text"] }) {
   const split = block.layout === "split";
   const heading = <SectionHeading eyebrow={block.eyebrow} title={block.title} tone={tone} />;
   const body = (
-    <div data-reveal className={`text-lg ${tone === "dark" ? "text-white/80 [&_a]:text-brand-500" : "text-ink/80"}`}>
+    <div data-reveal className={`text-lg ${tone === "dark" ? "prose-on-dark text-white/80" : "text-ink/80"}`}>
       {block.text && <Markdown content={block.text} />}
       {block.button_label && block.button_url && (
         <ButtonLink href={block.button_url} variant={tone === "dark" ? "outline-light" : "outline"} arrow className="mt-8">

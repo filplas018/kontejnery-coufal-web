@@ -4,6 +4,7 @@ import "lenis/dist/lenis.css";
 
 import { ReactLenis } from "lenis/react";
 
+import { useScrollMotion } from "./useScrollMotion";
 import { useScrollReveal } from "./useScrollReveal";
 
 // Plynulé scrollování (Lenis) a animace prvků při scrollu pro celý web.
@@ -14,5 +15,6 @@ import { useScrollReveal } from "./useScrollReveal";
 
 export function ScrollEffects() {
   useScrollReveal();
+  useScrollMotion();
   return <ReactLenis root options={{ anchors: true, stopInertiaOnNavigate: true }} />;
 }

@@ -1,7 +1,9 @@
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
+import { Wheel } from "@/components/Wheel";
 import { CookieSettingsButton } from "@/features/cookie-consent/CookieSettingsButton";
 import type { LocationItem } from "@/lib/directus/collections";
 import type { MenuLink } from "@/lib/directus/menu";
@@ -20,26 +22,50 @@ type Props = {
   cookieSettings: boolean;
 };
 
-const linkClass = "text-white/70 transition-colors hover:text-brand-500";
-const headingClass = "font-semibold text-white";
+const linkClass = "text-white/70 transition-colors hover:text-brand-400";
+const headingClass = "text-sm font-semibold tracking-[0.14em] text-white uppercase";
 
+// Tmavá patička s kolem v rohu: nahoře logo a velký telefon první provozovny, pod tím služby,
+// odkazy a adresy, dole povinné údaje.
 export function SiteFooter({ settings, services, locations, links, year, cookieSettings }: Props) {
+  const main = locations[0];
   return (
-    <footer className="bg-ink text-white">
+    <footer className="relative isolate overflow-hidden bg-ink text-white">
+      <Wheel corner="bottom-right" tone="dark" />
       <Container className="py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr]">
+        <div className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             {settings.logo_inverted ? (
-              <Image src={settings.logo_inverted} alt={settings.site_name} width={130} height={80} unoptimized className="h-20 w-auto" />
+              <Image src={settings.logo_inverted} alt={settings.site_name} width={209} height={48} unoptimized className="h-14 w-auto" />
             ) : (
-              <p className="text-3xl font-bold">{settings.site_name}</p>
+              <p className="display-heading text-4xl">{settings.site_name}</p>
             )}
-            {settings.tagline && (
-              <p className="mt-4 text-sm font-semibold tracking-wider text-brand-500 uppercase">{settings.tagline}</p>
-            )}
-            {settings.footer_text && <p className="mt-4 max-w-xs leading-relaxed text-white/60">{settings.footer_text}</p>}
+            {settings.footer_text && <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">{settings.footer_text}</p>}
           </div>
+          {main && (main.phone || main.email) && (
+            <div className="grid gap-3 lg:justify-items-end">
+              {main.phone && (
+                <a
+                  href={phoneHref(main.phone)}
+                  className="display-heading inline-flex items-center gap-4 text-3xl tabular-nums transition-colors hover:text-brand-400 sm:text-4xl"
+                >
+                  <span className="inline-flex size-12 items-center justify-center bg-brand-500 text-white">
+                    <Phone aria-hidden="true" className="size-6" />
+                  </span>
+                  {main.phone}
+                </a>
+              )}
+              {main.email && (
+                <a href={emailHref(main.email)} className={`inline-flex items-center gap-2 text-lg ${linkClass}`}>
+                  <Mail aria-hidden="true" className="size-5" />
+                  {main.email}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
 
+        <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr]">
           <nav aria-label="Služby">
             <p className={headingClass}>Služby</p>
             <ul className="mt-5 grid gap-2.5">
@@ -66,24 +92,35 @@ export function SiteFooter({ settings, services, locations, links, year, cookieS
             </ul>
           </nav>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="grid gap-8">
             {locations.map((location) => (
               <address key={location.id} className="not-italic">
                 <p className={headingClass}>{location.name}</p>
-                <p className="mt-4 leading-relaxed text-white/70">
+                <p className="mt-5 leading-relaxed text-white/70">
                   {location.street}
                   <br />
                   {location.city}
                 </p>
-                {location.phone && (
-                  <a href={phoneHref(location.phone)} className={`mt-2 block ${linkClass}`}>
-                    {location.phone}
+                {location.map_url && (
+                  <a
+                    href={location.map_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-2 inline-flex items-center gap-1 font-medium ${linkClass}`}
+                  >
+                    Ukázat na mapě
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
                   </a>
                 )}
-                {location.email && (
-                  <a href={emailHref(location.email)} className={`block ${linkClass}`}>
-                    {location.email}
-                  </a>
+                {location.opening_hours && location.opening_hours.length > 0 && (
+                  <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-sm">
+                    {location.opening_hours.map((row) => (
+                      <div key={row.days} className="contents">
+                        <dt className="text-white/55">{row.days}</dt>
+                        <dd className="text-white/85">{row.hours}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 )}
               </address>
             ))}

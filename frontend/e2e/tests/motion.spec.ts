@@ -21,10 +21,10 @@ test.describe("pohyb při scrollu", () => {
     const inquiry = page.locator("#formular");
     await expect(inquiry).not.toBeInViewport();
 
-    await page.getByRole("main").getByRole("link", { name: "Napsat zprávu" }).first().click();
+    await page.getByRole("main").getByRole("link", { name: "Poptat službu" }).first().click();
 
     await expect(inquiry).toBeInViewport();
-    await expect(inquiry.getByRole("heading", { name: "Napište nám" })).toBeInViewport();
+    await expect(inquiry.getByRole("heading", { name: "Poptejte službu" })).toBeInViewport();
   });
 
   test("s „omezit pohyb“ v systému se nic neskrývá ani neanimuje", async ({ page }) => {

@@ -4,14 +4,9 @@ import { adminToken, CMS_URL, dismissCookieBanner } from "../env";
 
 // Rate limit formuláře je 5 odeslání za minutu z jedné IP – tento soubor odesílá třikrát.
 // Stav 429 a směrování na e-mail provozovny pokrývají unit testy.
-// >>> backend
-// Odpověď 200 = backend zprávu uložil (e-mail do Mailpitu ověřují testy backendu).
-// <<< backend
-// >>> no-backend
 // Odpověď 200 = Mailpit zprávu přijal (bez toho route frontendu vrátí chybu).
-// <<< no-backend
 
-// ID provozovny vybrané v bloku Formulář na dané stránce (seed: obě stránky → Kancelář Praha)
+// ID provozovny vybrané v bloku Formulář na dané stránce (seed: obě stránky → Provozovna Včelákov)
 async function locationId(cms: APIRequestContext, name: string): Promise<number> {
   const response = await cms.get(`/items/locations?filter[name][_eq]=${encodeURIComponent(name)}&fields=id`);
   const { data } = (await response.json()) as { data: { id: number }[] };
@@ -62,7 +57,7 @@ test.describe("formuláře", () => {
         ignoreHTTPSErrors: true,
         extraHTTPHeaders: { Authorization: `Bearer ${adminToken()}` },
       });
-      const hq = await locationId(cms, "Kancelář Praha");
+      const hq = await locationId(cms, "Provozovna Včelákov");
       await cms.dispose();
       await openForm(page, path);
       await fillForm(page);

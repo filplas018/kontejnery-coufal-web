@@ -14,84 +14,84 @@
     "options": {
       "choices": [
         {
-          "text": "Žárovka (nápad)",
-          "value": "lightbulb"
+          "text": "Vanový kontejner",
+          "value": "skip-container"
         },
         {
-          "text": "Kufřík",
-          "value": "briefcase"
+          "text": "Abrollkontejner",
+          "value": "roll-off-container"
         },
         {
-          "text": "Konzultace (bubliny)",
-          "value": "messages-square"
+          "text": "Auto s kontejnerem",
+          "value": "container-truck"
         },
         {
-          "text": "Návrh (pero)",
-          "value": "pen-tool"
+          "text": "Minibagr",
+          "value": "excavator"
         },
         {
-          "text": "Kód",
-          "value": "code"
+          "text": "Kontejner (skříň)",
+          "value": "container"
         },
         {
-          "text": "Nářadí",
-          "value": "wrench"
+          "text": "Nákladní auto",
+          "value": "truck"
         },
         {
-          "text": "Nastavení",
-          "value": "settings"
+          "text": "Odpad a recyklace",
+          "value": "recycle"
         },
         {
-          "text": "Podpora (sluchátka)",
-          "value": "headset"
+          "text": "Koš",
+          "value": "trash-2"
         },
         {
-          "text": "Růst (graf)",
-          "value": "trending-up"
+          "text": "Lopata (zemní práce)",
+          "value": "shovel"
         },
         {
-          "text": "Lidé",
-          "value": "users"
+          "text": "Stavba (kužel)",
+          "value": "construction"
         },
         {
-          "text": "Štít (bezpečnost)",
-          "value": "shield-check"
+          "text": "Helma",
+          "value": "hard-hat"
         },
         {
-          "text": "Raketa",
-          "value": "rocket"
+          "text": "Sypký materiál (hromada)",
+          "value": "mountain"
         },
         {
-          "text": "Megafon",
-          "value": "megaphone"
+          "text": "Nábytek (stěhování)",
+          "value": "sofa"
         },
         {
-          "text": "Kalendář",
-          "value": "calendar-check"
+          "text": "Balík (převoz)",
+          "value": "package"
+        },
+        {
+          "text": "Vysokozdvižný vozík",
+          "value": "forklift"
+        },
+        {
+          "text": "Sklad",
+          "value": "warehouse"
         },
         {
           "text": "Dům",
           "value": "house"
         },
         {
-          "text": "Budova",
-          "value": "building-2"
+          "text": "Nářadí",
+          "value": "wrench"
         },
         {
-          "text": "Doprava",
-          "value": "truck"
+          "text": "Kalendář",
+          "value": "calendar-check"
         },
         {
-          "text": "Spolupráce",
-          "value": "handshake"
-        },
-        {
-          "text": "Vzdělávání",
-          "value": "graduation-cap"
-        },
-        {
-          "text": "Hvězdičky",
-          "value": "sparkles"
+          "text": "Štít (jistota)",
+          "value": "shield-check"
         }
       ]
     },

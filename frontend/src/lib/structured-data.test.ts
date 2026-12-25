@@ -135,7 +135,7 @@ describe("buildBusiness", () => {
       ),
     ).toEqual({
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": "https://example.cz/#firma",
       name: "Launchpad",
       description: "Služby pro malé firmy",
@@ -182,7 +182,7 @@ describe("buildBusiness", () => {
       ),
     ).toEqual({
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": "https://example.cz/#firma",
       name: "Launchpad",
       url: "https://example.cz/",
@@ -203,7 +203,7 @@ describe("buildBusiness", () => {
       ),
     ).toEqual({
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": "https://example.cz/#firma",
       name: "Launchpad",
       url: "https://example.cz/",

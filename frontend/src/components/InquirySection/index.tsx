@@ -2,6 +2,7 @@ import { Container } from "@/components/Container";
 import { INQUIRY_ANCHOR } from "@/components/InquirySection/anchor";
 import { LocationCard } from "@/components/LocationCard";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Wheel } from "@/components/Wheel";
 import { ContactForm } from "@/features/contact-form";
 import type { LocationItem } from "@/lib/directus/collections";
 import { getRuntimeEnv } from "@/lib/runtime-env";
@@ -22,7 +23,8 @@ export async function InquirySection({ anchor, eyebrow, title, text, location, p
   // Veřejný klíč Turnstile je runtime proměnná (stejný image pro všechna prostředí)
   const { TURNSTILE_SITE_KEY } = await getRuntimeEnv();
   return (
-    <section id={anchor || INQUIRY_ANCHOR} className="bg-surface py-24 md:py-32">
+    <section id={anchor || INQUIRY_ANCHOR} className="relative isolate overflow-hidden bg-surface py-24 md:py-32">
+      <Wheel corner="bottom-left" tone="light" />
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} text={text} align="center" />
         <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_22rem]">

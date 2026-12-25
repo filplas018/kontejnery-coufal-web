@@ -6,7 +6,7 @@ import type { BlockItems } from "@/lib/directus/pages";
 
 export function StatsBlock({ block }: { block: BlockItems["block_stats"] }) {
   return (
-    <Section>
+    <Section wheel="top-right">
       <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />

@@ -62,7 +62,7 @@ export type ContactItem = WithImageUrls<Pick<BlockContactsItem, (typeof CONTACT_
 type RawContact = Pick<BlockContactsItem, (typeof CONTACT_FIELDS)[number] | "sort">;
 
 export type BlockItems = {
-  block_hero: WithImageUrls<BlockHero, "image">;
+  block_hero: WithImageUrls<BlockHero, "image" | "video">;
   block_text: Omit<BlockText, "location"> & { location: LocationItem | null };
   block_stats: BlockStat;
   block_services: BlockService;
@@ -89,11 +89,11 @@ export type Page = Pick<RawPage, "id" | "title" | "permalink" | "seo_title" | "s
 type RawBlock = { id: number; collection: string | null; item: Record<string, unknown> | null };
 type RawPageWithBlocks = Omit<RawPage, "blocks" | "seo_image"> & { seo_image?: FileReference; blocks?: RawBlock[] };
 
-// Bloky s polem `image` (soubor → veřejná URL)
-const IMAGE_BLOCKS: Partial<Record<BlockCollection, true>> = {
-  block_hero: true,
-  block_image_text: true,
-  block_feature_band: true,
+// Bloky s poli souborů (fotka, video → veřejná URL)
+const FILE_FIELDS: Partial<Record<BlockCollection, readonly string[]>> = {
+  block_hero: ["image", "video"],
+  block_image_text: ["image"],
+  block_feature_band: ["image"],
 };
 
 function isBlockCollection(collection: string | null): collection is BlockCollection {
@@ -105,7 +105,8 @@ export function mapBlock(publicUrl: string, block: RawBlock): PageBlock | null {
   if (!isBlockCollection(block.collection) || !block.item) {
     return null;
   }
-  let item = IMAGE_BLOCKS[block.collection] ? withImageUrls(publicUrl, block.item, ["image"]) : block.item;
+  const fileFields = FILE_FIELDS[block.collection];
+  let item = fileFields ? withImageUrls(publicUrl, block.item, fileFields) : block.item;
   if (block.collection === "block_tiles") {
     const tiles = ((item.tiles ?? []) as RawTile[])
       .toSorted(bySort)
