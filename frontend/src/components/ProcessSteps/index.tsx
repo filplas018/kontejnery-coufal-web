@@ -5,9 +5,9 @@ type Props = {
   steps: { title: string; text: string }[];
 };
 
-// Postup (blok Postup): kroky za sebou spojené linkou, číslo v červeném čtverci. Na počítači v jedné
-// řadě (do 4 kroků) a pod nimi silnice, po které jede auto s kontejnerem podle toho, jak čtenář
-// scrolluje (truck-along v globals.css). Na mobilu pod sebou se svislou linkou, bez auta.
+// Postup (blok Postup): kroky za sebou spojené linkou, číslo v červeném čtverci – na počítači v jedné
+// řadě (do 4 kroků), na mobilu pod sebou se svislou linkou. Pod nimi silnice, po které jede auto
+// s kontejnerem podle toho, jak čtenář scrolluje (data-scroll-track, truck-along v globals.css).
 export function ProcessSteps({ steps }: Props) {
   const columns = Math.min(steps.length, 4);
   return (
@@ -32,9 +32,9 @@ export function ProcessSteps({ steps }: Props) {
           </li>
         ))}
       </ol>
-      <div aria-hidden="true" className="pointer-events-none relative mt-16 hidden h-14 lg:block">
+      <div aria-hidden="true" data-scroll-track className="pointer-events-none relative mt-16 h-14">
         <span className="absolute inset-x-0 bottom-3 border-t-2 border-dashed border-ink/15" />
-        <ContainerTruck strokeWidth={1.5} className="truck-along absolute bottom-0 left-0 size-14 text-ink" />
+        <ContainerTruck strokeWidth={1.5} className="truck-along absolute bottom-0 size-14 text-ink" />
       </div>
     </div>
   );

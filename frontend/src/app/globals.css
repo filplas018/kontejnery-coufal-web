@@ -40,7 +40,7 @@ body {
    Hranatý web bez zaoblení a stínů; místo nich motivy z kontejnerů a stavby:
    - kolo (components/Wheel): výřez kola v rohu sekce, při scrollu se otáčí,
    - auto s kontejnerem (components/ContainerIcons): přijede po silnici do pruhu Výzva, v Postupu jede
-     po lince mezi kroky podle scrollu,
+     po silnici pod kroky podle scrollu,
    - notch: zkosený pravý horní roh – karty a fotky služeb (rohy kontejnerových dílů),
    - corner-marks: červené rohy kolem fotky v bloku Fotka a text (rámeček jako u nákladového prostoru). */
 @utility notch {
@@ -181,24 +181,16 @@ body {
   }
 }
 
-/* Kolo v rohu sekce: jedna otáčka za celou délku stránky */
-@keyframes wheel-roll {
-  to {
-    rotate: 1turn;
-  }
+/* Pohyb podle scrollu: proměnné nastavuje components/ScrollEffects/useScrollMotion (jen s JavaScriptem
+   a bez „omezit pohyb“, jinak chybí a kola i auto stojí ve výchozí poloze).
+   Kolo v rohu sekce: jedna otáčka za celou délku stránky. */
+.wheel-roll {
+  rotate: calc(var(--page-progress, 0) * 1turn);
 }
 
-/* Auto v Postupu: zleva doprava po lince mezi kroky */
-@keyframes truck-along {
-  from {
-    left: 0;
-    translate: 0;
-  }
-
-  to {
-    left: 100%;
-    translate: -100%;
-  }
+/* Auto v Postupu jede zleva doprava po silnici (šířka auta size-14 = 3.5rem) */
+.truck-along {
+  left: calc(var(--track-progress, 0) * (100% - 3.5rem));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -230,20 +222,6 @@ body {
 
   .reveal-ready [data-reveal]:not([data-revealed]) .truck-on-reveal {
     transform: translate3d(-70vw, 0, 0);
-  }
-
-  /* Pohyb podle scrollu (scroll-driven animations); prohlížeč bez podpory ukáže kolo a auto v klidu */
-  @supports (animation-timeline: scroll()) {
-    .wheel-roll {
-      animation: wheel-roll linear both;
-      animation-timeline: scroll(root);
-    }
-
-    .truck-along {
-      animation: truck-along linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 55%;
-    }
   }
 }
 

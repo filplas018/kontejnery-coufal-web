@@ -22,11 +22,9 @@ type Props = {
   children: ReactNode;
 };
 
-// overflow-clip, ne overflow-hidden: hidden dělá ze sekce scroll kontejner a animace podle scrollu
-// uvnitř (auto v Postupu) by sledovala ji místo stránky
 export function Section({ background, id, narrow = false, wheel, children }: Props) {
   return (
-    <section id={id} className={`relative isolate overflow-clip py-20 md:py-28 ${BACKGROUNDS[background ?? "white"]}`}>
+    <section id={id} className={`relative isolate overflow-hidden py-20 md:py-28 ${BACKGROUNDS[background ?? "white"]}`}>
       {wheel && <Wheel corner={wheel} tone={background === "dark" ? "dark" : "light"} />}
       <Container className={narrow ? "max-w-4xl" : ""}>{children}</Container>
     </section>
