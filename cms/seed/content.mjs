@@ -1,41 +1,48 @@
-// Ukázkový obsah šablony (cms/seed/seed.mjs ho nahraje do prázdného Directusu). Firma „Launchpad“
-// je vymyšlená – nový web ze šablony tady přepíše texty, fotky v images/ a provozovny na své
-// (nebo obsah po prvním nahrání upraví v administraci; tento soubor se pak už nepoužije).
-// "@klíč" = obrázek cms/seed/images/<klíč>.(jpg|svg), seed ho nahraje a nahradí ID souboru.
+// Výchozí obsah webu Kontejnery Coufal (cms/seed/seed.mjs ho nahraje do prázdného Directusu). Po prvním
+// nahrání se obsah mění už jen v administraci; tento soubor se pak nepoužije.
+// "@klíč" = soubor cms/seed/images/<klíč>.(jpg|svg|mp4), seed ho nahraje a nahradí ID souboru.
 // "#locations:<název>" / "#pages:<adresa>" = ID už vytvořené provozovny / stránky (vazba M2O).
 // Kolekce se vytváří v pořadí tohoto souboru – odkazovaná kolekce musí být výš.
+//
+// Ceny jsou z dosavadního webu klienta (kontejnery-coufal.webnode.cz). Firma není plátce DPH (ARES).
 
-const HQ = "#locations:Kancelář Praha";
+const HQ = "#locations:Provozovna Včelákov";
+const PHONE = "+420 732 704 984";
+const EMAIL = "coufaljarda@centrum.cz";
 
 const LEGAL_TEXT =
-  "Launchpad s.r.o., Ukázková 1, 110 00 Praha 1 · IČ: 12345678 · DIČ: CZ12345678 · " +
-  "Zapsáno v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 000000.";
+  "Jaroslav Coufal, Včelákov 131, 539 57 Včelákov · IČO: 21433887 · Nejsme plátci DPH · " +
+  "Fyzická osoba podnikající podle živnostenského zákona, zapsaná v živnostenském rejstříku.";
 
 // Blok stránky: { collection: "block_…", item: { pole bloku } }
 const block = (collection, item) => ({ collection, item });
 
+const FORM_TEXT = "Napište, co potřebujete, kam a na kdy. Ozveme se a domluvíme cenu i termín.";
+
 export const singletons = {
   site_settings: {
-    site_name: "Launchpad",
-    tagline: "Ukázkový web ze šablony",
+    site_name: "Kontejnery Coufal",
+    tagline: "Kontejnery · zemní práce · doprava",
     logo: "@logo",
     logo_inverted: "@logo-inverted",
     seo_description:
-      "Konzultace, návrh, realizace a podpora pro malé firmy, organizace i jednotlivce. Ukázkový web šablony Launchpad.",
+      "Pronájem kontejnerů, odvoz odpadu, zemní práce, dovoz sypkých materiálů a stěhování. " +
+      "Jaroslav Coufal z Včelákova – Hlinecko, Skutečsko a Chrudimsko.",
     og_image: "@hero-home",
-    header_cta_label: "Napište nám",
+    header_cta_label: "Objednat kontejner",
     header_cta_url: "/kontakt#formular",
-    footer_text: "Pomáháme malým firmám a organizacím s projekty od prvního nápadu po dlouhodobou podporu.",
+    footer_text:
+      "Kontejnery, odvoz odpadu, zemní práce a doprava pro rodinné domy, zahrady i stavby. " +
+      "Jaroslav Coufal, Včelákov.",
     legal_text: LEGAL_TEXT,
     privacy_page: "#pages:/ochrana-osobnich-udaju",
-    service_cta_label: "Mám zájem",
+    service_cta_label: "Poptat službu",
     service_highlights_title: "Co zahrnuje",
-    service_other_eyebrow: "Další služby",
-    service_other_title: "Mohlo by se vám hodit",
-    service_form_eyebrow: "Co dál?",
-    service_form_title: "Napište nám",
-    service_form_text:
-      "Popište, co potřebujete – klidně jen pár vět. Ozveme se obvykle do druhého pracovního dne.",
+    service_other_eyebrow: null,
+    service_other_title: "Další služby",
+    service_form_eyebrow: null,
+    service_form_title: "Poptejte službu",
+    service_form_text: FORM_TEXT,
     service_form_location: HQ,
   },
 };
@@ -44,39 +51,18 @@ export const collections = {
   locations: [
     {
       sort: 1,
-      name: "Kancelář Praha",
-      street: "Ukázková 1",
-      city: "110 00 Praha 1",
-      map_url: "https://mapy.cz/zakladni?q=Praha",
-      phone: "+420 123 456 789",
-      email: "info@example.com",
-      opening_hours: [
-        { days: "Pondělí – pátek", hours: "9:00 – 17:00" },
-        { days: "Sobota – neděle", hours: "zavřeno" },
-      ],
-      note: "Schůzku mimo otevírací dobu rádi domluvíme.",
-      cta_title: "Chcete se potkat?",
-      cta_text: "Napište nám, co řešíte, a domluvíme schůzku v kanceláři nebo online.",
-      cta_label: "Napsat zprávu",
+      name: "Provozovna Včelákov",
+      street: "Včelákov 131",
+      city: "539 57 Včelákov",
+      map_url: "https://mapy.cz/zakladni?q=Vcelakov%20131",
+      phone: PHONE,
+      email: EMAIL,
+      opening_hours: [{ days: "Pondělí – sobota", hours: "po telefonické domluvě" }],
+      note: "Kontejnery i techniku přivezeme k vám – na provozovnu není potřeba jezdit.",
+      cta_title: "Potřebujete kontejner?",
+      cta_text: "Napište, kam a na kdy ho chcete a co v něm pojede.",
+      cta_label: "Napsat poptávku",
       cta_url: "/kontakt#formular",
-    },
-    {
-      sort: 2,
-      name: "Pobočka Brno",
-      street: "Vzorová 2",
-      city: "602 00 Brno",
-      map_url: "https://mapy.cz/zakladni?q=Brno",
-      phone: "+420 987 654 321",
-      email: "brno@example.com",
-      opening_hours: [
-        { days: "Pondělí – čtvrtek", hours: "9:00 – 16:00" },
-        { days: "Pátek", hours: "po domluvě" },
-      ],
-      note: null,
-      cta_title: null,
-      cta_text: null,
-      cta_label: null,
-      cta_url: null,
     },
   ],
 
@@ -84,80 +70,183 @@ export const collections = {
     {
       sort: 1,
       status: "published",
-      title: "Konzultace",
-      slug: "konzultace",
-      icon: "messages-square",
-      summary: "Projdeme s vámi cíle, možnosti a rozpočet a navrhneme, kudy se vydat.",
-      image: "@service-consulting",
-      intro: "Dobrý projekt začíná dobrou otázkou. Na konzultaci zjistíme, co opravdu potřebujete.",
+      title: "Pronájem kontejnerů",
+      slug: "kontejnery",
+      icon: "container",
+      summary:
+        "Kontejner přistavíme k domu, na zahradu nebo na stavbu a plný odvezeme. Přistavení 300 Kč, pronájem 100 Kč za den.",
+      image: "@service-containers",
+      intro:
+        "Kontejner na suť, zeminu, zeleň nebo objemný odpad přivezeme, kam potřebujete, a odvezeme, až bude plný.",
       content: [
-        "## Jak konzultace probíhá",
+        "## Jak to funguje",
         "",
-        "Sejdeme se v kanceláři nebo online. Probereme, co vás trápí, co už máte a čeho chcete dosáhnout. " +
-          "Do týdne dostanete shrnutí s doporučeným postupem a odhadem ceny.",
+        "Zavoláte a řeknete, co budete vyhazovat a kam kontejner postavit. Domluvíme termín a velikost " +
+          "kontejneru podle druhu a množství odpadu. Kontejner složíme, kam se domluvíme, a plný naložíme " +
+          "a odvezeme k likvidaci.",
         "",
-        "## Pro koho je",
+        "## Co do kontejneru patří",
         "",
-        "- pro firmy, které stojí před větší změnou",
-        "- pro organizace, které potřebují nezávislý pohled",
-        "- pro každého, kdo neví, kde začít",
+        "- stavební suť – cihly, beton, omítky, obklady",
+        "- zemina a kamení",
+        "- zeleň ze zahrady – větve, tráva, listí",
+        "- objemný odpad z vyklízení – nábytek, koberce",
+        "",
+        "## Co do něj nepatří",
+        "",
+        "Nebezpečný odpad: eternit, barvy a ředidla, oleje, pneumatiky a elektrospotřebiče. Ty patří do " +
+          "sběrného dvora.",
       ].join("\n"),
-      highlights: [{ text: "Úvodní schůzka zdarma" }, { text: "Písemné shrnutí a doporučení" }, { text: "Odhad ceny a termínů" }],
-      seo_description: "Konzultace projektu: cíle, možnosti, rozpočet a doporučený postup.",
+      highlights: [
+        { text: "Přistavení 300 Kč" },
+        { text: "Pronájem 100 Kč za den" },
+        { text: "Odvoz a likvidace odpadu" },
+        { text: "Konečné ceny – nejsme plátci DPH" },
+      ],
+      seo_description:
+        "Pronájem kontejnerů na suť, zeminu, zeleň a objemný odpad – Hlinecko, Skutečsko a Chrudimsko. " +
+        "Přistavení 300 Kč, pronájem 100 Kč za den.",
     },
     {
       sort: 2,
       status: "published",
-      title: "Návrh",
-      slug: "navrh",
-      icon: "pen-tool",
-      summary: "Z nápadu uděláme konkrétní plán – s náčrty, rozpočtem a harmonogramem.",
-      image: "@service-design",
-      intro: "Návrh převede nápad do podoby, kterou můžete ukázat, ocenit a schválit.",
+      title: "Odvoz a likvidace odpadu",
+      slug: "odvoz-odpadu",
+      icon: "recycle",
+      summary:
+        "Odvezeme stavební suť, zeminu, zeleň i objemný odpad a předáme je do zařízení, které je smí převzít.",
+      image: "@service-waste",
+      intro: "Odpad z rekonstrukce, stavby nebo vyklízení odvezeme a předáme k využití nebo likvidaci.",
       content: [
-        "## Co dostanete",
+        "## Co odvezeme",
         "",
-        "Přehledný návrh řešení s náčrty, rozdělením do etap a cenou za každou z nich. " +
-          "Víte přesně, co vás čeká, ještě než se začne pracovat.",
+        "Stavební suť, zeminu a kamení, zeleň ze zahrad a objemný odpad z vyklízení. Nebezpečný odpad – eternit, " +
+          "chemikálie, oleje a pneumatiky – neodvážíme.",
+        "",
+        "## Kolik to stojí",
+        "",
+        "Likvidace začíná na 1 500 Kč. Cena záleží na druhu a množství odpadu – řekneme ji předem, jakmile víme, " +
+          "co pojede.",
       ].join("\n"),
-      highlights: [{ text: "Náčrty a varianty řešení" }, { text: "Rozpočet po etapách" }, { text: "Harmonogram" }],
-      seo_description: "Návrh řešení s náčrty, rozpočtem a harmonogramem.",
+      highlights: [
+        { text: "Suť, zemina, zeleň i objemný odpad" },
+        { text: "Předání do zařízení, které odpad smí převzít" },
+        { text: "Likvidace od 1 500 Kč" },
+      ],
+      seo_description: "Odvoz a likvidace stavební suti, zeminy, zeleně a objemného odpadu. Likvidace od 1 500 Kč.",
     },
     {
       sort: 3,
       status: "published",
-      title: "Realizace",
-      slug: "realizace",
-      icon: "rocket",
-      summary: "Schválený návrh dotáhneme do konce – v domluveném termínu a rozpočtu.",
-      image: "@service-implementation",
-      intro: "Realizaci vede jeden člověk, který o projektu ví všechno a průběžně vás informuje.",
+      title: "Zemní práce",
+      slug: "zemni-prace",
+      icon: "shovel",
+      summary:
+        "Výkopy pro základy, přípojky a jímky, terénní úpravy. Bagrem 2 t nebo 4 t, kam se stroj nevejde, kopeme ručně.",
+      image: "@service-earthworks",
+      intro: "Malé bagry projedou i na zahradu nebo mezi domy. Výkopek rovnou naložíme a odvezeme.",
       content: [
-        "## Bez překvapení",
+        "## Co vykopeme",
         "",
-        "Pracujeme po etapách. Po každé etapě uvidíte výsledek a rozhodnete, jestli pokračovat. " +
-          "Změny řešíme hned, ne až na konci.",
+        "- základy domů, garáží a plotů",
+        "- přípojky vody, kanalizace a elektřiny",
+        "- jímky, šachty a drenáže",
+        "- terénní úpravy a srovnání pozemku",
+        "",
+        "## Ruční výkopy",
+        "",
+        "Tam, kde se bagr nevejde nebo kde v zemi vedou sítě, kopeme ručně.",
+        "",
+        "## Odvoz výkopku",
+        "",
+        "Zeminu naložíme na nákladní auto nebo do kontejneru a odvezeme. Nemusíte shánět dalšího dopravce.",
       ].join("\n"),
-      highlights: [{ text: "Jeden kontakt po celou dobu" }, { text: "Předání po etapách" }, { text: "Dokumentace k výsledku" }],
-      seo_description: "Realizace projektu po etapách, v termínu a rozpočtu.",
+      highlights: [
+        { text: "Bagry 2 t a 4 t" },
+        { text: "Ruční výkopy od 500 Kč" },
+        { text: "Strojní výkopy od 1 500 Kč" },
+        { text: "Odvoz výkopku" },
+      ],
+      seo_description:
+        "Zemní práce bagrem 2 t a 4 t i ručně: výkopy základů, přípojek a jímek, terénní úpravy, odvoz výkopku.",
     },
     {
       sort: 4,
       status: "published",
-      title: "Podpora",
-      slug: "podpora",
-      icon: "headset",
-      summary: "Po předání nezmizíme – pomůžeme s provozem, úpravami i dalším rozvojem.",
-      image: "@service-support",
-      intro: "Projekt předáním nekončí. Zůstáváme po ruce, když je potřeba něco upravit nebo vyřešit.",
+      title: "Sypké materiály a beton",
+      slug: "sypke-materialy",
+      icon: "mountain",
+      summary: "Přivezeme písek, štěrk, kačírek, zeminu nebo beton na stavbu i na zahradu.",
+      image: "@service-materials",
+      intro: "Materiál na stavbu nebo zahradu přivezeme a složíme tam, kde ho budete potřebovat.",
       content: [
-        "## Jak podpora funguje",
+        "## Co přivezeme",
         "",
-        "Napíšete nebo zavoláte, my se ozveme do jednoho pracovního dne. Drobné úpravy děláme průběžně, " +
-          "větší změny naplánujeme a předem oceníme.",
+        "- písek a štěrk na stavbu",
+        "- kačírek a drť na cesty a zahradu",
+        "- zeminu na terénní úpravy",
+        "- beton",
+        "",
+        "## Cena",
+        "",
+        "Dovoz začíná na 1 000 Kč. Cena záleží na vzdálenosti a množství materiálu – řekneme ji předem.",
       ].join("\n"),
-      highlights: [{ text: "Odpověď do jednoho pracovního dne" }, { text: "Pravidelná kontrola" }, { text: "Plánování dalšího rozvoje" }],
-      seo_description: "Podpora po předání projektu: provoz, úpravy a další rozvoj.",
+      highlights: [{ text: "Písek, štěrk, kačírek, zemina" }, { text: "Dovoz betonu" }, { text: "Dovoz od 1 000 Kč" }],
+      seo_description: "Dovoz písku, štěrku, kačírku, zeminy a betonu na stavbu i na zahradu. Od 1 000 Kč.",
+    },
+    {
+      sort: 5,
+      status: "published",
+      title: "Stěhování a vyklízení",
+      slug: "stehovani-a-vyklizeni",
+      icon: "sofa",
+      summary:
+        "Přestěhujeme nábytek, převezeme materiál a vyklidíme dům, byt, půdu nebo sklep. Dodávkou do 3,5 t.",
+      image: "@service-moving",
+      intro: "Stěhování, převozy a vyklízení – s dodávkou, a když je odpadu víc, i s kontejnerem.",
+      content: [
+        "## Stěhování a převozy",
+        "",
+        "Nábytek, spotřebiče, krabice i stavební materiál převezeme dodávkou do 3,5 t. Doprava dodávkou " +
+          "od 10 Kč za kilometr.",
+        "",
+        "## Vyklízení",
+        "",
+        "Vyklidíme dům, byt, půdu, sklep nebo garáž. Věci vyneseme, naložíme a odvezeme, odpad předáme " +
+          "k likvidaci. Při větším vyklízení přistavíme kontejner.",
+      ].join("\n"),
+      highlights: [
+        { text: "Dodávka do 3,5 t" },
+        { text: "Stěhování od 2 000 Kč" },
+        { text: "Vyklízení včetně odvozu odpadu" },
+      ],
+      seo_description: "Stěhování, převozy dodávkou do 3,5 t a vyklízení domů, bytů, půd a sklepů včetně odvozu odpadu.",
+    },
+    {
+      sort: 6,
+      status: "published",
+      title: "Nákladní doprava",
+      slug: "nakladni-doprava",
+      icon: "truck",
+      summary: "Převezeme stavební materiál, palety a další náklad nákladním autem po okolí i dál.",
+      image: "@service-transport",
+      intro: "Nákladní auto pro stavební materiál, palety a sypké materiály.",
+      content: [
+        "## Co převezeme",
+        "",
+        "Stavební materiál, palety s tvárnicemi nebo dlažbou, sypké materiály a další náklad. Jezdíme po okolí " +
+          "i na delší vzdálenosti.",
+        "",
+        "## Cena",
+        "",
+        "Doprava nákladním vozem od 35 Kč za kilometr. Přesnou cenu řekneme podle trasy a nákladu.",
+      ].join("\n"),
+      highlights: [
+        { text: "Nákladní auto nad 3,5 t" },
+        { text: "Palety, materiál, sypké hmoty" },
+        { text: "Od 35 Kč za kilometr" },
+      ],
+      seo_description: "Nákladní doprava stavebního materiálu, palet a sypkých hmot. Od 35 Kč za kilometr.",
     },
   ],
 
@@ -167,68 +256,89 @@ export const collections = {
       status: "published",
       title: "Úvod",
       permalink: "/",
-      seo_title: null,
+      seo_title: "Kontejnery, odvoz odpadu a zemní práce – Včelákov a okolí",
       seo_description: null,
       blocks: [
         block("block_hero", {
-          title: "Od nápadu k hotovému projektu",
-          text: "Konzultace, návrh, realizace a podpora pro malé firmy, organizace i jednotlivce – všechno od jednoho týmu.",
+          title: "Kontejnery, odvoz a zemní práce",
+          text:
+            "Přistavíme kontejner, odvezeme suť i starý nábytek a vykopeme základy nebo přípojku. " +
+            "Z Včelákova jezdíme po Hlinecku, Skutečsku a Chrudimsku.",
           image: "@hero-home",
+          video: "@hero-home-video",
           size: "full",
           buttons: [
-            { label: "Naše služby", url: "/sluzby", variant: "primary" },
-            { label: "Kontakt", url: "/kontakt", variant: "outline" },
+            { label: "Objednat kontejner", url: "/kontakt#formular", variant: "primary" },
+            { label: "Ceník", url: "/cenik", variant: "outline" },
           ],
         }),
         block("block_stats", {
-          eyebrow: "Kdo jsme",
-          title: "Malý tým, který dotahuje věci do konce",
+          eyebrow: null,
+          title: "Kontejner přistavíme, naložíme a odvezeme",
           text:
-            "Launchpad je vymyšlená firma, na které šablona ukazuje, co všechno se dá v administraci nastavit. " +
-            "Každý text, fotka, stránka i položka menu na tomto webu se mění v Directusu.",
-          button_label: "Kontaktujte nás",
-          button_url: "/kontakt",
+            "Kontejnery, autodoprava a zemní práce pro rodinné domy, chalupy, zahrady i menší stavby. " +
+            "Kdo se s vámi domluví po telefonu, ten vám kontejner i přiveze.",
+          button_label: "Celý ceník",
+          button_url: "/cenik",
           stats: [
-            { value: "4", label: "služby od konzultace po podporu" },
-            { value: "2", label: "kanceláře – Praha a Brno" },
-            { value: "1", label: "kontakt po celou dobu projektu" },
+            { value: "300 Kč", label: "přistavení kontejneru" },
+            { value: "100 Kč", label: "pronájem kontejneru za den" },
+            { value: "2 t / 4 t", label: "bagry na výkopy a terénní úpravy" },
+            { value: "3,5 t", label: "dodávka na stěhování a menší převozy" },
           ],
         }),
         block("block_services", {
-          eyebrow: "Co děláme",
-          title: "Služby",
-          text: "Vyberte si, s čím potřebujete pomoct – nebo nám napište a poradíme.",
-          background: "white",
+          eyebrow: null,
+          title: "Co pro vás uděláme",
+          text: null,
+          background: "surface",
         }),
         block("block_tiles", {
-          eyebrow: "Pro koho pracujeme",
-          title: "Malé i velké projekty",
-          text: "Každý klient má jiné potřeby – přizpůsobíme se.",
+          eyebrow: null,
+          title: "Co odvezeme v kontejneru",
+          text: "Velikost kontejneru a cenu likvidace domluvíme podle toho, co v něm pojede.",
           variant: "overlay",
           background: "dark",
           tiles: [
-            { sort: 1, title: "Jednotlivci", text: "Osobní projekty a nápady, které chcete dotáhnout.", image: "@tile-individuals" },
-            { sort: 2, title: "Malé firmy", text: "Obchody, kavárny a řemesla, kterým chybí čas i kapacity.", image: "@tile-small-business" },
-            { sort: 3, title: "Firmy", text: "Projekty s více lidmi, termíny a schvalováním.", image: "@tile-companies" },
-            { sort: 4, title: "Veřejná správa", text: "Obce a organizace s pravidly pro zakázky.", image: "@tile-public" },
+            { sort: 1, title: "Stavební suť", text: "Cihly, beton, omítky a obklady z bourání a rekonstrukcí.", image: "@tile-rubble" },
+            { sort: 2, title: "Zemina a kamení", text: "Výkopek ze základů, přípojek a terénních úprav.", image: "@tile-soil" },
+            { sort: 3, title: "Zeleň ze zahrady", text: "Větve, tráva a listí z prořezu a úklidu zahrady.", image: "@tile-green" },
+            {
+              sort: 4,
+              title: "Objemný odpad",
+              text: "Starý nábytek, koberce a vybavení z vyklízení domů, půd a sklepů.",
+              image: "@tile-bulky",
+            },
           ],
         }),
         block("block_image_text", {
-          eyebrow: "Spolupráce",
-          title: "Nejdřív posloucháme, pak navrhujeme",
+          eyebrow: null,
+          title: "Kontejner i bagr od jednoho dodavatele",
           text:
-            "Každý projekt začíná rozhovorem. Zjistíme, co potřebujete, a teprve potom navrhneme řešení, " +
-            "které dává smysl pro vás i váš rozpočet.",
-          image: "@teaser",
+            "Když stavíte nebo bouráte, nemusíte shánět zvlášť bagr, odvoz zeminy a kontejner na suť. " +
+            "Vykopeme, naložíme a odvezeme – a termíny si pohlídáme sami.",
+          image: "@about-site",
           image_position: "left",
-          background: "surface",
-          button_label: "Jak pracujeme",
-          button_url: "/sluzby",
+          background: "white",
+          button_label: "Zemní práce",
+          button_url: "/sluzby/zemni-prace",
+        }),
+        block("block_feature_band", {
+          eyebrow: null,
+          title: "Proč objednat u nás",
+          text: "Malá firma z Včelákova. Domluvíte se s člověkem, který pak přijede.",
+          image: "@band-why",
+          points: [
+            { text: "Cenu víte předem – ceník je na webu" },
+            { text: "Kontejner postavíme, kam potřebujete, i na zahradu" },
+            { text: "Odpad předáme do zařízení, které ho smí převzít" },
+            { text: "Nejsme plátci DPH – uvedené ceny jsou konečné" },
+          ],
         }),
         block("block_cta", {
-          title: "Máte projekt, se kterým potřebujete pomoct?",
-          text: "Napište nám pár vět o tom, co plánujete. Ozveme se a domluvíme další postup.",
-          button_label: "Napsat zprávu",
+          title: "Potřebujete kontejner?",
+          text: "Zavolejte nebo napište, kam a na kdy ho chcete. Domluvíme velikost i odvoz.",
+          button_label: "Objednat kontejner",
           button_url: "/kontakt#formular",
         }),
       ],
@@ -239,128 +349,179 @@ export const collections = {
       title: "Služby",
       permalink: "/sluzby",
       seo_title: null,
-      seo_description: "Konzultace, návrh, realizace a podpora – služby ukázkové firmy Launchpad.",
+      seo_description:
+        "Pronájem kontejnerů, odvoz odpadu, zemní práce, sypké materiály a beton, stěhování a vyklízení, nákladní doprava.",
       blocks: [
         block("block_hero", {
           title: "Služby",
-          text: "Od první konzultace po dlouhodobou podporu.",
+          text: "Kontejnery, odvoz odpadu, zemní práce, sypké materiály, stěhování a nákladní doprava.",
           image: "@hero-services",
           size: "page",
-          buttons: [{ label: "Napsat zprávu", url: "#formular", variant: "primary" }],
+          buttons: [{ label: "Poptat službu", url: "#formular", variant: "primary" }],
         }),
-        block("block_text", {
-          eyebrow: "Co nabízíme",
-          title: "Celý projekt od jednoho týmu",
+        block("block_services", { eyebrow: null, title: "S čím pomůžeme", text: null, background: "white" }),
+        block("block_image_text", {
+          eyebrow: null,
+          title: "Vyklízení domů, půd a sklepů",
           text:
-            "Nemusíte hledat zvlášť konzultanta, návrháře a dodavatele. Projekt s vámi projdeme od začátku do " +
-            "konce a po předání zůstáváme k dispozici.",
-          layout: "split",
-          background: "white",
-        }),
-        block("block_services", { eyebrow: "Přehled", title: "Čemu se věnujeme", text: null, background: "white" }),
-        block("block_feature_band", {
-          eyebrow: "Proč my",
-          title: "Výsledek, na který se dá spolehnout",
-          text: "Pracujeme po etapách, s jedním kontaktem a bez skrytých nákladů.",
-          image: "@why-us",
-          points: [
-            { text: "Jeden člověk, který o projektu ví všechno" },
-            { text: "Cena po etapách – žádná překvapení" },
-            { text: "Výsledek vidíte průběžně" },
-            { text: "Podpora i po předání" },
-          ],
+            "Přijedeme s dodávkou nebo přistavíme kontejner. Vybavení vyneseme, naložíme a odvezeme, " +
+            "odpad předáme k likvidaci. Po nás zůstane prázdný prostor.",
+          image: "@clearing",
+          image_position: "right",
+          background: "surface",
+          button_label: "Stěhování a vyklízení",
+          button_url: "/sluzby/stehovani-a-vyklizeni",
         }),
         block("block_steps", {
-          eyebrow: "Jak to probíhá",
-          title: "Čtyři kroky k hotovému projektu",
-          text: "Víte, co vás čeká a kolik to bude stát – ještě než začneme.",
+          eyebrow: null,
+          title: "Jak objednat kontejner",
+          text: null,
           steps: [
-            { title: "Konzultace", text: "Probereme, co potřebujete a čeho chcete dosáhnout." },
-            { title: "Návrh", text: "Připravíme řešení s rozpočtem a harmonogramem." },
-            { title: "Realizace", text: "Pracujeme po etapách, výsledky vidíte průběžně." },
-            { title: "Podpora", text: "Po předání pomáháme s provozem i dalším rozvojem." },
+            { title: "Zavoláte nebo napíšete", text: "Řeknete, co budete vyhazovat, kam kontejner přistavit a na jak dlouho." },
+            { title: "Domluvíme termín", text: "Doporučíme velikost kontejneru a řekneme cenu dopravy i likvidace." },
+            { title: "Přistavíme kontejner", text: "Složíme ho, kam se domluvíme – k domu, na zahradu nebo na stavbu." },
+            { title: "Odvezeme odpad", text: "Plný kontejner naložíme a odpad předáme do zařízení, které ho smí převzít." },
           ],
         }),
         block("block_faq", {
-          eyebrow: "Máte otázku?",
+          eyebrow: null,
           title: "Časté dotazy",
           items: [
-            { question: "Děláte i menší zakázky?", answer: "Ano. Velikost projektu nehraje roli – důležité je, abychom vám uměli pomoct." },
-            { question: "Kolik stojí úvodní konzultace?", answer: "První schůzka je zdarma a k ničemu vás nezavazuje." },
-            { question: "Pracujete i na dálku?", answer: "Ano, schůzky i celou spolupráci zvládneme online." },
+            {
+              question: "Co do kontejneru nepatří?",
+              answer:
+                "Nebezpečný odpad: eternit a jiný azbest, barvy a ředidla, oleje, pneumatiky, elektrospotřebiče " +
+                "a zářivky. Ty patří do sběrného dvora. Když si nejste jistí, zavolejte.",
+            },
+            {
+              question: "Jak dlouho může kontejner stát u mě?",
+              answer: "Jak dlouho potřebujete. Pronájem je 100 Kč za každý den, kdy kontejner stojí u vás.",
+            },
+            {
+              question: "Potřebuji povolení, když kontejner stojí na ulici?",
+              answer:
+                "Na vlastním pozemku ne. Na chodníku nebo silnici je potřeba zábor veřejného prostranství, který " +
+                "povoluje obecní úřad.",
+            },
+            {
+              question: "Kolik zaplatím za likvidaci odpadu?",
+              answer:
+                "Záleží na druhu a množství odpadu. Likvidace začíná na 1 500 Kč, přesnou cenu řekneme předem.",
+            },
+            { question: "Jste plátci DPH?", answer: "Ne. Všechny ceny na webu jsou konečné." },
           ],
         }),
         block("block_form", {
           location: HQ,
           anchor: "formular",
-          eyebrow: "Co dál?",
-          title: "Napište nám",
-          text: singletons.site_settings.service_form_text,
+          eyebrow: null,
+          title: "Poptejte službu",
+          text: FORM_TEXT,
         }),
       ],
     },
     {
       sort: 3,
       status: "published",
-      title: "Kontakt",
-      permalink: "/kontakt",
+      title: "Ceník",
+      permalink: "/cenik",
       seo_title: null,
-      seo_description: "Kontakty na ukázkovou firmu Launchpad – kanceláře, otevírací doba a fakturační údaje.",
+      seo_description:
+        "Ceník kontejnerů, dopravy, likvidace odpadu, zemních prací a stěhování. Přistavení kontejneru 300 Kč, " +
+        "pronájem 100 Kč za den.",
       blocks: [
         block("block_hero", {
-          title: "Kontakt",
-          text: "Zavolejte, napište, nebo se zastavte v jedné z kanceláří.",
-          image: "@teaser",
+          title: "Ceník",
+          text: "Ceny jsou konečné, nejsme plátci DPH. Přesnou cenu vaší zakázky řekneme vždy předem.",
+          image: "@hero-pricing",
           size: "page",
-          buttons: [],
-        }),
-        block("block_locations", { eyebrow: "Kde nás najdete", title: "Kanceláře" }),
-        block("block_contacts", {
-          eyebrow: "Lidé",
-          title: "S kým budete mluvit",
-          text: null,
-          background: "surface",
-          // Bez fotek – ukázka siluet; fotku osoby nahraje klient v bloku
-          contacts: [
-            { sort: 1, name: "Jana Svobodová", position: "Vedoucí projektů", phone: "+420 777 100 200", email: "jana.svobodova@example.cz", silhouette: "female" },
-            { sort: 2, name: "Petr Dvořák", position: "Obchod", phone: "+420 777 300 400", email: "petr.dvorak@example.cz", silhouette: "male" },
-            { sort: 3, name: "Eva Králová", position: "Podpora", phone: null, email: "podpora@example.cz", silhouette: "female" },
-            { sort: 4, name: "Tomáš Černý", position: "Pobočka Brno", phone: "+420 777 500 600", email: null, silhouette: "male" },
-            { sort: 5, name: "Lucie Benešová", position: "Fakturace", phone: null, email: "fakturace@example.cz", silhouette: "female" },
-          ],
-        }),
-        block("block_form", {
-          location: HQ,
-          anchor: "formular",
-          eyebrow: "Formulář",
-          title: "Napište nám",
-          text: "Odpovíme obvykle do druhého pracovního dne.",
+          buttons: [{ label: "Objednat kontejner", url: "/kontakt#formular", variant: "primary" }],
         }),
         block("block_text", {
           eyebrow: null,
-          title: "Fakturační údaje",
-          text: [
-            "**Launchpad s.r.o.**  ",
-            "Ukázková 1, 110 00 Praha 1",
-            "",
-            "IČ: 12345678  ",
-            "DIČ: CZ12345678",
-          ].join("\n"),
+          title: "Kontejnery, doprava a práce",
           layout: "stacked",
           background: "white",
+          text: [
+            "| Služba | Cena |",
+            "| --- | --- |",
+            "| Přistavení kontejneru | **300 Kč** |",
+            "| Pronájem kontejneru | **100 Kč** za den |",
+            "| Likvidace odpadu | od **1 500 Kč** |",
+            "| Doprava nákladním vozem | od **35 Kč** za km |",
+            "| Doprava dodávkou do 3,5 t | od **10 Kč** za km |",
+            "| Dovoz sypkých materiálů nebo betonu | od **1 000 Kč** |",
+            "| Stěhování nebo převoz | od **2 000 Kč** |",
+            "| Zemní práce ručně | od **500 Kč** |",
+            "| Zemní práce bagrem 2 t / 4 t | od **1 500 Kč** |",
+            "",
+            "Ceny zemních prací a likvidace odpadu záleží na rozsahu a druhu odpadu – domluvíme je předem.",
+          ].join("\n"),
+        }),
+        block("block_text", {
+          eyebrow: null,
+          title: "Jak se počítá cena kontejneru",
+          layout: "split",
+          background: "surface",
+          text: [
+            "Cena se skládá z **přistavení**, **pronájmu** za dny, kdy kontejner stojí u vás, **dopravy** " +
+              "a **likvidace** odpadu.",
+            "",
+            "Likvidace se liší podle druhu odpadu – suť, zemina, zeleň a objemný odpad mají každý jinou cenu. " +
+              "Proto se vždy zeptáme, co v kontejneru pojede, a cenu řekneme dopředu.",
+          ].join("\n"),
+          button_label: "Napsat poptávku",
+          button_url: "/kontakt#formular",
+        }),
+        block("block_cta", {
+          title: "Spočítáme vám cenu předem",
+          text: "Napište, co a kam potřebujete odvézt nebo přivézt. Ozveme se s cenou a termínem.",
+          button_label: "Napsat poptávku",
+          button_url: "/kontakt#formular",
         }),
       ],
     },
     {
       sort: 4,
       status: "published",
-      title: "Blog",
-      permalink: "/blog",
+      title: "Kontakt",
+      permalink: "/kontakt",
       seo_title: null,
-      seo_description: "Novinky, návody a postřehy.",
+      seo_description: "Kontakt na Kontejnery Coufal – Jaroslav Coufal, Včelákov 131. Telefon +420 732 704 984.",
       blocks: [
-        block("block_hero", { title: "Blog", text: "Novinky, návody a postřehy.", image: null, size: "compact", buttons: [] }),
-        block("block_articles", { eyebrow: null, title: null, limit: null, empty_text: "Zatím tu nejsou žádné články." }),
+        block("block_hero", {
+          title: "Kontakt",
+          text: "Nejrychleji se domluvíme po telefonu. Můžete také napsat přes formulář níže.",
+          image: "@hero-contact",
+          size: "page",
+          buttons: [
+            { label: `Zavolat ${PHONE}`, url: "tel:+420732704984", variant: "primary" },
+            { label: "Napsat zprávu", url: "#formular", variant: "outline" },
+          ],
+        }),
+        block("block_locations", { eyebrow: null, title: "Kde nás najdete" }),
+        block("block_form", {
+          location: HQ,
+          anchor: "formular",
+          eyebrow: null,
+          title: "Napište nám",
+          text:
+            "Popište, co potřebujete – kam a na kdy kontejner, co v něm pojede, nebo rozsah zemních prací. " +
+            "Ozveme se a domluvíme cenu i termín.",
+        }),
+        block("block_text", {
+          eyebrow: null,
+          title: "Fakturační údaje",
+          text: [
+            "**Jaroslav Coufal**  ",
+            "Včelákov 131, 539 57 Včelákov",
+            "",
+            "IČO: 21433887  ",
+            "Nejsme plátci DPH.",
+          ].join("\n"),
+          layout: "split",
+          background: "white",
+        }),
       ],
     },
     {
@@ -369,23 +530,29 @@ export const collections = {
       title: "Ochrana osobních údajů",
       permalink: "/ochrana-osobnich-udaju",
       seo_title: null,
-      seo_description: "Jak zpracováváme osobní údaje z kontaktních formulářů.",
+      seo_description: "Jak zpracováváme osobní údaje z kontaktního formuláře.",
       blocks: [
+        block("block_hero", {
+          title: "Ochrana osobních údajů",
+          text: "Jak zacházíme s údaji, které nám pošlete přes formulář.",
+          image: "@hero-privacy",
+          size: "compact",
+          buttons: [],
+        }),
         block("block_text", {
           eyebrow: null,
           title: null,
           layout: "stacked",
           background: "white",
           text: [
-            "_Vzorový text – před spuštěním webu ho upravte podle skutečného zpracování údajů._",
-            "",
-            "Správcem osobních údajů je **Launchpad s.r.o.**, IČ 12345678, se sídlem Ukázková 1, 110 00 Praha 1 " +
-              "(e-mail [info@example.com](mailto:info@example.com)).",
+            `Správcem osobních údajů je **Jaroslav Coufal**, IČO 21433887, Včelákov 131, 539 57 Včelákov ` +
+              `(e-mail [${EMAIL}](mailto:${EMAIL}), telefon ${PHONE}).`,
             "",
             "## Jaké údaje zpracováváme a proč",
             "",
             "Když nám pošlete zprávu přes formulář, zpracováváme jméno, e-mail, telefon a text zprávy. " +
-              "Údaje používáme jen k tomu, abychom vám odpověděli (jednání o smlouvě, čl. 6 odst. 1 písm. b) GDPR).",
+              "Údaje používáme jen k tomu, abychom vám odpověděli a připravili nabídku (jednání o smlouvě, " +
+              "čl. 6 odst. 1 písm. b) GDPR).",
             "",
             "## Jak dlouho",
             "",
@@ -394,14 +561,14 @@ export const collections = {
             "",
             "## Kdo s údaji pracuje",
             "",
-            "Zprávu z formuláře vyřizují jen naši pracovníci. Údaje neprodáváme ani nepoužíváme k marketingu. " +
+            "Zprávu z formuláře vyřizujeme sami. Údaje neprodáváme ani nepoužíváme k marketingu. " +
               "Podle našich pokynů s nimi při provozu webu pracují tito zpracovatelé:",
             "",
             "- správce webu – provoz, údržba a zálohy webu,",
             "- INTERNET CZ, a.s. (Forpsi) – server v České republice, na kterém web běží,",
             "- Brevo (Francie) – doručení upozornění na novou zprávu e-mailem,",
             "- Cloudflare, Inc. – úložiště záloh webu a ochrana formulářů proti spamu (viz níže),",
-            "- poskytovatel našich e-mailových schránek, do kterých zprávy přicházejí.",
+            "- poskytovatel naší e-mailové schránky, do které zprávy přicházejí.",
             "",
             "## Vaše práva",
             "",
@@ -426,45 +593,31 @@ export const collections = {
 
   menu_items: [
     { sort: 1, menu: "header", visible: true, label: "Služby", page: "#pages:/sluzby", url: null },
-    { sort: 2, menu: "header", visible: true, label: "Blog", page: "#pages:/blog", url: null },
+    { sort: 2, menu: "header", visible: true, label: "Ceník", page: "#pages:/cenik", url: null },
     { sort: 3, menu: "header", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
     { sort: 4, menu: "footer", visible: true, label: "Služby", page: "#pages:/sluzby", url: null },
-    { sort: 5, menu: "footer", visible: true, label: "Blog", page: "#pages:/blog", url: null },
+    { sort: 5, menu: "footer", visible: true, label: "Ceník", page: "#pages:/cenik", url: null },
     { sort: 6, menu: "footer", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
     { sort: 7, menu: "footer", visible: true, label: "Ochrana osobních údajů", page: "#pages:/ochrana-osobnich-udaju", url: null },
   ],
 
-  articles: [
-    {
-      status: "published",
-      title: "Spustili jsme nový web",
-      slug: "spustili-jsme-novy-web",
-      published_at: "2026-11-15T09:00:00.000Z",
-      perex: "Ukázkový článek – blog se plní v administraci v Obsah → Články.",
-      cover: "@hero-home",
-      content: [
-        "Vítejte na webu postaveném na šabloně **Launchpad**.",
-        "",
-        "Všechny texty, fotky, stránky i menu se upravují v administraci Directusu. Stránky se skládají " +
-          "z bloků – úvodní fotka, text, čísla, služby, fotodlaždice, kroky, časté dotazy, formulář a další.",
-      ].join("\n"),
-    },
-  ],
-
-  // Ukázka pro klienta jako Koncept – na webu se ukáže, až ho v Obsah → Bannery zveřejní
+  // Banner přes stránku (Obsah → Bannery) jako Koncept – na webu se ukáže, až ho klient zveřejní
+  // (zveřejněný v seedu by překrýval i E2E testy)
   promo_banners: [
     {
       status: "draft",
       sort: 1,
-      title: "Konzultace zdarma",
-      text: "Do konce měsíce vám **první konzultaci** uděláme zdarma. Stačí se ozvat přes formulář.",
-      image: "@teaser",
-      button_label: "Domluvit konzultaci",
+      title: "Vyklízíte dům nebo chystáte stavbu?",
+      text:
+        "Kontejner přistavíme za **300 Kč**, pronájem je **100 Kč za den**. " +
+        `Zavolejte na **${PHONE}** nebo napište a domluvíme termín.`,
+      image: "@service-containers",
+      button_label: "Objednat kontejner",
       button_url: "/kontakt#formular",
-      layout: "stacked",
+      layout: "split",
       theme: "light",
-      delay: 2,
-      dismiss_days: 7,
+      delay: 4,
+      dismiss_days: 14,
     },
   ],
 };

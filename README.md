@@ -1,9 +1,20 @@
-# Launchpad Web Template
+# Kontejnery Coufal – web kontejnerů, zemních prací a dopravy z Včelákova
 
-Šablona pro klientské weby a blogy. Z GitHub šablony vznikne repozitář, `make init` vybere variantu
-s backendem nebo bez něj a po nastavení secretů se web po každém pushi do `main` otestuje, sestaví
-a nasadí. Obsah webu klient spravuje v Directusu: stránky skládá z bloků, upravuje menu, texty
-a fotky a určuje, kam chodí zprávy z formulářů.
+Web **Jaroslava Coufala** (IČO 21433887, Včelákov 131): pronájem kontejnerů, odvoz a likvidace odpadu,
+zemní práce, dovoz sypkých materiálů a betonu, stěhování a vyklízení, nákladní doprava. Nahrazuje původní
+web [kontejnery-coufal.webnode.cz](https://kontejnery-coufal.webnode.cz/), ze kterého převzal ceník a fotky
+techniky. Vznikl ze šablony [Launchpad Web Template](https://github.com/filplas018/launchpad-web-template),
+jejíž technické zadání (architektura, bezpečnost, zálohy, CI/CD) platí dál – kapitoly níže. Obsah webu se
+spravuje v Directusu na `cms.<doména>`.
+
+Projekt je **varianta šablony bez backendu** (`make init BACKEND=no`): kontaktní formulář přijímá route
+Next.js `src/app/api/forms/contact` a poptávku jen e-mailem doručí přes Brevo – nikam se neukládá.
+
+Vzhled: hranatý, bez zaoblení a stínů; signální červená (`brand-500` `#d7261b`), černá `ink` a bílá, teplá
+šedá `surface`. Písmo Barlow a Barlow Condensed (OFL, `frontend/src/app/fonts`). Doplňky jsou utility
+v `globals.css`: žebrování plechu kontejneru (`corrugated`), zkosený roh (`notch`) a červené rohy kolem
+fotky (`corner-marks`). Úvodní fotka umí video na pozadí (pole Video na pozadí v bloku Úvodní fotka).
+Web nemá aktuality – kolekce Články je v administraci skrytá, šablona `/blog/<článek>` zůstává.
 
 Weby běží na sdíleném serveru u Forpsi (8 vCPU, 16 GB RAM) za centrální Caddy proxy z repozitáře
 [`forpsi-proxy`](https://github.com/filplas018/forpsi-proxy) (soukromý repozitář), dnes vedle
@@ -12,7 +23,9 @@ Přebírají její konvence: vlastní síť projektu `<slug>_edge`, ke které se
 `/tmp/forpsi-deploy.lock`, limity paměti kontejnerů a zálohy do Cloudflare R2 hlídané z GitHub
 Actions.
 
-Ukázkový obsah patří vymyšlené firmě Launchpad (úvod, služby, kontakt, blog, ochrana osobních údajů).
+Výchozí obsah (`cms/seed/content.mjs`): úvod s videem, služby (šest služeb s vlastními stránkami), ceník,
+kontakt a ochrana osobních údajů, banner přes stránku jako koncept. Nahraje se při prvním nasazení do
+prázdného CMS, potom se mění už jen v administraci.
 
 ---
 

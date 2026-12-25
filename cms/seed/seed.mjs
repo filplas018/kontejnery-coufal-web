@@ -16,7 +16,7 @@ import { collections, singletons } from "./content.mjs";
 const DIRECTUS_URL = "http://127.0.0.1:8055";
 const TOKEN = process.env.DIRECTUS_ADMIN_TOKEN;
 const IMAGES_DIR = new URL("./images/", import.meta.url);
-const MIME_TYPES = { ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
+const MIME_TYPES = { ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".mp4": "video/mp4" };
 // "#<kolekce>:<hodnota>" v obsahu = ID položky už vytvořené kolekce podle tohoto pole
 const REFERENCE_KEYS = { locations: "name", pages: "permalink" };
 const REFERENCE = new RegExp(`^#(${Object.keys(REFERENCE_KEYS).join("|")}):`);

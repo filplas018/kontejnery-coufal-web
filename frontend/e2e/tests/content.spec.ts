@@ -5,32 +5,43 @@ import { BASE_URL, dismissCookieBanner, jsonLd, seededArticle } from "../env";
 // Obsah pochází z výchozího seedu CMS (cms/seed/content.mjs), který scripts/e2e.sh nahraje do čistého Directusu.
 
 test.describe("obsah z Directusu", () => {
-  test("úvodní stránka: hero, karty služeb, fotodlaždice a SEO metadata", async ({ page }) => {
+  test("úvodní stránka: hero s videem, karty služeb, fotodlaždice a SEO metadata", async ({ page }) => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Konzultace/ }).first()).toHaveAttribute("href", "/sluzby/konzultace");
-    await expect(page.getByRole("heading", { level: 3, name: "Veřejná správa" })).toBeVisible();
+    // Video na pozadí z bloku Úvodní fotka (Chromium v testech nemá „omezit pohyb“ ani úsporu dat)
+    await expect(page.locator("video")).toHaveAttribute("src", /\/assets\//);
+    await expect(page.getByRole("link", { name: /Pronájem kontejnerů/ }).first()).toHaveAttribute("href", "/sluzby/kontejnery");
+    await expect(page.getByRole("heading", { level: 3, name: "Stavební suť" })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", BASE_URL);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Launchpad");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      "Kontejnery, odvoz odpadu a zemní práce – Včelákov a okolí | Kontejnery Coufal",
+    );
     // Výchozí obrázek pro sdílení z Nastavení webu
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/assets\//);
     // Strukturovaná data o firmě z Nastavení webu a první provozovny
     const [business] = await jsonLd(page);
     expect(business).toMatchObject({
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": `${BASE_URL}/#firma`,
-      name: "Launchpad",
-      telephone: "+420 123 456 789",
-      address: { streetAddress: "Ukázková 1", postalCode: "110 00", addressLocality: "Praha 1" },
-      vatID: "CZ12345678",
+      name: "Kontejnery Coufal",
+      telephone: "+420 732 704 984",
+      address: { streetAddress: "Včelákov 131", postalCode: "539 57", addressLocality: "Včelákov" },
+      identifier: { propertyID: "IČO", value: "21433887" },
     });
+    // Neplátce DPH – v povinných údajích není DIČ
+    expect(business).not.toHaveProperty("vatID");
   });
 
-  test("hlavička: logo z CMS a odkaz na aktuální stránku", async ({ page }) => {
+  test("hlavička: logo z CMS, telefon a odkaz na aktuální stránku", async ({ page }) => {
     await page.goto("/kontakt");
 
-    await expect(page.getByRole("banner").getByRole("img", { name: "Launchpad" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("img", { name: "Kontejnery Coufal" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "+420 732 704 984" })).toHaveAttribute(
+      "href",
+      "tel:+420732704984",
+    );
     await expect(page.getByRole("navigation", { name: "Hlavní navigace" }).getByRole("link", { name: "Kontakt" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -39,40 +50,43 @@ test.describe("obsah z Directusu", () => {
 
   test("služby: přehled vede na stránku služby s obsahem z Markdownu a seznamem bodů", async ({ page }) => {
     await page.goto("/sluzby");
-    await page.getByRole("main").getByRole("link", { name: /Realizace/ }).first().click();
+    await page.getByRole("main").getByRole("link", { name: /Zemní práce/ }).first().click();
 
-    await expect(page).toHaveURL("/sluzby/realizace");
-    await expect(page.getByRole("heading", { level: 1, name: "Realizace" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Bez překvapení" })).toBeVisible();
+    await expect(page).toHaveURL("/sluzby/zemni-prace");
+    await expect(page.getByRole("heading", { level: 1, name: "Zemní práce" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Ruční výkopy" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Co zahrnuje" })).toBeVisible();
 
     // Metadata tak, jak je vidí vyhledávač (přímé načtení, ne klientská navigace)
     await page.reload();
-    await expect(page).toHaveTitle("Realizace | Launchpad");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${BASE_URL}/sluzby/realizace`);
+    await expect(page).toHaveTitle("Zemní práce | Kontejnery Coufal");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${BASE_URL}/sluzby/zemni-prace`);
     // Služba s firmou jako poskytovatelem (firma je v layoutu)
     expect(await jsonLd(page)).toContainEqual(
-      expect.objectContaining({ "@type": "Service", name: "Realizace", provider: { "@id": `${BASE_URL}/#firma` } }),
+      expect.objectContaining({ "@type": "Service", name: "Zemní práce", provider: { "@id": `${BASE_URL}/#firma` } }),
     );
   });
 
-  test("kontakt: provozovny s otevírací dobou, výzvou, kontaktní osoby a fakturační údaje", async ({ page }) => {
+  test("ceník: tabulka cen z Markdownu", async ({ page }) => {
+    await page.goto("/cenik");
+
+    const prices = page.getByRole("main").getByRole("table");
+    await expect(prices.getByRole("row", { name: /Přistavení kontejneru/ })).toContainText("300 Kč");
+    await expect(prices.getByRole("row", { name: /Pronájem kontejneru/ })).toContainText("100 Kč za den");
+  });
+
+  test("kontakt: provozovna s otevírací dobou, výzvou s telefonem a fakturační údaje", async ({ page }) => {
     await page.goto("/kontakt");
 
-    await expect(page.getByRole("heading", { level: 3, name: "Pobočka Brno" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "Provozovna Včelákov" })).toBeVisible();
     await expect(page.getByText("Otevírací doba").first()).toBeVisible();
-    await expect(page.getByRole("main").getByRole("link", { name: /987 654 321/ }).first()).toHaveAttribute(
+    await expect(page.getByRole("heading", { level: 3, name: "Potřebujete kontejner?" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: /732 704 984/ }).first()).toHaveAttribute(
       "href",
-      "tel:+420987654321",
+      "tel:+420732704984",
     );
-    await expect(page.getByRole("link", { name: "Napsat zprávu" })).toHaveAttribute("href", "/kontakt#formular");
-    const people = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "S kým budete mluvit" }) });
-    await expect(people.getByRole("heading", { level: 3 })).toHaveCount(5);
-    await expect(people.getByRole("link", { name: /jana.svobodova@example.cz/ })).toHaveAttribute(
-      "href",
-      "mailto:jana.svobodova@example.cz",
-    );
-    await expect(page.getByRole("main").getByText("IČ: 12345678")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Napsat poptávku" })).toHaveAttribute("href", "/kontakt#formular");
+    await expect(page.getByRole("main").getByText("IČO: 21433887")).toBeVisible();
   });
 
   test("textová stránka z CMS je na vlastní adrese a odkazuje na ni patička", async ({ page }) => {
@@ -84,13 +98,11 @@ test.describe("obsah z Directusu", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Ochrana osobních údajů" })).toBeVisible();
   });
 
-  test("blog vede na detail článku s vykresleným Markdownem bez raw HTML", async ({ page }) => {
+  // Web stránku Blog nemá (kolekce Články je v administraci skrytá); šablona článku ale funguje dál
+  test("detail článku vykreslí Markdown bez raw HTML", async ({ page }) => {
     const { title, slug } = seededArticle();
 
-    await page.goto("/blog");
-    await page.getByRole("link", { name: title }).click();
-
-    await expect(page).toHaveURL(`/blog/${slug}`);
+    await page.goto(`/blog/${slug}`);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Podnadpis z Markdownu" })).toBeVisible();
     await expect(page.locator("strong", { hasText: "tučným" })).toBeVisible();
@@ -117,7 +129,7 @@ test.describe("obsah z Directusu", () => {
 
     expect(response.status()).toBe(200);
     const body = await response.text();
-    for (const path of ["/sluzby", "/kontakt", "/blog", "/sluzby/konzultace", "/ochrana-osobnich-udaju"]) {
+    for (const path of ["/sluzby", "/cenik", "/kontakt", "/sluzby/kontejnery", "/ochrana-osobnich-udaju"]) {
       expect(body).toContain(`<loc>${BASE_URL}${path}</loc>`);
     }
     expect(body).toContain(`<loc>${BASE_URL}/blog/${seededArticle().slug}</loc>`);

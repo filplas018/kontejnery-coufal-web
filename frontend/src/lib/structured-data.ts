@@ -13,7 +13,7 @@ const CONTEXT = "https://schema.org";
  * Typ firmy podle schema.org – web ze šablony ho nastaví podle oboru (kap. 8 README), např.
  * `Electrician`, `HomeAndConstructionBusiness`, `Store`, `ProfessionalService`, `Restaurant`.
  */
-export const BUSINESS_TYPE = "LocalBusiness";
+export const BUSINESS_TYPE = "HomeAndConstructionBusiness";
 
 const DAYS: Record<string, string> = {
   po: "Monday",
