@@ -14,15 +14,17 @@ function tiles(count: number): ImageTile[] {
 }
 
 function tileSpans() {
-  return screen.getAllByRole("listitem").map((item) => item.className.match(/lg:col-span-\d/)?.[0]);
+  return screen.getAllByRole("listitem").map((item) => item.className.match(/lg:col-span-\d+/)?.[0]);
 }
 
 describe("ImageTiles", () => {
   it.each([
-    [3, ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2"]],
-    [4, ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"]],
-    [5, ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"]],
-  ])("text přes fotku: %i dlaždic – neúplná poslední řada se roztáhne na celou šířku", (count, spans) => {
+    [3, ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4"]],
+    [4, ["lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3"]],
+    [5, ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-6", "lg:col-span-6"]],
+    [7, [...Array(6).fill("lg:col-span-4"), "lg:col-span-12"]],
+    [8, Array(8).fill("lg:col-span-3")],
+  ])("text přes fotku: %i dlaždic – čtyři v řadě, jinak po třech a neúplná řada se roztáhne", (count, spans) => {
     render(<ImageTiles tiles={tiles(count)} variant="overlay" />);
 
     expect(tileSpans()).toEqual(spans);

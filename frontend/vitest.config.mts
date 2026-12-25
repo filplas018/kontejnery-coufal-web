@@ -32,6 +32,7 @@ export default defineConfig({
         "src/components/ArticleCard/index.tsx",
         "src/components/ArticleList/index.tsx",
         "src/components/ContactCards/index.tsx",
+        "src/components/HeroVideo/index.tsx",
         "src/components/ImageTiles/index.tsx",
         "src/components/LocationCard/index.tsx",
         "src/components/Section/index.tsx",

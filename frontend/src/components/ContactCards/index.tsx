@@ -35,7 +35,7 @@ export function ContactCards({ contacts, tone = "light" }: Props) {
     "--contacts-row-lg": rowWidth(balancedColumns(contacts.length, 3)),
     "--contacts-row-xl": rowWidth(balancedColumns(contacts.length, 4)),
   } as CSSProperties;
-  const icon = `size-4 shrink-0 ${dark ? "text-brand-500" : "text-brand-700"}`;
+  const icon = `size-4 shrink-0 ${dark ? "text-brand-400" : "text-brand-700"}`;
   const link = `font-medium break-all underline-offset-4 hover:underline ${dark ? "text-white" : "text-ink"}`;
 
   return (
@@ -48,16 +48,16 @@ export function ContactCards({ contacts, tone = "light" }: Props) {
           key={contact.id}
           data-reveal
           style={revealDelay(index)}
-          className={`w-full p-6 sm:w-[calc((100%-1.5rem)/2)] lg:w-68 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}
+          className={`w-full border-t-4 border-brand-500 p-6 sm:w-[calc((100%-1.5rem)/2)] lg:w-68 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}
         >
-          <div className={`relative size-20 overflow-hidden rounded-full ${dark ? "bg-white/10" : "bg-surface"}`}>
+          <div className={`relative size-20 overflow-hidden ${dark ? "bg-white/10" : "bg-surface"}`}>
             {contact.photo ? (
               <Image src={contact.photo} alt="" fill sizes="80px" className="object-cover" />
             ) : (
               <Silhouette variant={contact.silhouette} className={dark ? "text-white/35" : "text-ink/25"} />
             )}
           </div>
-          <h3 className="mt-5 text-lg font-semibold">{contact.name}</h3>
+          <h3 className="display-heading mt-5 text-2xl">{contact.name}</h3>
           {contact.position && <p className={`mt-1 text-sm ${dark ? "text-white/70" : "text-ink/70"}`}>{contact.position}</p>}
           {(contact.phone || contact.email) && (
             <ul className="mt-4 grid gap-2 text-sm">

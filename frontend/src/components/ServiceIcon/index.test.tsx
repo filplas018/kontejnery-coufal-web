@@ -15,10 +15,10 @@ describe("ServiceIcon", () => {
 
     expect(svg).toHaveAttribute("aria-hidden", "true");
     expect(svg).toHaveClass("size-8");
-    expect(iconMarkup("wrench")).not.toBe(iconMarkup("sparkles"));
+    expect(iconMarkup("wrench")).not.toBe(iconMarkup("container"));
   });
 
-  it.each([null, undefined])("bez zvolené ikony (%s) použije výchozí hvězdičky", (name) => {
-    expect(iconMarkup(name)).toBe(iconMarkup("sparkles"));
+  it.each([null, undefined])("bez zvolené ikony (%s) použije výchozí kontejner", (name) => {
+    expect(iconMarkup(name)).toBe(iconMarkup("container"));
   });
 });

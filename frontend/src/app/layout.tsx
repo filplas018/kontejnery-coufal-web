@@ -1,5 +1,7 @@
 import "./globals.css";
 
+import localFont from "next/font/local";
+
 import { ScrollEffects } from "@/components/ScrollEffects";
 import { SentryInit } from "@/components/SentryInit";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,6 +16,27 @@ import { getServices } from "@/lib/directus/services";
 import { getSiteSettings } from "@/lib/directus/settings";
 import { getRuntimeEnv } from "@/lib/runtime-env";
 import { buildBusiness } from "@/lib/structured-data";
+
+// Barlow (text) a Barlow Condensed (nadpisy, tlačítka, čísla) – OFL, soubory v app/fonts (latinka
+// s českou diakritikou). Next.js je servíruje z vlastní domény; proměnné čte @theme v globals.css.
+const barlow = localFont({
+  src: [
+    { path: "./fonts/Barlow-Regular.woff2", weight: "400" },
+    { path: "./fonts/Barlow-Medium.woff2", weight: "500" },
+    { path: "./fonts/Barlow-SemiBold.woff2", weight: "600" },
+    { path: "./fonts/Barlow-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-barlow",
+  display: "swap",
+});
+const barlowCondensed = localFont({
+  src: [
+    { path: "./fonts/BarlowCondensed-SemiBold.woff2", weight: "600" },
+    { path: "./fonts/BarlowCondensed-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
 
 // Animace při scrollu skrývají prvky jen s JavaScriptem a bez „omezit pohyb“ – třídu je nutné nastavit
 // před prvním vykreslením, jinak by obsah nejdřív blikl. Pojistka: když se sledování do 3 s nespustí
@@ -33,7 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     // suppressHydrationWarning: skript níže přidá <html> třídu reveal-ready ještě před hydratací
-    <html lang="cs" suppressHydrationWarning>
+    <html lang="cs" suppressHydrationWarning className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOTSTRAP }} />
         {/* Firma pro vyhledávače: sídlo = první provozovna, jako kontakty v hlavičce */}

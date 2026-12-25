@@ -23,7 +23,7 @@ beforeEach(() => {
 describe("getServices", () => {
   it("načte všechny publikované služby v pořadí z administrace a fotky převede na URL", async () => {
     fetchItemsMock.mockResolvedValue([
-      { id: 1, title: "Konzultace", slug: "konzultace", icon: "lightbulb", summary: "S", image: "file-1" },
+      { id: 1, title: "Konzultace", slug: "konzultace", icon: "container", summary: "S", image: "file-1" },
       { id: 2, title: "Realizace", slug: "realizace", icon: null, summary: "R", image: null },
     ]);
 
@@ -39,7 +39,7 @@ describe("getServices", () => {
         id: 1,
         title: "Konzultace",
         slug: "konzultace",
-        icon: "lightbulb",
+        icon: "container",
         summary: "S",
         image: "https://cms.example.cz/assets/file-1",
       },

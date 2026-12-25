@@ -44,7 +44,7 @@ function renderedBlocks(container: HTMLElement) {
 describe("PageBlocks", () => {
   it("každý typ bloku vykreslí jeho komponentou v pořadí z CMS", () => {
     const blocks: PageBlock[] = [
-      { id: 1, collection: "block_hero", item: { id: 1, title: "Hero", image: null } },
+      { id: 1, collection: "block_hero", item: { id: 1, title: "Hero", image: null, video: null } },
       { id: 2, collection: "block_text", item: { id: 1, title: "Text", location: null } },
       { id: 3, collection: "block_stats", item: { id: 1, title: "Čísla" } },
       { id: 4, collection: "block_services", item: { id: 1, title: "Služby" } },
@@ -87,7 +87,7 @@ describe("PageBlocks", () => {
     render(
       <PageBlocks
         page={page([
-          { id: 1, collection: "block_hero", item: { id: 1, title: "Napište nám", image: null } },
+          { id: 1, collection: "block_hero", item: { id: 1, title: "Napište nám", image: null, video: null } },
           { id: 2, collection: "block_text", item: { id: 1, title: "Text", location: null } },
         ])}
       />,
@@ -101,7 +101,7 @@ describe("PageBlocks", () => {
       <PageBlocks
         page={page([
           { id: 1, collection: "block_text", item: { id: 1, title: "Text", location: null } },
-          { id: 2, collection: "block_hero", item: { id: 1, title: "Hero níž na stránce", image: null } },
+          { id: 2, collection: "block_hero", item: { id: 1, title: "Hero níž na stránce", image: null, video: null } },
         ])}
       />,
     );

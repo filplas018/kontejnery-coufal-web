@@ -14,84 +14,68 @@
     "options": {
       "choices": [
         {
-          "text": "Žárovka (nápad)",
-          "value": "lightbulb"
+          "text": "Kontejner",
+          "value": "container"
         },
         {
-          "text": "Kufřík",
-          "value": "briefcase"
+          "text": "Nákladní auto",
+          "value": "truck"
         },
         {
-          "text": "Konzultace (bubliny)",
-          "value": "messages-square"
+          "text": "Odpad a recyklace",
+          "value": "recycle"
         },
         {
-          "text": "Návrh (pero)",
-          "value": "pen-tool"
+          "text": "Koš",
+          "value": "trash-2"
         },
         {
-          "text": "Kód",
-          "value": "code"
+          "text": "Lopata (zemní práce)",
+          "value": "shovel"
         },
         {
-          "text": "Nářadí",
-          "value": "wrench"
+          "text": "Stavba (kužel)",
+          "value": "construction"
         },
         {
-          "text": "Nastavení",
-          "value": "settings"
+          "text": "Helma",
+          "value": "hard-hat"
         },
         {
-          "text": "Podpora (sluchátka)",
-          "value": "headset"
+          "text": "Sypký materiál (hromada)",
+          "value": "mountain"
         },
         {
-          "text": "Růst (graf)",
-          "value": "trending-up"
+          "text": "Nábytek (stěhování)",
+          "value": "sofa"
         },
         {
-          "text": "Lidé",
-          "value": "users"
+          "text": "Balík (převoz)",
+          "value": "package"
         },
         {
-          "text": "Štít (bezpečnost)",
-          "value": "shield-check"
+          "text": "Vysokozdvižný vozík",
+          "value": "forklift"
         },
         {
-          "text": "Raketa",
-          "value": "rocket"
-        },
-        {
-          "text": "Megafon",
-          "value": "megaphone"
-        },
-        {
-          "text": "Kalendář",
-          "value": "calendar-check"
+          "text": "Sklad",
+          "value": "warehouse"
         },
         {
           "text": "Dům",
           "value": "house"
         },
         {
-          "text": "Budova",
-          "value": "building-2"
+          "text": "Nářadí",
+          "value": "wrench"
         },
         {
-          "text": "Doprava",
-          "value": "truck"
+          "text": "Kalendář",
+          "value": "calendar-check"
         },
         {
-          "text": "Spolupráce",
-          "value": "handshake"
-        },
-        {
-          "text": "Vzdělávání",
-          "value": "graduation-cap"
-        },
-        {
-          "text": "Hvězdičky",
-          "value": "sparkles"
+          "text": "Štít (jistota)",
+          "value": "shield-check"
         }
       ]
     },

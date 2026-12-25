@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useId } from "react";
 
+import { BUTTON_BASE } from "@/components/ButtonLink";
+
 import type { ContactField } from "./schema";
 import { type ContactFormStatus, useContactForm } from "./useContactForm";
 import { useTurnstile } from "./useTurnstile";
@@ -27,7 +29,7 @@ const CONTACT_FIELDS: FieldConfig[] = [
 ];
 
 const inputClass =
-  "mt-2 block w-full border-0 bg-surface px-4 py-3.5 text-ink ring-1 ring-transparent transition placeholder:text-ink/40 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none aria-invalid:ring-red-600";
+  "mt-2 block w-full border-0 border-b-2 border-ink/20 bg-surface px-4 py-3.5 text-ink transition placeholder:text-ink/40 focus:border-brand-500 focus:bg-white focus:outline-none aria-invalid:border-red-600";
 
 type Props = {
   /** Provozovna z CMS, na jejíž e-mail server zprávu doručí; null = záložní adresa (CONTACT_EMAIL_TO). */
@@ -125,7 +127,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
         <button
           type="submit"
           disabled={sending}
-          className="rounded-full bg-brand-500 px-8 py-3.5 font-medium text-on-brand transition-colors hover:bg-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-60"
+          className={`${BUTTON_BASE} bg-brand-500 text-on-brand hover:bg-brand-600 disabled:opacity-60`}
         >
           {sending ? "Odesílám…" : "Odeslat zprávu"}
         </button>

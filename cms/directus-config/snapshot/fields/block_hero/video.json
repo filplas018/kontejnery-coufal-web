@@ -1,0 +1,51 @@
+{
+  "collection": "block_hero",
+  "field": "video",
+  "meta": {
+    "collection": "block_hero",
+    "conditions": null,
+    "display": "file",
+    "display_options": null,
+    "field": "video",
+    "group": null,
+    "hidden": false,
+    "interface": "file",
+    "note": "Nepovinné. Krátké video bez zvuku (MP4 / H.264, 1280–1920 px na šířku, 8–15 s, do ~6 MB) hraje ve smyčce přes fotografii. Fotografie se ukáže, než se video načte, a místo videa návštěvníkům s omezeným pohybem nebo úsporou dat.",
+    "options": null,
+    "readonly": false,
+    "required": false,
+    "searchable": true,
+    "sort": 5,
+    "special": [
+      "file"
+    ],
+    "translations": [
+      {
+        "language": "cs-CZ",
+        "translation": "Video na pozadí"
+      }
+    ],
+    "validation": null,
+    "validation_message": null,
+    "width": "full"
+  },
+  "schema": {
+    "data_type": "uuid",
+    "default_value": null,
+    "foreign_key_column": "id",
+    "foreign_key_table": "directus_files",
+    "generation_expression": null,
+    "has_auto_increment": false,
+    "is_generated": false,
+    "is_indexed": false,
+    "is_nullable": true,
+    "is_primary_key": false,
+    "is_unique": false,
+    "max_length": null,
+    "name": "video",
+    "numeric_precision": null,
+    "numeric_scale": null,
+    "table": "block_hero"
+  },
+  "type": "uuid"
+}

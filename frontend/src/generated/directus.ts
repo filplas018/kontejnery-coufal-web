@@ -108,6 +108,8 @@ export interface BlockHero {
 	text?: string | null;
 	/** @description Ideálně na šířku, alespoň 1920 px. Bez fotky = tmavý pruh. */
 	image?: DirectusFile | string | null;
+	/** @description Nepovinné. Krátké video bez zvuku (MP4 / H.264, 1280–1920 px na šířku, 8–15 s, do ~6 MB) hraje ve smyčce přes fotografii. Fotografie se ukáže, než se video načte, a místo videa návštěvníkům s omezeným pohybem nebo úsporou dat. */
+	video?: DirectusFile | string | null;
 	size?: 'full' | 'page' | 'compact' | null;
 	buttons?: Array<{ label: string; url: string; variant: 'primary' | 'outline' }> | null;
 }
@@ -804,7 +806,7 @@ export interface Service {
 	title: string;
 	/** @description Např. konzultace → /sluzby/konzultace @required */
 	slug: string;
-	icon?: 'lightbulb' | 'briefcase' | `messages-square` | `pen-tool` | 'code' | 'wrench' | 'settings' | 'headset' | `trending-up` | 'users' | `shield-check` | 'rocket' | 'megaphone' | `calendar-check` | 'house' | `building-2` | 'truck' | 'handshake' | `graduation-cap` | 'sparkles' | null;
+	icon?: 'container' | 'truck' | 'recycle' | `trash-2` | 'shovel' | 'construction' | `hard-hat` | 'mountain' | 'sofa' | 'package' | 'forklift' | 'warehouse' | 'house' | 'wrench' | `calendar-check` | `shield-check` | null;
 	/** @description Text na kartě služby (2–3 věty) @required */
 	summary: string;
 	image?: DirectusFile | string | null;

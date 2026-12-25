@@ -80,24 +80,40 @@ describe("isValidPermalink", () => {
 });
 
 describe("mapBlock", () => {
-  it.each(["block_hero", "block_image_text", "block_feature_band"] as const)(
-    "%s: fotku převede na veřejnou URL",
-    (collection) => {
-      const block = mapBlock(PUBLIC_URL, { id: 5, collection, item: { id: 7, title: "Nadpis", image: { id: "file-7" } } });
+  it.each(["block_image_text", "block_feature_band"] as const)("%s: fotku převede na veřejnou URL", (collection) => {
+    const block = mapBlock(PUBLIC_URL, { id: 5, collection, item: { id: 7, title: "Nadpis", image: { id: "file-7" } } });
 
-      expect(block).toEqual({
-        id: 5,
-        collection,
-        item: { id: 7, title: "Nadpis", image: "https://cms.example.cz/assets/file-7" },
-      });
-    },
-  );
+    expect(block).toEqual({
+      id: 5,
+      collection,
+      item: { id: 7, title: "Nadpis", image: "https://cms.example.cz/assets/file-7" },
+    });
+  });
 
-  it("blok s fotkou bez nahraného souboru má místo URL null", () => {
+  it("úvodní blok: fotku i video na pozadí převede na veřejné URL", () => {
+    const block = mapBlock(PUBLIC_URL, {
+      id: 5,
+      collection: "block_hero",
+      item: { id: 7, title: "Nadpis", image: { id: "file-7" }, video: "video-8" },
+    });
+
+    expect(block).toEqual({
+      id: 5,
+      collection: "block_hero",
+      item: {
+        id: 7,
+        title: "Nadpis",
+        image: "https://cms.example.cz/assets/file-7",
+        video: "https://cms.example.cz/assets/video-8",
+      },
+    });
+  });
+
+  it("úvodní blok bez nahrané fotky a videa má místo URL null", () => {
     expect(mapBlock(PUBLIC_URL, { id: 1, collection: "block_hero", item: { id: 1, title: "Úvod", image: null } })).toEqual({
       id: 1,
       collection: "block_hero",
-      item: { id: 1, title: "Úvod", image: null },
+      item: { id: 1, title: "Úvod", image: null, video: null },
     });
   });
 
@@ -279,7 +295,11 @@ describe("getPageByPermalink", () => {
       seo_description: "Kdo jsme",
       seo_image: "https://cms.example.cz/assets/seo-file",
       blocks: [
-        { id: 10, collection: "block_hero", item: { id: 1, title: "O nás", image: "https://cms.example.cz/assets/hero-file" } },
+        {
+          id: 10,
+          collection: "block_hero",
+          item: { id: 1, title: "O nás", image: "https://cms.example.cz/assets/hero-file", video: null },
+        },
         { id: 13, collection: "block_cta", item: { id: 2, title: "Ozvěte se" } },
       ],
     });

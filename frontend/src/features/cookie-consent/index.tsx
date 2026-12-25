@@ -30,7 +30,7 @@ const CATEGORIES = [
 
 // Přijmout i Odmítnout mají stejnou podobu – volba nesmí být k souhlasu postrkovaná (ÚOOÚ, EDPB)
 const choiceClass =
-  "rounded-full border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-soft";
+  "border-2 border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-soft";
 
 export function CookieConsent({ gtmId, privacyPage }: Props) {
   const consent = useCookieConsent(gtmId);
@@ -92,7 +92,7 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
         {consent.showDetails ? (
           <button
             type="button"
-            className="rounded-full border border-ink/20 px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink"
+            className="border-2 border-ink/20 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-ink"
             onClick={consent.saveDraft}
           >
             Uložit volbu
@@ -100,7 +100,7 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
         ) : (
           <button
             type="button"
-            className="rounded-full px-5 py-2.5 text-sm font-medium underline underline-offset-4"
+            className="px-5 py-2.5 text-sm font-semibold underline underline-offset-4"
             onClick={consent.openDetails}
           >
             Nastavení

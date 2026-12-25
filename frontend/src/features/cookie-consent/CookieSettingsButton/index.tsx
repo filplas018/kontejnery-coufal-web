@@ -6,7 +6,7 @@ export function CookieSettingsButton() {
   return (
     <button
       type="button"
-      className="underline underline-offset-4 transition-colors hover:text-brand-500"
+      className="underline underline-offset-4 transition-colors hover:text-brand-400"
       onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
     >
       Nastavení cookies

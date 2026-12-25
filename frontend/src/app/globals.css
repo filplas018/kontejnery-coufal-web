@@ -1,37 +1,78 @@
 @import "tailwindcss";
 
 @theme {
-  /* Systémové písmo – žádný soubor ani požadavek na cizí doménu. Vlastní font: next/font/local
-     v layout.tsx (proměnná na <html>) a sem `var(--font-…)` na začátek seznamu. */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Barlow (text) a Barlow Condensed (nadpisy, tlačítka, čísla) – OFL, soubory v app/fonts, načítá
+     next/font/local v layout.tsx (žádný požadavek na cizí doménu). Barlow vychází z dopravního
+     značení, Condensed drží dlouhá česká slova v nadpisech na jednom řádku. */
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
 
-  /* Barva webu – výchozí škála Tailwind sky, nový web ji nahradí svou (stačí změnit tady).
-     Komponenty používají: brand-500 = výplň tlačítek a akcentů (text na ní on-brand), brand-400 = hover,
-     brand-700 = odkazy a nadtitulky na světlém pozadí, brand-500 = akcent v tmavých sekcích.
-     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 6.7:1, brand-700 na bílé 5.8:1, brand-500 na ink-soft 5.5:1.
-     U tmavé barvy webu nastavte on-brand na bílou a ověřte kontrast brand-500 v tmavých sekcích. */
-  --color-brand-50: oklch(97.7% 0.013 236.62);
-  --color-brand-100: oklch(95.1% 0.026 236.824);
-  --color-brand-200: oklch(90.1% 0.058 230.902);
-  --color-brand-300: oklch(82.8% 0.111 230.318);
-  --color-brand-400: oklch(74.6% 0.16 232.661);
-  --color-brand-500: oklch(68.5% 0.169 237.323);
-  --color-brand-600: oklch(58.8% 0.158 241.966);
-  --color-brand-700: oklch(50% 0.134 242.749);
-  --color-brand-800: oklch(44.3% 0.11 240.79);
-  --color-brand-900: oklch(39.1% 0.09 240.876);
-  --color-brand-950: oklch(29.3% 0.066 243.157);
-  /* Text na výplni brand-500 (tlačítka, pruh Výzva) */
-  --color-on-brand: #141414;
+  /* Barva webu – signální červená (barva nákladních plachet a výstražných tabulí, ne neonová).
+     brand-500 = výplň tlačítek a pruhů (bílý text on-brand), brand-600 = hover výplně,
+     brand-700 = odkazy a drobný text na světlém pozadí, brand-400 = akcent a odkazy v tmavých sekcích.
+     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 5.0:1, brand-500 na bílé 5.0:1, brand-700 na bílé 7.8:1,
+     brand-700 na surface 6.9:1, brand-400 na ink 6.1:1, brand-400 na ink-soft 5.4:1. */
+  --color-brand-50: #fdf2f1;
+  --color-brand-100: #fbe1de;
+  --color-brand-200: #f7c3be;
+  --color-brand-300: #f0968e;
+  --color-brand-400: #f2685d;
+  --color-brand-500: #d7261b;
+  --color-brand-600: #b81d15;
+  --color-brand-700: #a3170f;
+  --color-brand-800: #8a140e;
+  --color-brand-900: #6e120d;
+  --color-brand-950: #3d0906;
+  /* Text na výplni brand-500 (tlačítka, pruh Výzva, banner) */
+  --color-on-brand: #ffffff;
 
-  /* Tmavá pro text, tmavé sekce a patičku; karty na tmavém; světlé sekce, karty a pole formulářů */
+  /* Černá pro text, tmavé sekce a patičku; karty na tmavém; teplá světlá šedá pro světlé sekce a pole */
   --color-ink: #141414;
-  --color-ink-soft: #262626;
-  --color-surface: #f4f4f4;
+  --color-ink-soft: #1f1f1f;
+  --color-surface: #f2f1ee;
 }
 
 body {
   @apply bg-white font-sans text-ink antialiased;
+}
+
+/* --- Doplňky vzhledu ------------------------------------------------------------------------------
+   Hranatý web bez zaoblení a stínů; místo nich tři motivy z kontejnerů a stavby, každý s jedním účelem:
+   - corrugated: svislé žebrování plechu kontejneru – jen jemná textura tmavých ploch (hero bez fotky,
+     tmavý pruh, patička, pruh Výzva),
+   - notch: zkosený pravý horní roh – karty a fotky služeb (rohy kontejnerových dílů),
+   - corner-marks: červené rohy kolem fotky v bloku Fotka a text (rámeček jako u nákladového prostoru). */
+@utility corrugated {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.03) 0 0.5rem,
+    rgb(255 255 255 / 0.01) 0.5rem 0.75rem,
+    rgb(0 0 0 / 0.1) 0.75rem 1.25rem,
+    rgb(255 255 255 / 0.01) 1.25rem 1.5rem
+  );
+}
+
+@utility notch {
+  clip-path: polygon(0 0, calc(100% - var(--notch, 1.5rem)) 0, 100% var(--notch, 1.5rem), 100% 100%, 0 100%);
+}
+
+@utility corner-marks {
+  --mark: var(--color-brand-500);
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / 3rem 0.375rem no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top left / 0.375rem 3rem no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 3rem 0.375rem no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 0.375rem 3rem no-repeat;
+}
+
+/* Nadpisy a velká čísla: Barlow Condensed verzálkami, těsný řádek */
+@utility display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
 /* Typografie obsahu článků z Markdownu */
@@ -39,7 +80,11 @@ body {
   @apply space-y-5 leading-relaxed;
 
   & h2 {
-    @apply mt-10 text-3xl font-semibold tracking-tight;
+    @apply mt-12 font-display text-3xl font-bold uppercase md:text-4xl;
+  }
+
+  & strong {
+    @apply font-semibold text-ink;
   }
 
   & h3 {
@@ -51,7 +96,7 @@ body {
   }
 
   & ul {
-    @apply list-disc pl-6 marker:text-brand-500;
+    @apply list-[square] pl-6 marker:text-brand-500;
   }
 
   & ol {
@@ -71,13 +116,29 @@ body {
   }
 
 
+  /* Ceník: hlavička černá, řádky oddělené linkou, čísla stejně široká (zarovnaná pod sebou) */
   & table {
-    @apply w-full border-collapse text-left;
+    @apply w-full border-collapse text-left text-base tabular-nums;
   }
 
-  & th,
-  & td {
-    @apply border border-ink/15 px-3 py-2;
+  & thead th {
+    @apply bg-ink px-4 py-3 font-display text-sm font-semibold tracking-wider text-white uppercase;
+  }
+
+  & tbody td {
+    @apply border-b border-ink/15 px-4 py-3.5 align-top;
+  }
+
+  & tbody tr:hover td {
+    @apply bg-surface;
+  }
+
+  & td strong {
+    @apply whitespace-nowrap;
+  }
+
+  & .table-scroll {
+    @apply overflow-x-auto;
   }
 }
 
@@ -85,17 +146,25 @@ body {
    nepřebily – ta nejsou ve vrstvě (@layer) Tailwindu. */
 .prose-on-dark .prose-content {
   & a {
-    @apply text-brand-500 hover:text-white;
+    @apply text-brand-400 hover:text-white;
+  }
+
+  & strong {
+    @apply text-white;
   }
 
   & li::marker {
-    @apply text-brand-500;
+    @apply text-brand-400;
   }
 }
 
 .prose-on-brand .prose-content {
   & a {
     @apply text-on-brand hover:opacity-70;
+  }
+
+  & strong {
+    @apply text-on-brand;
   }
 
   & li::marker {
