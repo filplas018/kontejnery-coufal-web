@@ -1,16 +1,13 @@
-import { type APIRequestContext, request } from "@playwright/test";
+import { request } from "@playwright/test";
 
 import { adminToken, BASE_URL, CMS_URL } from "./env";
 
 const REVALIDATION_TIMEOUT_MS = 30_000;
 
-async function blogContains(frontend: APIRequestContext, slug: string): Promise<boolean> {
-  const response = await frontend.get("/blog");
-  return response.ok() && (await response.text()).includes(`/blog/${slug}`);
-}
-
-// Založí publikovaný článek přes Directus API a ověří, že ho Flow „Revalidace frontendu“
-// dostane do už nacachovaného výpisu /blog. Vrácená funkce je teardown – článek zase smaže.
+// Založí publikovaný článek přes Directus API a ověří, že ho Flow „Revalidace frontendu“ dostane na web.
+// Web nemá stránku s výpisem článků (/blog), revalidaci proto ověřuje detail článku: ještě neexistující
+// článek je v datové cache Next.js jako prázdný výsledek (404), po založení musí být na webu.
+// Vrácená funkce je teardown – článek zase smaže.
 export default async function globalSetup(): Promise<() => Promise<void>> {
   const cms = await request.newContext({
     baseURL: CMS_URL,
@@ -23,10 +20,10 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
   const slug = `e2e-clanek-${runId}`;
   const title = `E2E článek ${runId}`;
 
-  // Výpis se nejdřív dostane do datové cache Next.js – bez revalidace by v něm nový článek chyběl
-  const warmup = await frontend.get("/blog");
-  if (!warmup.ok()) {
-    throw new Error(`/blog vrátil HTTP ${warmup.status()} – běží frontend a Directus?`);
+  // Prázdný výsledek se nejdřív dostane do datové cache Next.js – bez revalidace by článek dál chyběl
+  const warmup = await frontend.get(`/blog/${slug}`);
+  if (warmup.status() !== 404) {
+    throw new Error(`/blog/${slug} vrátil před založením článku HTTP ${warmup.status()} – běží frontend a Directus?`);
   }
 
   const created = await cms.post("/items/articles", {
@@ -48,9 +45,9 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
   process.env.E2E_ARTICLE_TITLE = title;
 
   const deadline = Date.now() + REVALIDATION_TIMEOUT_MS;
-  while (!(await blogContains(frontend, slug))) {
+  while (!(await frontend.get(`/blog/${slug}`)).ok()) {
     if (Date.now() > deadline) {
-      throw new Error("Článek se ve výpisu /blog neobjevil – nefunguje revalidace z Directus Flow?");
+      throw new Error(`Článek /blog/${slug} se na webu neobjevil – nefunguje revalidace z Directus Flow?`);
     }
     await new Promise((resolve) => setTimeout(resolve, 1_000));
   }
