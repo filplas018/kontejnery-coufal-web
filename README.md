@@ -14,8 +14,8 @@ Vzhled: hranatý, bez zaoblení a stínů; signální červená (`brand-500` `#d
 šedá `surface`. Písmo Archivo (OFL, variabilní, `frontend/src/app/fonts`) – nadpisy v rozšířeném řezu.
 Doplňky: kolo v rohu sekce, které se při scrollu otáčí (`components/Wheel`), vlastní ikony techniky
 (`components/ContainerIcons`: vanový kontejner, abroll, auto s kontejnerem, minibagr – i jako volby ikony
-služby v CMS), auto s kontejnerem, které přijede na spodní hranu úvodní fotky a do pruhu Výzva a v Postupu
-jede po lince podle scrollu, zkosený roh (`notch`) a červené rohy kolem fotky (`corner-marks`). Pohyb
+služby v CMS), auto s kontejnerem, které přijede do pruhu Výzva a v Postupu jede po lince podle scrollu,
+zkosený roh (`notch`) a červené rohy kolem fotky (`corner-marks`). Pohyb
 respektuje „omezit pohyb“. Úvodní fotka umí video na pozadí (pole Video na pozadí v bloku Úvodní fotka).
 Web nemá aktuality – kolekce Články je v administraci skrytá, šablona `/blog/<článek>` zůstává.
 

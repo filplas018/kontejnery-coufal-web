@@ -32,7 +32,6 @@ export function SiteFooter({ settings, services, locations, links, year, cookieS
   return (
     <footer className="relative isolate overflow-hidden bg-ink text-white">
       <Wheel corner="bottom-right" tone="dark" />
-      <span aria-hidden="true" className="absolute top-0 left-0 h-2 w-[clamp(6rem,28vw,22rem)] bg-brand-500" />
       <Container className="py-20">
         <div className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>

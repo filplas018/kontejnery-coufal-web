@@ -39,8 +39,8 @@ body {
 /* --- Doplňky vzhledu ------------------------------------------------------------------------------
    Hranatý web bez zaoblení a stínů; místo nich motivy z kontejnerů a stavby:
    - kolo (components/Wheel): výřez kola v rohu sekce, při scrollu se otáčí,
-   - auto s kontejnerem (components/ContainerIcons): přijede na spodní hranu úvodní fotky a do pruhu
-     Výzva, v Postupu jede po lince mezi kroky podle scrollu,
+   - auto s kontejnerem (components/ContainerIcons): přijede po silnici do pruhu Výzva, v Postupu jede
+     po lince mezi kroky podle scrollu,
    - notch: zkosený pravý horní roh – karty a fotky služeb (rohy kontejnerových dílů),
    - corner-marks: červené rohy kolem fotky v bloku Fotka a text (rámeček jako u nákladového prostoru). */
 @utility notch {
@@ -181,17 +181,6 @@ body {
   }
 }
 
-/* Auto s kontejnerem přijede zleva a zastaví (spodní hrana úvodní fotky) */
-@keyframes truck-arrive {
-  from {
-    transform: translate3d(-40vw, 0, 0);
-  }
-
-  70% {
-    transform: translate3d(0.5rem, 0, 0);
-  }
-}
-
 /* Kolo v rohu sekce: jedna otáčka za celou délku stránky */
 @keyframes wheel-roll {
   to {
@@ -232,10 +221,6 @@ body {
 
   .animate-hero-zoom {
     animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-truck-arrive {
-    animation: truck-arrive 2.2s cubic-bezier(0.25, 1, 0.4, 1) 0.4s both;
   }
 
   /* Auto v pruhu Výzva přijede, když pruh vjede do obrazovky (stejný mechanismus jako data-reveal) */

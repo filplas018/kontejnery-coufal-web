@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 
 import { revealDelay } from "@/lib/reveal";
 
-import { ContainerTruck } from "@/components/ContainerIcons";
 import { Container } from "@/components/Container";
 import { HeroVideo } from "@/components/HeroVideo";
 
@@ -81,14 +80,8 @@ export function Hero({ title, text, imageUrl, videoUrl, size = "page", eyebrow, 
             </a>
           )}
         </Container>
-        {/* Červený pruh na spodní hraně – navazuje na linku nad nadpisem a odděluje hero od obsahu;
-            po něm přijede auto s kontejnerem a zastaví na jeho konci */}
+        {/* Červený pruh na spodní hraně – navazuje na linku nad nadpisem a odděluje hero od obsahu */}
         <span aria-hidden="true" className="absolute bottom-0 left-0 h-2 w-[clamp(6rem,28vw,22rem)] bg-brand-500" />
-        <ContainerTruck
-          aria-hidden="true"
-          strokeWidth={1.5}
-          className="animate-truck-arrive absolute bottom-0 left-[calc(clamp(6rem,28vw,22rem)-3.75rem)] size-14 text-white"
-        />
       </section>
       {size === "full" && <div id={CONTENT_ANCHOR} />}
     </>
