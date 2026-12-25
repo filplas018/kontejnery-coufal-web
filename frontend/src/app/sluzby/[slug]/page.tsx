@@ -83,7 +83,7 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
           {service.highlights && service.highlights.length > 0 && (
             <aside data-reveal className="self-start border-t-4 border-brand-500 bg-surface p-8">
               {settings.service_highlights_title && (
-                <h2 className="display-heading text-3xl">{settings.service_highlights_title}</h2>
+                <h2 className="display-heading text-2xl">{settings.service_highlights_title}</h2>
               )}
               <div className="mt-6">
                 <BulletList items={service.highlights.map((item) => item.text)} />

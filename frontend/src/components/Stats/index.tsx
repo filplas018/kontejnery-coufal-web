@@ -16,8 +16,7 @@ export function Stats({ items }: Props) {
           className="flex flex-col-reverse border-t-2 border-ink pt-5"
         >
           <dt className="mt-3 max-w-60 leading-relaxed text-ink/70">{item.label}</dt>
-          {/* Bez verzálek – jednotky „Kč“ a „t“ musí zůstat, jak jsou */}
-          <dd className="font-display text-6xl leading-none font-bold text-brand-500 tabular-nums md:text-7xl">{item.value}</dd>
+          <dd className="display-heading text-5xl text-brand-500 tabular-nums md:text-6xl">{item.value}</dd>
         </div>
       ))}
     </dl>

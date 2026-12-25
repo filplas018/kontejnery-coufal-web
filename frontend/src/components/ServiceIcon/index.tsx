@@ -18,11 +18,17 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { ContainerTruck, Excavator, RollOffContainer, SkipContainer } from "@/components/ContainerIcons";
 import type { ServiceIconName } from "@/lib/directus/services";
 
-// Volby pole Ikona u služby v Directusu (cms/directus-config) → komponenta lucide-react.
-// Record přes všechny hodnoty: nová volba v CMS bez ikony tady skončí chybou TypeScriptu.
-const ICONS: Record<ServiceIconName, LucideIcon> = {
+// Volby pole Ikona u služby v Directusu (cms/directus-config) → komponenta: vlastní ikony techniky
+// (components/ContainerIcons) a lucide-react. Record přes všechny hodnoty: nová volba v CMS bez ikony
+// tady skončí chybou TypeScriptu.
+const ICONS: Record<ServiceIconName, LucideIcon | typeof SkipContainer> = {
+  "skip-container": SkipContainer,
+  "roll-off-container": RollOffContainer,
+  "container-truck": ContainerTruck,
+  excavator: Excavator,
   container: Container,
   truck: Truck,
   recycle: Recycle,
@@ -47,6 +53,6 @@ type Props = {
 };
 
 export function ServiceIcon({ name, className }: Props) {
-  const Icon = (name && ICONS[name]) || Container;
+  const Icon = (name && ICONS[name]) || SkipContainer;
   return <Icon aria-hidden="true" strokeWidth={1.75} className={className} />;
 }

@@ -57,7 +57,7 @@ function OverlayTiles({ tiles }: { tiles: ImageTile[] }) {
             aria-hidden="true"
             className="mb-5 block h-1.5 w-12 bg-brand-500 transition-[width] duration-500 group-hover:w-20"
           />
-          <h3 className="display-heading text-3xl text-white">{tile.title}</h3>
+          <h3 className="display-heading text-2xl text-white">{tile.title}</h3>
           {tile.text && <p className="mt-3 max-w-md leading-relaxed text-white/80">{tile.text}</p>}
         </li>
       ))}

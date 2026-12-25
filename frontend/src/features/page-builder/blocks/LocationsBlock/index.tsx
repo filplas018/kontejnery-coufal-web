@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { LocationCard } from "@/components/LocationCard";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Wheel } from "@/components/Wheel";
 import { phoneHref } from "@/lib/contact";
 import { getLocations, type LocationItem } from "@/lib/directus/collections";
 import type { BlockItems } from "@/lib/directus/pages";
@@ -48,16 +49,17 @@ export async function LocationsBlock({ block }: { block: BlockItems["block_locat
 
 function CtaPanel({ location }: { location: LocationItem }) {
   return (
-    <div data-reveal className="corrugated flex flex-col justify-between gap-10 bg-ink p-8 text-white md:p-10">
+    <div data-reveal className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-ink p-8 text-white md:p-10">
+      <Wheel corner="bottom-right" tone="dark" />
       <div>
-        {location.cta_title && <h3 className="display-heading text-4xl md:text-5xl">{location.cta_title}</h3>}
+        {location.cta_title && <h3 className="display-heading text-3xl md:text-4xl">{location.cta_title}</h3>}
         {location.cta_text && <p className="mt-5 text-lg leading-relaxed text-white/75">{location.cta_text}</p>}
       </div>
       <div className="grid gap-6">
         {location.phone && (
           <a
             href={phoneHref(location.phone)}
-            className="inline-flex items-center gap-4 font-display text-3xl font-bold tracking-wide transition-colors hover:text-brand-400 md:text-4xl"
+            className="display-heading inline-flex items-center gap-4 text-2xl tabular-nums transition-colors hover:text-brand-400 md:text-3xl"
           >
             <span className="inline-flex size-12 items-center justify-center bg-brand-500">
               <Phone aria-hidden="true" className="size-6" />

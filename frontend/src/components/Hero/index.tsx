@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { revealDelay } from "@/lib/reveal";
 
+import { ContainerTruck } from "@/components/ContainerIcons";
 import { Container } from "@/components/Container";
 import { HeroVideo } from "@/components/HeroVideo";
 
@@ -20,9 +21,9 @@ const SIZES = {
 } as const;
 
 const TITLE_SIZES = {
-  full: "text-5xl sm:text-7xl lg:text-8xl",
-  page: "text-5xl sm:text-6xl lg:text-7xl",
-  compact: "text-4xl sm:text-5xl lg:text-6xl",
+  full: "text-4xl sm:text-6xl lg:text-7xl",
+  page: "text-4xl sm:text-5xl lg:text-6xl",
+  compact: "text-3xl sm:text-4xl lg:text-5xl",
 } as const;
 
 type Props = {
@@ -41,13 +42,10 @@ type Props = {
 // Každá stránka začíná tmavým hero – průhledná hlavička nad ním má světlé logo (SiteHeader).
 // Obsah vyjede postupně hned při načtení (CSS animace v globals.css, ne až po JavaScriptu).
 export function Hero({ title, text, imageUrl, videoUrl, size = "page", eyebrow, children }: Props) {
-  const hasMedia = Boolean(imageUrl || videoUrl);
   return (
     <>
-      <section
-        className={`relative isolate flex flex-col justify-end overflow-hidden bg-ink ${hasMedia ? "" : "corrugated"} ${SIZES[size]}`}
-      >
-        {hasMedia && (
+      <section className={`relative isolate flex flex-col justify-end overflow-hidden bg-ink ${SIZES[size]}`}>
+        {(imageUrl || videoUrl) && (
           <>
             {imageUrl && (
               <Image src={imageUrl} alt="" fill preload loading="eager" sizes="100vw" className="animate-hero-zoom -z-20 object-cover" />
@@ -59,8 +57,8 @@ export function Hero({ title, text, imageUrl, videoUrl, size = "page", eyebrow, 
           </>
         )}
         <Container>
-          {eyebrow && <div className="animate-reveal mb-6 font-display text-lg font-semibold tracking-wide text-white/75 uppercase">{eyebrow}</div>}
-          <span aria-hidden="true" className="animate-reveal mb-7 block h-2 w-16 bg-brand-500" />
+          {eyebrow && <div className="animate-reveal mb-6 text-sm font-semibold tracking-[0.14em] text-white/75 uppercase">{eyebrow}</div>}
+          <span aria-hidden="true" className="animate-reveal mb-7 block h-1.5 w-16 bg-brand-500" />
           <h1 className={`animate-reveal display-heading max-w-5xl text-white ${TITLE_SIZES[size]}`}>{title}</h1>
           {text && (
             <p className="animate-reveal mt-7 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl" style={revealDelay(1, 4)}>
@@ -83,8 +81,14 @@ export function Hero({ title, text, imageUrl, videoUrl, size = "page", eyebrow, 
             </a>
           )}
         </Container>
-        {/* Červený pruh na spodní hraně – navazuje na linku nad nadpisem a odděluje hero od obsahu */}
+        {/* Červený pruh na spodní hraně – navazuje na linku nad nadpisem a odděluje hero od obsahu;
+            po něm přijede auto s kontejnerem a zastaví na jeho konci */}
         <span aria-hidden="true" className="absolute bottom-0 left-0 h-2 w-[clamp(6rem,28vw,22rem)] bg-brand-500" />
+        <ContainerTruck
+          aria-hidden="true"
+          strokeWidth={1.5}
+          className="animate-truck-arrive absolute bottom-0 left-[calc(clamp(6rem,28vw,22rem)-3.75rem)] size-14 text-white"
+        />
       </section>
       {size === "full" && <div id={CONTENT_ANCHOR} />}
     </>

@@ -7,7 +7,7 @@ export function StepsBlock({ block }: { block: BlockItems["block_steps"] }) {
   return (
     <Section background="surface">
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} />
-      <div className="mt-14">
+      <div className="mt-14 lg:mt-28">
         <ProcessSteps steps={block.steps ?? []} />
       </div>
     </Section>

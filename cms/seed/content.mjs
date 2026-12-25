@@ -72,7 +72,7 @@ export const collections = {
       status: "published",
       title: "Pronájem kontejnerů",
       slug: "kontejnery",
-      icon: "container",
+      icon: "skip-container",
       summary:
         "Kontejner přistavíme k domu, na zahradu nebo na stavbu a plný odvezeme. Přistavení 300 Kč, pronájem 100 Kč za den.",
       image: "@service-containers",
@@ -112,7 +112,7 @@ export const collections = {
       status: "published",
       title: "Odvoz a likvidace odpadu",
       slug: "odvoz-odpadu",
-      icon: "recycle",
+      icon: "container-truck",
       summary:
         "Odvezeme stavební suť, zeminu, zeleň i objemný odpad a předáme je do zařízení, které je smí převzít.",
       image: "@service-waste",
@@ -140,7 +140,7 @@ export const collections = {
       status: "published",
       title: "Zemní práce",
       slug: "zemni-prace",
-      icon: "shovel",
+      icon: "excavator",
       summary:
         "Výkopy pro základy, přípojky a jímky, terénní úpravy. Bagrem 2 t nebo 4 t, kam se stroj nevejde, kopeme ručně.",
       image: "@service-earthworks",

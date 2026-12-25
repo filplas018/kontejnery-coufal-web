@@ -3,7 +3,7 @@
 Výchozí obsah webu Kontejnery Coufal. Fotky techniky klienta (`service-containers`, `service-earthworks`,
 `service-transport`, `about-site`) pocházejí z jeho dosavadního webu kontejnery-coufal.webnode.cz. Ostatní
 fotky a video jsou z fotobank, jejichž licence povolují bezplatné komerční použití bez uvedení autora;
-autory přesto evidujeme. Logo (`logo`, `logo-inverted`) je z obrysů písma Barlow (OFL).
+autory přesto evidujeme. Logo (`logo`, `logo-inverted`) je z obrysů písma Archivo (OFL) a ikony vanového kontejneru.
 
 | klíč | autor | zdroj | licence |
 | --- | --- | --- | --- |

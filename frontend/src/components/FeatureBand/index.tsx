@@ -8,10 +8,10 @@ type Props = {
   children: ReactNode;
 };
 
-// Tmavá sekce přes celou šířku se ztmavenou fotkou vpravo a žebrováním plechu vlevo („Proč my“).
+// Tmavá sekce přes celou šířku se ztmavenou fotkou („Proč my“).
 export function FeatureBand({ imageUrl, children }: Props) {
   return (
-    <section className="corrugated relative isolate overflow-hidden bg-ink py-24 md:py-32">
+    <section className="relative isolate overflow-hidden bg-ink py-24 md:py-32">
       {imageUrl && (
         <>
           <Image src={imageUrl} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-70" />

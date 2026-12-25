@@ -95,7 +95,7 @@ export function PromoBanner({ banner, waitForConsent }: Props) {
                 <BannerImage src={image} alt="" />
               ))}
             <div className="p-6 sm:p-8">
-              <h2 id={TITLE_ID} className="display-heading pr-10 text-3xl sm:text-4xl">
+              <h2 id={TITLE_ID} className="display-heading pr-10 text-2xl sm:text-3xl">
                 {banner.title}
               </h2>
               {banner.text && (

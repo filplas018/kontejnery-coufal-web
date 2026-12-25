@@ -806,7 +806,7 @@ export interface Service {
 	title: string;
 	/** @description Např. konzultace → /sluzby/konzultace @required */
 	slug: string;
-	icon?: 'container' | 'truck' | 'recycle' | `trash-2` | 'shovel' | 'construction' | `hard-hat` | 'mountain' | 'sofa' | 'package' | 'forklift' | 'warehouse' | 'house' | 'wrench' | `calendar-check` | `shield-check` | null;
+	icon?: `skip-container` | `roll-off-container` | `container-truck` | 'excavator' | 'container' | 'truck' | 'recycle' | `trash-2` | 'shovel' | 'construction' | `hard-hat` | 'mountain' | 'sofa' | 'package' | 'forklift' | 'warehouse' | 'house' | 'wrench' | `calendar-check` | `shield-check` | null;
 	/** @description Text na kartě služby (2–3 věty) @required */
 	summary: string;
 	image?: DirectusFile | string | null;

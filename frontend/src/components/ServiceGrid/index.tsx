@@ -36,12 +36,12 @@ export function ServiceGrid({ services }: Props) {
               </span>
             </div>
             <div className="flex flex-1 flex-col border-x border-b border-ink/10 p-7">
-              <p className="font-display text-base font-semibold tracking-[0.16em] text-ink/40 tabular-nums">
+              <p className="text-sm font-semibold tracking-[0.16em] text-ink/40 tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 className="display-heading mt-2 text-3xl">{service.title}</h3>
+              <h3 className="display-heading mt-2 text-2xl">{service.title}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-ink/70">{service.summary}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-display text-lg font-semibold tracking-wide uppercase transition-colors group-hover:text-brand-700">
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold transition-colors group-hover:text-brand-700">
                 Více o službě
                 <ArrowRight aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-1" />
               </span>

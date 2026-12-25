@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Hlavní akce = červená výplň s bílým textem (kontrast viz globals.css); hranaté, písmo Condensed verzálkami
+// Hlavní akce = červená výplň s bílým textem (kontrast viz globals.css); hranaté
 const VARIANTS = {
   primary: "bg-brand-500 text-on-brand hover:bg-brand-600",
   outline: "border-2 border-ink text-ink hover:bg-ink hover:text-white",
@@ -21,7 +21,7 @@ type Props = {
 };
 
 export const BUTTON_BASE =
-  "group/button inline-flex items-center justify-center gap-3 px-7 py-3.5 font-display text-lg leading-none font-semibold tracking-wide uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
+  "group/button inline-flex items-center justify-center gap-3 px-7 py-4 text-base leading-none font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 
 export function ButtonLink({ href, children, variant = "primary", arrow = false, className = "", onClick }: Props) {
   return (

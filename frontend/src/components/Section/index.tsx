@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/Container";
+import { Wheel, type WheelCorner } from "@/components/Wheel";
 
 // Pozadí sekce volitelné v CMS (pole Pozadí u bloků)
 const BACKGROUNDS = {
@@ -16,12 +17,17 @@ type Props = {
   id?: string;
   /** Užší kontejner pro čtení textu. */
   narrow?: boolean;
+  /** Roh s dekorativním kolem (components/Wheel). */
+  wheel?: WheelCorner;
   children: ReactNode;
 };
 
-export function Section({ background, id, narrow = false, children }: Props) {
+// overflow-clip, ne overflow-hidden: hidden dělá ze sekce scroll kontejner a animace podle scrollu
+// uvnitř (auto v Postupu) by sledovala ji místo stránky
+export function Section({ background, id, narrow = false, wheel, children }: Props) {
   return (
-    <section id={id} className={`py-20 md:py-28 ${BACKGROUNDS[background ?? "white"]}`}>
+    <section id={id} className={`relative isolate overflow-clip py-20 md:py-28 ${BACKGROUNDS[background ?? "white"]}`}>
+      {wheel && <Wheel corner={wheel} tone={background === "dark" ? "dark" : "light"} />}
       <Container className={narrow ? "max-w-4xl" : ""}>{children}</Container>
     </section>
   );

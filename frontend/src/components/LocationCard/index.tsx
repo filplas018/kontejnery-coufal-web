@@ -22,7 +22,7 @@ export function LocationCard({ location, tone = "light", title, children }: Prop
 
   return (
     <div data-reveal className={`border-t-4 border-brand-500 p-8 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}>
-      <h3 className="display-heading text-3xl">{title ?? location.name}</h3>
+      <h3 className="display-heading text-2xl">{title ?? location.name}</h3>
       <ul className="mt-6 grid gap-4">
         {address && (
           <li className="flex gap-3">

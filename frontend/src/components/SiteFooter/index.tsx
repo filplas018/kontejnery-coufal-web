@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
+import { Wheel } from "@/components/Wheel";
 import { CookieSettingsButton } from "@/features/cookie-consent/CookieSettingsButton";
 import type { LocationItem } from "@/lib/directus/collections";
 import type { MenuLink } from "@/lib/directus/menu";
@@ -22,22 +23,23 @@ type Props = {
 };
 
 const linkClass = "text-white/70 transition-colors hover:text-brand-400";
-const headingClass = "font-display text-lg font-semibold tracking-[0.14em] text-white uppercase";
+const headingClass = "text-sm font-semibold tracking-[0.14em] text-white uppercase";
 
-// Tmavá patička s žebrováním plechu: nahoře logo a velký telefon první provozovny, pod tím služby,
+// Tmavá patička s kolem v rohu: nahoře logo a velký telefon první provozovny, pod tím služby,
 // odkazy a adresy, dole povinné údaje.
 export function SiteFooter({ settings, services, locations, links, year, cookieSettings }: Props) {
   const main = locations[0];
   return (
-    <footer className="corrugated relative bg-ink text-white">
+    <footer className="relative isolate overflow-hidden bg-ink text-white">
+      <Wheel corner="bottom-right" tone="dark" />
       <span aria-hidden="true" className="absolute top-0 left-0 h-2 w-[clamp(6rem,28vw,22rem)] bg-brand-500" />
       <Container className="py-20">
         <div className="grid gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             {settings.logo_inverted ? (
-              <Image src={settings.logo_inverted} alt={settings.site_name} width={220} height={60} unoptimized className="h-14 w-auto" />
+              <Image src={settings.logo_inverted} alt={settings.site_name} width={209} height={48} unoptimized className="h-14 w-auto" />
             ) : (
-              <p className="font-display text-4xl font-bold uppercase">{settings.site_name}</p>
+              <p className="display-heading text-4xl">{settings.site_name}</p>
             )}
             {settings.footer_text && <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">{settings.footer_text}</p>}
           </div>
@@ -46,7 +48,7 @@ export function SiteFooter({ settings, services, locations, links, year, cookieS
               {main.phone && (
                 <a
                   href={phoneHref(main.phone)}
-                  className="inline-flex items-center gap-4 font-display text-4xl font-bold tracking-wide transition-colors hover:text-brand-400 sm:text-5xl"
+                  className="display-heading inline-flex items-center gap-4 text-3xl tabular-nums transition-colors hover:text-brand-400 sm:text-4xl"
                 >
                   <span className="inline-flex size-12 items-center justify-center bg-brand-500 text-white">
                     <Phone aria-hidden="true" className="size-6" />

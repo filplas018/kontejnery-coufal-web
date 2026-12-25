@@ -11,9 +11,12 @@ Projekt je **varianta šablony bez backendu** (`make init BACKEND=no`): kontaktn
 Next.js `src/app/api/forms/contact` a poptávku jen e-mailem doručí přes Brevo – nikam se neukládá.
 
 Vzhled: hranatý, bez zaoblení a stínů; signální červená (`brand-500` `#d7261b`), černá `ink` a bílá, teplá
-šedá `surface`. Písmo Barlow a Barlow Condensed (OFL, `frontend/src/app/fonts`). Doplňky jsou utility
-v `globals.css`: žebrování plechu kontejneru (`corrugated`), zkosený roh (`notch`) a červené rohy kolem
-fotky (`corner-marks`). Úvodní fotka umí video na pozadí (pole Video na pozadí v bloku Úvodní fotka).
+šedá `surface`. Písmo Archivo (OFL, variabilní, `frontend/src/app/fonts`) – nadpisy v rozšířeném řezu.
+Doplňky: kolo v rohu sekce, které se při scrollu otáčí (`components/Wheel`), vlastní ikony techniky
+(`components/ContainerIcons`: vanový kontejner, abroll, auto s kontejnerem, minibagr – i jako volby ikony
+služby v CMS), auto s kontejnerem, které přijede na spodní hranu úvodní fotky a do pruhu Výzva a v Postupu
+jede po lince podle scrollu, zkosený roh (`notch`) a červené rohy kolem fotky (`corner-marks`). Pohyb
+respektuje „omezit pohyb“. Úvodní fotka umí video na pozadí (pole Video na pozadí v bloku Úvodní fotka).
 Web nemá aktuality – kolekce Články je v administraci skrytá, šablona `/blog/<článek>` zůstává.
 
 Weby běží na sdíleném serveru u Forpsi (8 vCPU, 16 GB RAM) za centrální Caddy proxy z repozitáře

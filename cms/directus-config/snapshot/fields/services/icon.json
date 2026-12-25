@@ -14,7 +14,23 @@
     "options": {
       "choices": [
         {
-          "text": "Kontejner",
+          "text": "Vanový kontejner",
+          "value": "skip-container"
+        },
+        {
+          "text": "Abrollkontejner",
+          "value": "roll-off-container"
+        },
+        {
+          "text": "Auto s kontejnerem",
+          "value": "container-truck"
+        },
+        {
+          "text": "Minibagr",
+          "value": "excavator"
+        },
+        {
+          "text": "Kontejner (skříň)",
           "value": "container"
         },
         {

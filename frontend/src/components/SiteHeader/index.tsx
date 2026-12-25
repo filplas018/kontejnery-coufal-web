@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { SkipContainer } from "@/components/ContainerIcons";
 import { phoneHref } from "@/lib/contact";
 import type { MenuLink } from "@/lib/directus/menu";
 
@@ -27,9 +28,9 @@ type Props = {
 
 // Aktivní a najetý odkaz podtrhne červená linka, která vyjede zleva
 const NAV_LINK =
-  "relative block py-2 font-display text-lg font-semibold tracking-wide uppercase transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
+  "relative block py-2 text-base font-semibold transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
 const CTA =
-  "bg-brand-500 px-6 py-3 font-display text-lg leading-none font-semibold tracking-wide text-on-brand uppercase transition-colors hover:bg-brand-600";
+  "items-center justify-center gap-2.5 bg-brand-500 px-5 py-3 text-base leading-none font-semibold text-on-brand transition-colors hover:bg-brand-600";
 
 // Nad tmavým hero průhledná se světlým logem, po odscrollování (nebo s otevřeným menu) bílá s tmavým logem.
 // Telefon je na počítači vidět pořád – kontejner si lidé objednávají hlavně telefonem.
@@ -48,9 +49,9 @@ export function SiteHeader({ siteName, logoUrl, logoInvertedUrl, links, ctaLabel
         <Link href="/" className="shrink-0" onClick={() => setMenuOpen(false)}>
           {logo ? (
             // SVG logo z CMS – bez transformací Directusu (unoptimized)
-            <Image src={logo} alt={siteName} width={176} height={48} unoptimized className="h-10 w-auto sm:h-11" />
+            <Image src={logo} alt={siteName} width={209} height={48} unoptimized className="h-10 w-auto sm:h-11" />
           ) : (
-            <span className="font-display text-3xl font-bold uppercase">{siteName}</span>
+            <span className="display-heading text-2xl">{siteName}</span>
           )}
         </Link>
 
@@ -70,14 +71,15 @@ export function SiteHeader({ siteName, logoUrl, logoInvertedUrl, links, ctaLabel
           {phone && (
             <a
               href={phoneHref(phone)}
-              className={`hidden items-center gap-2.5 font-display text-xl font-semibold tracking-wide whitespace-nowrap transition-colors lg:inline-flex ${solid ? "hover:text-brand-700" : "hover:text-brand-400"}`}
+              className={`hidden items-center gap-2.5 text-lg font-semibold whitespace-nowrap tabular-nums transition-colors lg:inline-flex ${solid ? "hover:text-brand-700" : "hover:text-brand-400"}`}
             >
               <Phone aria-hidden="true" className="size-5 text-brand-500" />
               {phone}
             </a>
           )}
           {ctaLabel && ctaUrl && (
-            <Link href={ctaUrl} className={`hidden sm:inline-block ${CTA}`}>
+            <Link href={ctaUrl} className={`hidden sm:inline-flex ${CTA}`}>
+              <SkipContainer aria-hidden="true" className="size-5" strokeWidth={2} />
               {ctaLabel}
             </Link>
           )}
@@ -102,7 +104,7 @@ export function SiteHeader({ siteName, logoUrl, logoInvertedUrl, links, ctaLabel
                 <Link
                   href={item.href}
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className="block py-4 font-display text-3xl font-bold uppercase aria-[current=page]:text-brand-700"
+                  className="display-heading block py-4 text-3xl aria-[current=page]:text-brand-700"
                   onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
@@ -112,14 +114,15 @@ export function SiteHeader({ siteName, logoUrl, logoInvertedUrl, links, ctaLabel
           </ul>
           <div className="grid gap-3 border-t border-ink/10 px-5 py-5 sm:grid-cols-2">
             {ctaLabel && ctaUrl && (
-              <Link href={ctaUrl} className={`text-center ${CTA}`} onClick={() => setMenuOpen(false)}>
+              <Link href={ctaUrl} className={`inline-flex ${CTA}`} onClick={() => setMenuOpen(false)}>
+                <SkipContainer aria-hidden="true" className="size-5" strokeWidth={2} />
                 {ctaLabel}
               </Link>
             )}
             {phone && (
               <a
                 href={phoneHref(phone)}
-                className="inline-flex items-center justify-center gap-2 border-2 border-ink px-6 py-2.5 font-display text-lg font-semibold tracking-wide"
+                className="inline-flex items-center justify-center gap-2 border-2 border-ink px-6 py-2.5 text-base font-semibold tabular-nums"
               >
                 <Phone aria-hidden="true" className="size-4" />
                 {phone}
