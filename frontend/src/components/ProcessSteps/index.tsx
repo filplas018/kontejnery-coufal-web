@@ -6,16 +6,12 @@ type Props = {
 };
 
 // Postup (blok Postup): kroky za sebou spojené linkou, číslo v červeném čtverci. Na počítači v jedné
-// řadě (do 4 kroků) a po lince nad nimi jede auto s kontejnerem podle toho, jak čtenář scrolluje
-// (truck-along v globals.css). Na mobilu pod sebou se svislou linkou, bez auta.
+// řadě (do 4 kroků) a pod nimi silnice, po které jede auto s kontejnerem podle toho, jak čtenář
+// scrolluje (truck-along v globals.css). Na mobilu pod sebou se svislou linkou, bez auta.
 export function ProcessSteps({ steps }: Props) {
   const columns = Math.min(steps.length, 4);
   return (
-    <div className="relative">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-16 hidden h-14 lg:block">
-        <span className="absolute inset-x-0 bottom-0 border-t-2 border-dashed border-ink/15" />
-        <ContainerTruck strokeWidth={1.5} className="truck-along absolute bottom-[-0.45rem] left-0 size-14 text-ink" />
-      </div>
+    <div>
       <ol
         className={`grid gap-y-10 ${columns === 4 ? "lg:grid-cols-4" : columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
       >
@@ -36,6 +32,10 @@ export function ProcessSteps({ steps }: Props) {
           </li>
         ))}
       </ol>
+      <div aria-hidden="true" className="pointer-events-none relative mt-16 hidden h-14 lg:block">
+        <span className="absolute inset-x-0 bottom-3 border-t-2 border-dashed border-ink/15" />
+        <ContainerTruck strokeWidth={1.5} className="truck-along absolute bottom-0 left-0 size-14 text-ink" />
+      </div>
     </div>
   );
 }

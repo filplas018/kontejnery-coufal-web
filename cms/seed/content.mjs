@@ -38,9 +38,9 @@ export const singletons = {
     privacy_page: "#pages:/ochrana-osobnich-udaju",
     service_cta_label: "Poptat službu",
     service_highlights_title: "Co zahrnuje",
-    service_other_eyebrow: null,
+    service_other_eyebrow: "Nabídka",
     service_other_title: "Další služby",
-    service_form_eyebrow: null,
+    service_form_eyebrow: "Poptávka",
     service_form_title: "Poptejte službu",
     service_form_text: FORM_TEXT,
     service_form_location: HQ,
@@ -273,7 +273,7 @@ export const collections = {
           ],
         }),
         block("block_stats", {
-          eyebrow: null,
+          eyebrow: "Z Včelákova",
           title: "Kontejner přistavíme, naložíme a odvezeme",
           text:
             "Kontejnery, autodoprava a zemní práce pro rodinné domy, chalupy, zahrady i menší stavby. " +
@@ -288,13 +288,13 @@ export const collections = {
           ],
         }),
         block("block_services", {
-          eyebrow: null,
+          eyebrow: "Služby",
           title: "Co pro vás uděláme",
           text: null,
           background: "surface",
         }),
         block("block_tiles", {
-          eyebrow: null,
+          eyebrow: "Druhy odpadu",
           title: "Co odvezeme v kontejneru",
           text: "Velikost kontejneru a cenu likvidace domluvíme podle toho, co v něm pojede.",
           variant: "overlay",
@@ -312,7 +312,7 @@ export const collections = {
           ],
         }),
         block("block_image_text", {
-          eyebrow: null,
+          eyebrow: "Zemní práce",
           title: "Kontejner i bagr od jednoho dodavatele",
           text:
             "Když stavíte nebo bouráte, nemusíte shánět zvlášť bagr, odvoz zeminy a kontejner na suť. " +
@@ -324,7 +324,7 @@ export const collections = {
           button_url: "/sluzby/zemni-prace",
         }),
         block("block_feature_band", {
-          eyebrow: null,
+          eyebrow: "Výhody",
           title: "Proč objednat u nás",
           text: "Malá firma z Včelákova. Domluvíte se s člověkem, který pak přijede.",
           image: "@band-why",
@@ -359,9 +359,9 @@ export const collections = {
           size: "page",
           buttons: [{ label: "Poptat službu", url: "#formular", variant: "primary" }],
         }),
-        block("block_services", { eyebrow: null, title: "S čím pomůžeme", text: null, background: "white" }),
+        block("block_services", { eyebrow: "Přehled", title: "S čím pomůžeme", text: null, background: "white" }),
         block("block_image_text", {
-          eyebrow: null,
+          eyebrow: "Vyklízení",
           title: "Vyklízení domů, půd a sklepů",
           text:
             "Přijedeme s dodávkou nebo přistavíme kontejner. Vybavení vyneseme, naložíme a odvezeme, " +
@@ -373,7 +373,7 @@ export const collections = {
           button_url: "/sluzby/stehovani-a-vyklizeni",
         }),
         block("block_steps", {
-          eyebrow: null,
+          eyebrow: "Postup",
           title: "Jak objednat kontejner",
           text: null,
           steps: [
@@ -384,7 +384,7 @@ export const collections = {
           ],
         }),
         block("block_faq", {
-          eyebrow: null,
+          eyebrow: "Otázky",
           title: "Časté dotazy",
           items: [
             {
@@ -414,7 +414,7 @@ export const collections = {
         block("block_form", {
           location: HQ,
           anchor: "formular",
-          eyebrow: null,
+          eyebrow: "Poptávka",
           title: "Poptejte službu",
           text: FORM_TEXT,
         }),
@@ -438,7 +438,7 @@ export const collections = {
           buttons: [{ label: "Objednat kontejner", url: "/kontakt#formular", variant: "primary" }],
         }),
         block("block_text", {
-          eyebrow: null,
+          eyebrow: "Ceny",
           title: "Kontejnery, doprava a práce",
           layout: "stacked",
           background: "white",
@@ -459,7 +459,7 @@ export const collections = {
           ].join("\n"),
         }),
         block("block_text", {
-          eyebrow: null,
+          eyebrow: "Výpočet",
           title: "Jak se počítá cena kontejneru",
           layout: "split",
           background: "surface",
@@ -499,18 +499,18 @@ export const collections = {
             { label: "Napsat zprávu", url: "#formular", variant: "outline" },
           ],
         }),
-        block("block_locations", { eyebrow: null, title: "Kde nás najdete" }),
+        block("block_locations", { eyebrow: "Provozovna", title: "Kde nás najdete" }),
         block("block_form", {
           location: HQ,
           anchor: "formular",
-          eyebrow: null,
+          eyebrow: "Formulář",
           title: "Napište nám",
           text:
             "Popište, co potřebujete – kam a na kdy kontejner, co v něm pojede, nebo rozsah zemních prací. " +
             "Ozveme se a domluvíme cenu i termín.",
         }),
         block("block_text", {
-          eyebrow: null,
+          eyebrow: "Firma",
           title: "Fakturační údaje",
           text: [
             "**Jaroslav Coufal**  ",
