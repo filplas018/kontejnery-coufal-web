@@ -2,13 +2,14 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Hlavní akce = červená výplň s bílým textem (kontrast viz globals.css); hranaté
+// Hlavní akce = žlutá výplň s černým textem; na žluté ploše (Výzva, banner) ji zastupuje černá (dark).
 const VARIANTS = {
-  primary: "bg-brand-500 text-on-brand hover:bg-brand-600",
-  outline: "border-2 border-ink text-ink hover:bg-ink hover:text-white",
-  "outline-light": "border-2 border-white/70 text-white hover:border-white hover:bg-white hover:text-ink",
-  // Na výplni v barvě webu (pruh Výzva, banner s motivem Barva webu)
-  dark: "bg-ink text-white hover:bg-ink-soft",
+  primary: "bg-brand text-on-brand outline-ink hover:bg-ink hover:text-brand",
+  // Na tmavém pozadí by tlačítko při najetí v ink zmizelo
+  "primary-on-dark": "bg-brand text-on-brand outline-white hover:bg-white",
+  dark: "bg-ink text-white outline-ink hover:bg-white hover:text-ink",
+  outline: "border-2 border-ink text-ink outline-ink hover:bg-ink hover:text-white",
+  "outline-light": "border-2 border-white text-white outline-white hover:bg-white hover:text-ink",
 } as const;
 
 type Props = {
@@ -21,7 +22,7 @@ type Props = {
 };
 
 export const BUTTON_BASE =
-  "group/button inline-flex items-center justify-center gap-3 px-7 py-4 text-base leading-none font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
+  "group/button inline-flex min-h-14 items-center justify-center gap-3 px-7 py-3 text-lg leading-tight font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-3";
 
 export function ButtonLink({ href, children, variant = "primary", arrow = false, className = "", onClick }: Props) {
   return (

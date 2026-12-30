@@ -28,7 +28,7 @@ export const singletons = {
     seo_description:
       "Pronájem kontejnerů, odvoz odpadu, zemní práce, dovoz sypkých materiálů a stěhování. " +
       "Jaroslav Coufal z Včelákova – Hlinecko, Skutečsko a Chrudimsko.",
-    og_image: "@hero-home",
+    og_image: "@about-site",
     header_cta_label: "Objednat kontejner",
     header_cta_url: "/kontakt#formular",
     footer_text:
@@ -38,9 +38,9 @@ export const singletons = {
     privacy_page: "#pages:/ochrana-osobnich-udaju",
     service_cta_label: "Poptat službu",
     service_highlights_title: "Co zahrnuje",
-    service_other_eyebrow: "Nabídka",
+    service_other_eyebrow: null,
     service_other_title: "Další služby",
-    service_form_eyebrow: "Poptávka",
+    service_form_eyebrow: null,
     service_form_title: "Poptejte službu",
     service_form_text: FORM_TEXT,
     service_form_location: HQ,
@@ -72,7 +72,7 @@ export const collections = {
       status: "published",
       title: "Pronájem kontejnerů",
       slug: "kontejnery",
-      icon: "skip-container",
+      icon: "roll-off-container",
       summary:
         "Kontejner přistavíme k domu, na zahradu nebo na stavbu a plný odvezeme. Přistavení 300 Kč, pronájem 100 Kč za den.",
       image: "@service-containers",
@@ -260,9 +260,9 @@ export const collections = {
       seo_description: null,
       blocks: [
         block("block_hero", {
-          title: "Kontejnery, odvoz a zemní práce",
+          title: "Kontejner přivezeme, plný odvezeme",
           text:
-            "Přistavíme kontejner, odvezeme suť i starý nábytek a vykopeme základy nebo přípojku. " +
+            "Na suť, zeminu, větve i starý nábytek. Vykopeme také základy nebo přípojku. " +
             "Z Včelákova jezdíme po Hlinecku, Skutečsku a Chrudimsku.",
           image: "@hero-home",
           video: "@hero-home-video",
@@ -273,31 +273,31 @@ export const collections = {
           ],
         }),
         block("block_stats", {
-          eyebrow: "Z Včelákova",
-          title: "Kontejner přistavíme, naložíme a odvezeme",
-          text:
-            "Kontejnery, autodoprava a zemní práce pro rodinné domy, chalupy, zahrady i menší stavby. " +
-            "Kdo se s vámi domluví po telefonu, ten vám kontejner i přiveze.",
+          eyebrow: null,
+          title: "Kolik to stojí",
+          text: "Ceny jsou konečné, nejsme plátci DPH. Přesnou cenu vaší zakázky řekneme vždy předem.",
           button_label: "Celý ceník",
           button_url: "/cenik",
           stats: [
             { value: "300 Kč", label: "přistavení kontejneru" },
             { value: "100 Kč", label: "pronájem kontejneru za den" },
-            { value: "2 t / 4 t", label: "bagry na výkopy a terénní úpravy" },
-            { value: "3,5 t", label: "dodávka na stěhování a menší převozy" },
+            { value: "od 1 500 Kč", label: "likvidace odpadu podle druhu a množství" },
+            { value: "od 35 Kč", label: "doprava nákladním autem za kilometr" },
           ],
         }),
         block("block_services", {
-          eyebrow: "Služby",
+          eyebrow: null,
           title: "Co pro vás uděláme",
           text: null,
           background: "surface",
         }),
         block("block_tiles", {
-          eyebrow: "Druhy odpadu",
-          title: "Co odvezeme v kontejneru",
-          text: "Velikost kontejneru a cenu likvidace domluvíme podle toho, co v něm pojede.",
-          variant: "overlay",
+          eyebrow: null,
+          title: "Co do kontejneru patří",
+          text:
+            "Velikost kontejneru a cenu likvidace domluvíme podle toho, co v něm pojede. " +
+            "Eternit, barvy, oleje a pneumatiky patří do sběrného dvora.",
+          variant: "containers",
           background: "dark",
           tiles: [
             { sort: 1, title: "Stavební suť", text: "Cihly, beton, omítky a obklady z bourání a rekonstrukcí.", image: "@tile-rubble" },
@@ -311,34 +311,33 @@ export const collections = {
             },
           ],
         }),
-        block("block_image_text", {
-          eyebrow: "Zemní práce",
-          title: "Kontejner i bagr od jednoho dodavatele",
-          text:
-            "Když stavíte nebo bouráte, nemusíte shánět zvlášť bagr, odvoz zeminy a kontejner na suť. " +
-            "Vykopeme, naložíme a odvezeme – a termíny si pohlídáme sami.",
-          image: "@about-site",
-          image_position: "left",
-          background: "white",
-          button_label: "Zemní práce",
-          button_url: "/sluzby/zemni-prace",
+        block("block_steps", {
+          eyebrow: null,
+          title: "Jak objednat kontejner",
+          text: null,
+          steps: [
+            { title: "Zavoláte nebo napíšete", text: "Řeknete, co budete vyhazovat, kam kontejner přistavit a na jak dlouho." },
+            { title: "Domluvíme termín", text: "Doporučíme velikost kontejneru a řekneme cenu dopravy i likvidace." },
+            { title: "Přistavíme kontejner", text: "Složíme ho, kam se domluvíme: k domu, na zahradu nebo na stavbu." },
+            { title: "Odvezeme odpad", text: "Plný kontejner naložíme a odpad předáme do zařízení, které ho smí převzít." },
+          ],
         }),
         block("block_feature_band", {
-          eyebrow: "Výhody",
+          eyebrow: null,
           title: "Proč objednat u nás",
-          text: "Malá firma z Včelákova. Domluvíte se s člověkem, který pak přijede.",
-          image: "@band-why",
+          text: "Jsme malá firma z Včelákova. Domluvíte se s člověkem, který pak přijede.",
+          image: "@about-site",
           points: [
-            { text: "Cenu víte předem – ceník je na webu" },
+            { text: "Cenu znáte předem, ceník je na webu" },
             { text: "Kontejner postavíme, kam potřebujete, i na zahradu" },
+            { text: "Kontejner i bagr máte od jednoho dodavatele" },
             { text: "Odpad předáme do zařízení, které ho smí převzít" },
-            { text: "Nejsme plátci DPH – uvedené ceny jsou konečné" },
           ],
         }),
         block("block_cta", {
           title: "Potřebujete kontejner?",
           text: "Zavolejte nebo napište, kam a na kdy ho chcete. Domluvíme velikost i odvoz.",
-          button_label: "Objednat kontejner",
+          button_label: "Napsat poptávku",
           button_url: "/kontakt#formular",
         }),
       ],
@@ -359,32 +358,33 @@ export const collections = {
           size: "page",
           buttons: [{ label: "Poptat službu", url: "#formular", variant: "primary" }],
         }),
-        block("block_services", { eyebrow: "Přehled", title: "S čím pomůžeme", text: null, background: "white" }),
+        block("block_services", { eyebrow: null, title: "S čím pomůžeme", text: null, background: "surface" }),
         block("block_image_text", {
-          eyebrow: "Vyklízení",
+          eyebrow: null,
+          title: "Kontejner i bagr od jednoho dodavatele",
+          text:
+            "Když stavíte nebo bouráte, nemusíte shánět zvlášť bagr, odvoz zeminy a kontejner na suť. " +
+            "Vykopeme, naložíme a odvezeme. Termíny si pohlídáme sami.",
+          image: "@about-site",
+          image_position: "left",
+          background: "white",
+          button_label: "Zemní práce",
+          button_url: "/sluzby/zemni-prace",
+        }),
+        block("block_image_text", {
+          eyebrow: null,
           title: "Vyklízení domů, půd a sklepů",
           text:
             "Přijedeme s dodávkou nebo přistavíme kontejner. Vybavení vyneseme, naložíme a odvezeme, " +
             "odpad předáme k likvidaci. Po nás zůstane prázdný prostor.",
           image: "@clearing",
           image_position: "right",
-          background: "surface",
+          background: "white",
           button_label: "Stěhování a vyklízení",
           button_url: "/sluzby/stehovani-a-vyklizeni",
         }),
-        block("block_steps", {
-          eyebrow: "Postup",
-          title: "Jak objednat kontejner",
-          text: null,
-          steps: [
-            { title: "Zavoláte nebo napíšete", text: "Řeknete, co budete vyhazovat, kam kontejner přistavit a na jak dlouho." },
-            { title: "Domluvíme termín", text: "Doporučíme velikost kontejneru a řekneme cenu dopravy i likvidace." },
-            { title: "Přistavíme kontejner", text: "Složíme ho, kam se domluvíme – k domu, na zahradu nebo na stavbu." },
-            { title: "Odvezeme odpad", text: "Plný kontejner naložíme a odpad předáme do zařízení, které ho smí převzít." },
-          ],
-        }),
         block("block_faq", {
-          eyebrow: "Otázky",
+          eyebrow: null,
           title: "Časté dotazy",
           items: [
             {
@@ -414,7 +414,7 @@ export const collections = {
         block("block_form", {
           location: HQ,
           anchor: "formular",
-          eyebrow: "Poptávka",
+          eyebrow: null,
           title: "Poptejte službu",
           text: FORM_TEXT,
         }),
@@ -437,41 +437,47 @@ export const collections = {
           size: "page",
           buttons: [{ label: "Objednat kontejner", url: "/kontakt#formular", variant: "primary" }],
         }),
-        block("block_text", {
-          eyebrow: "Ceny",
-          title: "Kontejnery, doprava a práce",
-          layout: "stacked",
-          background: "white",
-          text: [
-            "| Služba | Cena |",
-            "| --- | --- |",
-            "| Přistavení kontejneru | **300 Kč** |",
-            "| Pronájem kontejneru | **100 Kč** za den |",
-            "| Likvidace odpadu | od **1 500 Kč** |",
-            "| Doprava nákladním vozem | od **35 Kč** za km |",
-            "| Doprava dodávkou do 3,5 t | od **10 Kč** za km |",
-            "| Dovoz sypkých materiálů nebo betonu | od **1 000 Kč** |",
-            "| Stěhování nebo převoz | od **2 000 Kč** |",
-            "| Zemní práce ručně | od **500 Kč** |",
-            "| Zemní práce bagrem 2 t / 4 t | od **1 500 Kč** |",
-            "",
-            "Ceny zemních prací a likvidace odpadu záleží na rozsahu a druhu odpadu – domluvíme je předem.",
-          ].join("\n"),
+        block("block_prices", {
+          eyebrow: null,
+          title: "Co kolik stojí",
+          text: "Kde je u ceny „od“, záleží na rozsahu práce, druhu odpadu nebo vzdálenosti. Domluvíme ji předem.",
+          groups: [
+            {
+              title: "Kontejner",
+              items: [
+                { name: "Přistavení", price: "300 Kč", detail: "jednorázově" },
+                { name: "Pronájem", price: "100 Kč", detail: "za každý den" },
+                { name: "Likvidace odpadu", price: "od 1 500 Kč", detail: "podle druhu a množství" },
+              ],
+            },
+            {
+              title: "Doprava a stěhování",
+              items: [
+                { name: "Nákladní auto", price: "od 35 Kč", detail: "za kilometr" },
+                { name: "Dodávka do 3,5 t", price: "od 10 Kč", detail: "za kilometr" },
+                { name: "Stěhování nebo převoz", price: "od 2 000 Kč", detail: "podle rozsahu" },
+              ],
+            },
+            {
+              title: "Zemní práce a materiál",
+              items: [
+                { name: "Ruční výkop", price: "od 500 Kč", detail: "podle rozsahu" },
+                { name: "Výkop bagrem", price: "od 1 500 Kč", detail: "stroj 2 t nebo 4 t" },
+                { name: "Dovoz materiálu", price: "od 1 000 Kč", detail: "písek, štěrk, zemina nebo beton" },
+              ],
+            },
+          ],
         }),
-        block("block_text", {
-          eyebrow: "Výpočet",
+        block("block_image_text", {
+          eyebrow: null,
           title: "Jak se počítá cena kontejneru",
-          layout: "split",
+          text:
+            "Zaplatíte přistavení, pronájem za dny, kdy kontejner stojí u vás, dopravu a likvidaci odpadu. Suť, " +
+            "zemina, zeleň a objemný odpad mají každý jinou cenu. Proto se vždy zeptáme, co v kontejneru pojede, " +
+            "a cenu řekneme dopředu.",
+          image: "@service-earthworks",
+          image_position: "left",
           background: "surface",
-          text: [
-            "Cena se skládá z **přistavení**, **pronájmu** za dny, kdy kontejner stojí u vás, **dopravy** " +
-              "a **likvidace** odpadu.",
-            "",
-            "Likvidace se liší podle druhu odpadu – suť, zemina, zeleň a objemný odpad mají každý jinou cenu. " +
-              "Proto se vždy zeptáme, co v kontejneru pojede, a cenu řekneme dopředu.",
-          ].join("\n"),
-          button_label: "Napsat poptávku",
-          button_url: "/kontakt#formular",
         }),
         block("block_cta", {
           title: "Spočítáme vám cenu předem",
@@ -492,25 +498,25 @@ export const collections = {
         block("block_hero", {
           title: "Kontakt",
           text: "Nejrychleji se domluvíme po telefonu. Můžete také napsat přes formulář níže.",
-          image: "@hero-contact",
+          image: "@service-transport",
           size: "page",
           buttons: [
             { label: `Zavolat ${PHONE}`, url: "tel:+420732704984", variant: "primary" },
             { label: "Napsat zprávu", url: "#formular", variant: "outline" },
           ],
         }),
-        block("block_locations", { eyebrow: "Provozovna", title: "Kde nás najdete" }),
+        block("block_locations", { eyebrow: null, title: "Kde nás najdete" }),
         block("block_form", {
           location: HQ,
           anchor: "formular",
-          eyebrow: "Formulář",
+          eyebrow: null,
           title: "Napište nám",
           text:
             "Popište, co potřebujete – kam a na kdy kontejner, co v něm pojede, nebo rozsah zemních prací. " +
             "Ozveme se a domluvíme cenu i termín.",
         }),
         block("block_text", {
-          eyebrow: "Firma",
+          eyebrow: null,
           title: "Fakturační údaje",
           text: [
             "**Jaroslav Coufal**  ",

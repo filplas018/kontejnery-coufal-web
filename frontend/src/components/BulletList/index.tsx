@@ -1,27 +1,28 @@
 import { Check } from "lucide-react";
 
 import { revealDelay } from "@/lib/reveal";
+import { tidyText } from "@/lib/typography";
 
 type Props = {
   items: string[];
-  tone?: "light" | "dark";
 };
 
-// Odrážky s fajfkou v červeném čtverci (výhody, co služba zahrnuje).
-export function BulletList({ items, tone = "light" }: Props) {
+// Odrážky s fajfkou ve žlutém čtverci, oddělené linkou (výhody, co služba zahrnuje). Barvu textu a linek
+// dědí z okolí, takže fungují na světlém i tmavém pozadí.
+export function BulletList({ items }: Props) {
   return (
-    <ul className="grid gap-4">
+    <ul className="border-t border-current/20">
       {items.map((item, index) => (
         <li
           key={item}
           data-reveal
           style={revealDelay(index, items.length)}
-          className={`flex items-start gap-4 text-lg font-medium ${tone === "dark" ? "text-white" : "text-ink"}`}
+          className="flex items-start gap-4 border-b border-current/20 py-4 text-lg leading-snug font-semibold"
         >
-          <span aria-hidden="true" className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center bg-brand-500 text-white">
-            <Check className="size-4" strokeWidth={3} />
+          <span aria-hidden="true" className="inline-flex size-6 shrink-0 items-center justify-center bg-brand text-on-brand">
+            <Check className="size-4" strokeWidth={3.5} />
           </span>
-          {item}
+          {tidyText(item)}
         </li>
       ))}
     </ul>

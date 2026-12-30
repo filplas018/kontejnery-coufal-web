@@ -1,102 +1,151 @@
 @import "tailwindcss";
 
 @theme {
-  /* Archivo (OFL, app/fonts, načítá next/font/local v layout.tsx – žádný požadavek na cizí doménu).
-     Jeden variabilní soubor s osou šířky: text v normální šířce, nadpisy a čísla rozšířené
-     (display-heading) – široké tučné písmo jako nápisy na nákladních autech. */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Písma (OFL, app/fonts, načítá next/font/local v layout.tsx – žádný požadavek na cizí doménu).
+     Nadpisy, ceny a telefon: Sofia Sans Extra Condensed – úzké tučné písmo jako cedule KONTEJNERY na dveřích auta.
+     Text: Sofia Sans, stejná rodina v běžné šířce. */
+  --font-sans: var(--font-sofia-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
 
-  /* Barva webu – signální červená (barva nákladních plachet a výstražných tabulí, ne neonová).
-     brand-500 = výplň tlačítek a pruhů (bílý text on-brand), brand-600 = hover výplně,
-     brand-700 = odkazy a drobný text na světlém pozadí, brand-400 = akcent a odkazy v tmavých sekcích.
-     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 5.0:1, brand-500 na bílé 5.0:1, brand-700 na bílé 7.8:1,
-     brand-700 na surface 6.9:1, brand-400 na ink 6.1:1, brand-400 na ink-soft 5.4:1. */
-  --color-brand-50: #fdf2f1;
-  --color-brand-100: #fbe1de;
-  --color-brand-200: #f7c3be;
-  --color-brand-300: #f0968e;
-  --color-brand-400: #f2685d;
-  --color-brand-500: #d7261b;
-  --color-brand-600: #b81d15;
-  --color-brand-700: #a3170f;
-  --color-brand-800: #8a140e;
-  --color-brand-900: #6e120d;
-  --color-brand-950: #3d0906;
-  /* Text na výplni brand-500 (tlačítka, pruh Výzva, banner) */
-  --color-on-brand: #ffffff;
+  /* Velikosti nadpisů (utility text-hero, text-title, text-section) – plynule podle šířky okna */
+  --text-hero: clamp(3.5rem, 2.2rem + 5.2vw, 7.25rem);
+  --text-title: clamp(3rem, 2.2rem + 3.2vw, 5.5rem);
+  --text-section: clamp(2.5rem, 2rem + 2vw, 4rem);
 
-  /* Černá pro text, tmavé sekce a patičku; karty na tmavém; teplá světlá šedá pro světlé sekce a pole */
-  --color-ink: #141414;
-  --color-ink-soft: #1f1f1f;
-  --color-surface: #f2f1ee;
+  /* Žlutá podle kabiny auta a bagru. Je to barva plochy (panel v hero, tlačítka, kontejnery), ne textu:
+     na bílé má kontrast jen 1.5:1. Text na ní je vždy on-brand (ink, 11.6:1), jako text a ikona se smí
+     objevit jen na ink (11.6:1). */
+  --color-brand: #ffcb05;
+  --color-brand-dark: #eab600;
+  --color-on-brand: #16191c;
+
+  /* Asfalt: text, tmavé sekce a patička; ink-soft jsou plochy na tmavém. Surface: světle šedá betonu. */
+  --color-ink: #16191c;
+  --color-ink-soft: #252a2f;
+  --color-surface: #eef0f0;
+
+  /* Šířka obsahu webu (components/Container) – počítá s ní i mřížka hero a pruhu s výhodami (split-grid) */
+  --container-site: 88rem;
+}
+
+/* Skok na kotvu a na pole formuláře se zastaví pod pevnou hlavičkou (výška jako components/SiteHeader) */
+html {
+  @apply scroll-pt-16 md:scroll-pt-20;
 }
 
 body {
   @apply bg-white font-sans text-ink antialiased;
 }
 
-/* --- Doplňky vzhledu ------------------------------------------------------------------------------
-   Hranatý web bez zaoblení a stínů; místo nich motivy z kontejnerů a stavby:
-   - kolo (components/Wheel): výřez kola v rohu sekce, při scrollu se otáčí,
-   - auto s kontejnerem (components/ContainerIcons): přijede po silnici do pruhu Výzva, v Postupu jede
-     po silnici pod kroky podle scrollu,
-   - notch: zkosený pravý horní roh – karty a fotky služeb (rohy kontejnerových dílů),
-   - corner-marks: červené rohy kolem fotky v bloku Fotka a text (rámeček jako u nákladového prostoru). */
-@utility notch {
-  clip-path: polygon(0 0, calc(100% - var(--notch, 1.5rem)) 0, 100% var(--notch, 1.5rem), 100% 100%, 0 100%);
+::selection {
+  @apply bg-brand text-on-brand;
 }
 
-@utility corner-marks {
-  --mark: var(--color-brand-500);
-  background:
-    linear-gradient(var(--mark), var(--mark)) top left / 3rem 0.375rem no-repeat,
-    linear-gradient(var(--mark), var(--mark)) top left / 0.375rem 3rem no-repeat,
-    linear-gradient(var(--mark), var(--mark)) bottom right / 3rem 0.375rem no-repeat,
-    linear-gradient(var(--mark), var(--mark)) bottom right / 0.375rem 3rem no-repeat;
-}
-
-/* Nadpisy a velká čísla: rozšířený Archivo, těsný řádek; malá písmena, verzálky jen u drobných popisků */
+/* Nadpisy, ceny a telefon */
 @utility display-heading {
   font-family: var(--font-display);
-  font-weight: 750;
-  font-stretch: 115%;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  line-height: 0.95;
   text-wrap: balance;
 }
 
-/* Typografie obsahu článků z Markdownu */
+/* --- Mřížka přes celou šířku okna ----------------------------------------------------------------
+   Hero a pruh s výhodami: text a fotka až do kraje okna. Panel s textem je přesně pět z dvanácti sloupců
+   obsahu, takže text začíná na stejné svislici jako všechny ostatní sekce a fotka v pruhu na šestém sloupci
+   (v hero začíná fotka už uprostřed panelu a pod textem se z podkladu vynořuje – hero-fade).
+   Rodič musí být kontejner (utility @container) – cqw na rozdíl od vw nepočítá posuvník.
+   2.5rem = vnitřní okraj Container od lg, 3rem = dva okraje bez jedné mezery mřížky (2 × 2.5 − 2). */
+@utility split-grid {
+  --edge: calc(max(0px, (100cqw - var(--container-site)) / 2) + 2.5rem);
+  --panel: calc(var(--edge) + (min(100cqw, var(--container-site)) - 3rem) * 5 / 12);
+  grid-template-columns: var(--panel) minmax(0, 1fr);
+}
+
+@utility split-grid-reverse {
+  --edge: calc(max(0px, (100cqw - var(--container-site)) / 2) + 2.5rem);
+  --panel: calc(var(--edge) + (min(100cqw, var(--container-site)) - 3rem) * 5 / 12);
+  grid-template-columns: minmax(0, 1fr) var(--panel);
+}
+
+/* Přechod podkladu hero (ink) do fotky. Na mobilu zespodu, kde přes fotku zasahuje text, od lg zleva: fotka
+   začíná v polovině panelu (0.5 × --panel) a za jeho pravým okrajem, kde text končí, má podklad ještě 60 %
+   krytí – bílý nadpis tam má i na úplně bílé fotce kontrast 4.7:1. */
+@utility hero-fade {
+  background-image: linear-gradient(
+    to top,
+    var(--color-ink) 2px,
+    rgb(22 25 28 / 0.88) 14%,
+    rgb(22 25 28 / 0.6) 28%,
+    rgb(22 25 28 / 0.25) 44%,
+    transparent 62%
+  );
+
+  @media (width >= 64rem) {
+    background-image: linear-gradient(
+      to right,
+      var(--color-ink) 2px,
+      rgb(22 25 28 / 0.95) calc(var(--panel) * 0.14),
+      rgb(22 25 28 / 0.82) calc(var(--panel) * 0.32),
+      rgb(22 25 28 / 0.6) calc(var(--panel) * 0.5),
+      rgb(22 25 28 / 0.28) calc(var(--panel) * 0.72),
+      rgb(22 25 28 / 0.08) calc(var(--panel) * 0.92),
+      transparent calc(var(--panel) * 1.1)
+    );
+  }
+}
+
+/* Dvě sekce se stejným pozadím za sebou: mezera mezi nimi je jedno odsazení, ne dvě. Sekce s kotvou si
+   horní odsazení nechává, aby se po skoku na ni nadpis nelepil na hlavičku. */
+@utility section-stack {
+  [data-background="white"] + &[data-background="white"]:not([id]),
+  [data-background="surface"] + &[data-background="surface"]:not([id]),
+  [data-background="dark"] + &[data-background="dark"]:not([id]) {
+    padding-top: 0;
+  }
+}
+
+/* Žebra kontejneru s cenami (components/PriceContainer) mezi poli mřížky: svislá mezi sloupci, vodorovná mezi
+   řádky. Rámeček každého pole mimo mřížku první řádky a sloupce ořízne overflow, takže stačí jedno pravidlo. */
+@utility container-ribs {
+  overflow: hidden;
+
+  & > * {
+    margin: -6px 0 0 -6px;
+    border: solid rgb(255 255 255 / 0.14);
+    border-width: 6px 0 0 6px;
+  }
+}
+
+/* Typografie obsahu z Markdownu */
 .prose-content {
   @apply space-y-5 leading-relaxed;
 
   & h2 {
-    @apply mt-12 font-display text-2xl leading-tight font-bold tracking-tight md:text-3xl;
-    font-stretch: 115%;
+    @apply mt-14 font-display text-4xl leading-none font-extrabold text-ink first:mt-0;
   }
 
   & strong {
-    @apply font-semibold text-ink;
+    @apply font-bold text-ink;
   }
 
   & h3 {
-    @apply mt-8 text-xl font-semibold;
+    @apply mt-8 text-xl font-bold text-ink;
   }
 
   & a {
-    @apply font-medium text-brand-700 underline underline-offset-4 hover:text-ink;
+    @apply font-semibold text-ink underline decoration-brand decoration-[3px] underline-offset-4 hover:bg-brand;
   }
 
   & ul {
-    @apply list-[square] pl-6 marker:text-brand-500;
+    @apply list-[square] space-y-1.5 pl-5;
   }
 
   & ol {
-    @apply list-decimal pl-6 marker:font-semibold marker:text-brand-700;
+    @apply list-decimal space-y-1.5 pl-6 marker:font-semibold;
   }
 
   & blockquote {
-    @apply border-l-4 border-brand-500 pl-4 italic;
+    @apply border-l-4 border-ink pl-5;
   }
 
   & pre {
@@ -107,26 +156,16 @@ body {
     @apply font-mono text-sm;
   }
 
-
-  /* Ceník: hlavička černá, řádky oddělené linkou, čísla stejně široká (zarovnaná pod sebou) */
   & table {
-    @apply w-full border-collapse text-left text-base tabular-nums;
+    @apply w-full border-collapse text-left;
   }
 
   & thead th {
-    @apply bg-ink px-4 py-3 text-xs font-semibold tracking-wider text-white uppercase;
+    @apply border-b-[3px] border-ink pr-6 pb-3 text-base font-semibold last:pr-0;
   }
 
   & tbody td {
-    @apply border-b border-ink/15 px-4 py-3.5 align-top;
-  }
-
-  & tbody tr:hover td {
-    @apply bg-surface;
-  }
-
-  & td strong {
-    @apply whitespace-nowrap;
+    @apply border-b border-ink/15 py-4 pr-6 align-baseline last:pr-0;
   }
 
   & .table-scroll {
@@ -138,29 +177,17 @@ body {
    nepřebily – ta nejsou ve vrstvě (@layer) Tailwindu. */
 .prose-on-dark .prose-content {
   & a {
-    @apply text-brand-400 hover:text-white;
+    @apply text-white hover:bg-transparent hover:text-brand;
   }
 
-  & strong {
+  & :is(h2, h3, strong) {
     @apply text-white;
-  }
-
-  & li::marker {
-    @apply text-brand-400;
   }
 }
 
 .prose-on-brand .prose-content {
   & a {
-    @apply text-on-brand hover:opacity-70;
-  }
-
-  & strong {
-    @apply text-on-brand;
-  }
-
-  & li::marker {
-    color: currentColor;
+    @apply decoration-ink hover:bg-transparent hover:decoration-2;
   }
 }
 
@@ -182,15 +209,33 @@ body {
 }
 
 /* Pohyb podle scrollu: proměnné nastavuje components/ScrollEffects/useScrollMotion (jen s JavaScriptem
-   a bez „omezit pohyb“, jinak chybí a kola i auto stojí ve výchozí poloze).
+   a bez „omezit pohyb“, jinak chybí a všechno stojí v cílové poloze).
    Kolo v rohu sekce: jedna otáčka za celou délku stránky. */
 .wheel-roll {
   rotate: calc(var(--page-progress, 0) * 1turn);
 }
 
-/* Auto v Postupu jede zleva doprava po silnici (šířka auta size-14 = 3.5rem) */
+/* Auto v Postupu (components/ProcessSteps): jede zleva doprava, kola se točí a na konci cesty má naložíno. */
 .truck-along {
-  left: calc(var(--track-progress, 0) * (100% - 3.5rem));
+  left: calc(var(--track-progress, 1) * (100% - var(--truck-width)));
+}
+
+.truck-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: calc(var(--track-progress, 0) * var(--truck-turns, 0) * 1turn);
+}
+
+.truck-load {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  scale: 1 clamp(0, (var(--track-progress, 1) - 0.65) * 4, 1);
+}
+
+/* Číslo kroku se rozsvítí, když k němu auto dojede (--step = pořadí kroku od nuly, --steps = počet) */
+.step-marker {
+  --reached: clamp(0, var(--track-progress, 1) * var(--steps) - var(--step) + 0.35, 1);
+  background-color: color-mix(in srgb, var(--color-brand) calc(var(--reached) * 100%), var(--color-surface));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -215,13 +260,42 @@ body {
     animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* Auto v pruhu Výzva přijede, když pruh vjede do obrazovky (stejný mechanismus jako data-reveal) */
-  .reveal-ready [data-reveal] .truck-on-reveal {
-    transition: transform 2s cubic-bezier(0.25, 1, 0.4, 1) 0.2s;
+  /* Auto ve Výzvě přijede, když pruh vjede do obrazovky (stejný mechanismus jako data-reveal) */
+  .reveal-ready [data-reveal] :is(.truck-on-reveal, .truck-on-reveal .truck-wheel) {
+    transition:
+      transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+      rotate 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
   }
 
   .reveal-ready [data-reveal]:not([data-revealed]) .truck-on-reveal {
-    transform: translate3d(-70vw, 0, 0);
+    transform: translate3d(-80vw, 0, 0);
+  }
+
+  .reveal-ready [data-reveal]:not([data-revealed]) .truck-on-reveal .truck-wheel {
+    rotate: -9turn;
+  }
+
+  /* Kontejner s cenami (components/PriceContainer) dosedne jako z auta: nejdřív zadní kolečka, pak strana s hákem.
+     Jen vedle sebe (lg) – vysoký kontejner s poli pod sebou by při naklonění přečníval přes okraj. */
+  @media (width >= 64rem) {
+    .reveal-ready [data-reveal] .container-set-down {
+      transform-origin: 100% 100%;
+      transition: rotate 0.7s cubic-bezier(0.5, 0, 0.3, 1) 0.45s;
+    }
+
+    .reveal-ready [data-reveal]:not([data-revealed]) .container-set-down {
+      rotate: 1.6deg;
+    }
+  }
+
+  /* Naložené kontejnery (components/LoadedContainers): náklad se zvedne zpoza hrany kontejneru */
+  .reveal-ready [data-reveal] .load-on-reveal {
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 250ms);
+  }
+
+  .reveal-ready [data-reveal]:not([data-revealed]) .load-on-reveal {
+    transform: translate3d(0, 100%, 0);
   }
 }
 
@@ -234,8 +308,7 @@ html:has(.promo-banner[open]) {
 }
 
 .promo-banner::backdrop {
-  background: rgb(20 20 20 / 0.7);
-  backdrop-filter: blur(3px);
+  background: rgb(22 25 28 / 0.75);
 }
 
 @media (prefers-reduced-motion: no-preference) {

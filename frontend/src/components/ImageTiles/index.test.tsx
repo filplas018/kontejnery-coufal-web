@@ -30,7 +30,7 @@ describe("ImageTiles", () => {
     expect(tileSpans()).toEqual(spans);
   });
 
-  it.each(["overlay", "cards"] as const)("%s: nadpis, nepovinný text a dekorativní fotka jen u dlaždic s fotkou", (variant) => {
+  it.each(["containers", "overlay", "cards"] as const)("%s: nadpis, nepovinný text a dekorativní fotka jen u dlaždic s fotkou", (variant) => {
     const { container } = render(<ImageTiles tiles={tiles(2)} variant={variant} />);
 
     expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
@@ -42,6 +42,17 @@ describe("ImageTiles", () => {
     const images = container.querySelectorAll("img");
     expect(images).toHaveLength(1);
     expect(images[0]).toHaveAttribute("alt", "");
+  });
+
+  it.each([
+    [4, "lg:grid-cols-4"],
+    [8, "lg:grid-cols-4"],
+    [3, "lg:grid-cols-3"],
+    [6, "lg:grid-cols-3"],
+  ])("naložené kontejnery: %i v řadách po stejně širokých sloupcích (%s)", (count, columns) => {
+    render(<ImageTiles tiles={tiles(count)} variant="containers" />);
+
+    expect(screen.getByRole("list")).toHaveClass(columns);
   });
 
   it("karty nemají roztahování přes sloupce", () => {

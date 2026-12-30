@@ -20,6 +20,7 @@
         "block_hero",
         "block_image_text",
         "block_locations",
+        "block_prices",
         "block_services",
         "block_stats",
         "block_steps",

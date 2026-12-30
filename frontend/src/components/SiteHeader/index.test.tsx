@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
@@ -12,7 +12,6 @@ vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
 const PROPS: ComponentProps<typeof SiteHeader> = {
   siteName: "Launchpad",
   logoUrl: "https://cms.example.cz/assets/logo",
-  logoInvertedUrl: "https://cms.example.cz/assets/logo-inverted",
   links: [
     { id: 1, label: "Služby", href: "/sluzby" },
     { id: 2, label: "Obchod", href: "/obchod" },
@@ -23,13 +22,6 @@ const PROPS: ComponentProps<typeof SiteHeader> = {
   ctaUrl: "/kontakt#formular",
   phone: "+420 123 456 789",
 };
-
-function scrollTo(y: number) {
-  act(() => {
-    Object.defineProperty(window, "scrollY", { value: y, configurable: true });
-    window.dispatchEvent(new Event("scroll"));
-  });
-}
 
 function mainNavigation() {
   return within(screen.getByRole("navigation", { name: "Hlavní navigace" }));
@@ -47,7 +39,6 @@ beforeEach(() => {
 
 afterEach(() => {
   document.removeEventListener("click", preventNavigation);
-  Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
 });
 
 describe("SiteHeader", () => {
@@ -92,22 +83,22 @@ describe("SiteHeader", () => {
     expect(mainNavigation().getByRole("link", { name: "Služby" })).not.toHaveAttribute("aria-current");
   });
 
-  it("nad hero ukazuje světlé logo, po odscrollování tmavé", () => {
+  it("logo z CMS vede na úvodní stránku", () => {
     render(<SiteHeader {...PROPS} />);
-    const logo = () => screen.getByRole("img", { name: "Launchpad" });
+    const logo = screen.getByRole("img", { name: "Launchpad" });
 
-    expect(logo()).toHaveAttribute("src", PROPS.logoInvertedUrl);
-    expect(logo().closest("a")).toHaveAttribute("href", "/");
+    expect(logo).toHaveAttribute("src", PROPS.logoUrl);
+    expect(logo.closest("a")).toHaveAttribute("href", "/");
+  });
 
-    scrollTo(200);
-    expect(logo()).toHaveAttribute("src", PROPS.logoUrl);
+  it("telefon je v hlavičce pořád, nejen v mobilním menu", () => {
+    render(<SiteHeader {...PROPS} />);
 
-    scrollTo(0);
-    expect(logo()).toHaveAttribute("src", PROPS.logoInvertedUrl);
+    expect(screen.getByRole("link", { name: "+420 123 456 789" })).toHaveAttribute("href", "tel:+420123456789");
   });
 
   it("bez loga v CMS zobrazí název webu textem", () => {
-    render(<SiteHeader {...PROPS} logoUrl={null} logoInvertedUrl={null} />);
+    render(<SiteHeader {...PROPS} logoUrl={null} />);
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Launchpad" })).toHaveAttribute("href", "/");
@@ -119,7 +110,7 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: "Napište nám" })).toHaveAttribute("href", "/kontakt#formular");
   });
 
-  it("mobilní menu otevře a zavře tlačítko; otevřené menu přepne na tmavé logo", async () => {
+  it("mobilní menu otevře a zavře tlačítko", async () => {
     render(<SiteHeader {...PROPS} />);
     const toggle = screen.getByRole("button", { name: "Otevřít menu" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -130,7 +121,6 @@ describe("SiteHeader", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(toggle).toHaveAccessibleName("Zavřít menu");
     expect(toggle).toHaveAttribute("aria-controls", screen.getByRole("navigation", { name: "Mobilní navigace" }).id);
-    expect(screen.getByRole("img", { name: "Launchpad" })).toHaveAttribute("src", PROPS.logoUrl);
 
     await userEvent.click(toggle);
 

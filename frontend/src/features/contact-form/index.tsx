@@ -29,7 +29,7 @@ const CONTACT_FIELDS: FieldConfig[] = [
 ];
 
 const inputClass =
-  "mt-2 block w-full border-0 border-b-2 border-ink/20 bg-surface px-4 py-3.5 text-ink transition placeholder:text-ink/40 focus:border-brand-500 focus:bg-white focus:outline-none aria-invalid:border-red-600";
+  "mt-2 block w-full border border-ink/50 bg-white px-4 py-3.5 text-lg text-ink focus:outline-3 focus:-outline-offset-2 focus:outline-ink aria-invalid:border-red-700";
 
 type Props = {
   /** Provozovna z CMS, na jejíž e-mail server zprávu doručí; null = záložní adresa (CONTACT_EMAIL_TO). */
@@ -64,7 +64,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
     const error = errors[name];
     return (
       error && (
-        <p id={`${formId}-${name}-error`} className="mt-1.5 text-sm text-red-700">
+        <p id={`${formId}-${name}-error`} className="mt-1.5 font-medium text-red-700">
           {error}
         </p>
       )
@@ -78,7 +78,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
         <div className="grid gap-6">
           {CONTACT_FIELDS.map((field) => (
             <div key={field.name}>
-              <label htmlFor={`${formId}-${field.name}`} className="block text-sm font-semibold">
+              <label htmlFor={`${formId}-${field.name}`} className="block font-semibold">
                 {field.label}
               </label>
               <input
@@ -92,7 +92,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
           ))}
         </div>
         <div className="flex flex-col">
-          <label htmlFor={`${formId}-message`} className="block text-sm font-semibold">
+          <label htmlFor={`${formId}-message`} className="block font-semibold">
             Zpráva
           </label>
           <textarea
@@ -127,12 +127,12 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
         <button
           type="submit"
           disabled={sending}
-          className={`${BUTTON_BASE} bg-brand-500 text-on-brand hover:bg-brand-600 disabled:opacity-60`}
+          className={`${BUTTON_BASE} bg-brand text-on-brand outline-ink hover:bg-ink hover:text-brand disabled:pointer-events-none disabled:opacity-60`}
         >
           {sending ? "Odesílám…" : "Odeslat zprávu"}
         </button>
         {privacyPage && (
-          <p className="max-w-sm text-sm text-ink/60">
+          <p className="max-w-sm text-ink/75">
             Odesláním zprávy berete na vědomí{" "}
             <Link href={privacyPage.permalink} className="underline underline-offset-4 hover:text-ink">
               zpracování osobních údajů

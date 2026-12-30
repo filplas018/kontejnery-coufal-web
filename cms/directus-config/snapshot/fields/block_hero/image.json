@@ -10,7 +10,7 @@
     "group": null,
     "hidden": false,
     "interface": "file-image",
-    "note": "Ideálně na šířku, alespoň 1920 px. Bez fotky = tmavý pruh.",
+    "note": "Ideálně na šířku, alespoň 1920 px. Hlavní motiv uprostřed nebo vpravo, levý okraj je pod textem. Bez fotky se použije výchozí.",
     "options": {
       "crop": false
     },

@@ -1,25 +1,22 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { Container } from "@/components/Container";
-
 type Props = {
   imageUrl: string | null;
   children: ReactNode;
 };
 
-// Tmavá sekce přes celou šířku se ztmavenou fotkou („Proč my“).
+// Tmavý pruh s výhodami: zrcadlově k hero – fotka vlevo až do kraje okna, text v pravých pěti sloupcích
+// (split-grid-reverse v globals.css). Na mobilu fotka nad textem.
 export function FeatureBand({ imageUrl, children }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-24 md:py-32">
-      {imageUrl && (
-        <>
-          <Image src={imageUrl} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-70" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/30" />
-        </>
-      )}
-      <span aria-hidden="true" className="absolute top-0 right-0 h-2 w-[clamp(6rem,28vw,22rem)] bg-brand-500" />
-      <Container>{children}</Container>
+    <section className="@container bg-ink text-white">
+      <div className="grid lg:min-h-[40rem] lg:split-grid-reverse">
+        <div className="relative min-h-72 bg-ink-soft sm:min-h-96">
+          {imageUrl && <Image src={imageUrl} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />}
+        </div>
+        <div className="flex flex-col justify-center px-5 py-16 sm:px-8 lg:py-20 lg:pr-(--edge) lg:pl-8">{children}</div>
+      </div>
     </section>
   );
 }

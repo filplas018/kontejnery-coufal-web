@@ -42,9 +42,9 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
     <section
       role="dialog"
       aria-labelledby="cookie-consent-title"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl border-t-4 border-brand-500 bg-white p-6 text-ink shadow-2xl"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl border-[3px] border-ink bg-white p-6 text-ink"
     >
-      <h2 id="cookie-consent-title" className="text-lg font-semibold">
+      <h2 id="cookie-consent-title" className="display-heading text-3xl">
         Cookies a soukromí
       </h2>
       <p className="mt-2 text-sm text-ink/70">
@@ -69,7 +69,7 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
             <label key={category.key} className="flex items-start gap-3">
               <input
                 type="checkbox"
-                className="mt-1 accent-brand-500"
+                className="mt-1 size-4 accent-ink"
                 checked={consent.draft[category.key]}
                 onChange={() => consent.toggle(category.key)}
               />

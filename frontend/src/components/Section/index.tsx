@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/Container";
-import { Wheel, type WheelCorner } from "@/components/Wheel";
 
 // Pozadí sekce volitelné v CMS (pole Pozadí u bloků)
 const BACKGROUNDS = {
@@ -15,18 +14,14 @@ export type SectionBackground = keyof typeof BACKGROUNDS;
 type Props = {
   background?: SectionBackground | null;
   id?: string;
-  /** Užší kontejner pro čtení textu. */
-  narrow?: boolean;
-  /** Roh s dekorativním kolem (components/Wheel). */
-  wheel?: WheelCorner;
   children: ReactNode;
 };
 
-export function Section({ background, id, narrow = false, wheel, children }: Props) {
+export function Section({ background, id, children }: Props) {
+  const color = background ?? "white";
   return (
-    <section id={id} className={`relative isolate overflow-hidden py-20 md:py-28 ${BACKGROUNDS[background ?? "white"]}`}>
-      {wheel && <Wheel corner={wheel} tone={background === "dark" ? "dark" : "light"} />}
-      <Container className={narrow ? "max-w-4xl" : ""}>{children}</Container>
+    <section id={id} data-background={color} className={`section-stack py-20 md:py-28 ${BACKGROUNDS[color]}`}>
+      <Container>{children}</Container>
     </section>
   );
 }

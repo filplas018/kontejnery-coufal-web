@@ -10,13 +10,23 @@ spravuje v Directusu na `cms.<doména>`.
 Projekt je **varianta šablony bez backendu** (`make init BACKEND=no`): kontaktní formulář přijímá route
 Next.js `src/app/api/forms/contact` a poptávku jen e-mailem doručí přes Brevo – nikam se neukládá.
 
-Vzhled: hranatý, bez zaoblení a stínů; signální červená (`brand-500` `#d7261b`), černá `ink` a bílá, teplá
-šedá `surface`. Písmo Archivo (OFL, variabilní, `frontend/src/app/fonts`) – nadpisy v rozšířeném řezu.
-Doplňky: kolo v rohu sekce, které se při scrollu otáčí (`components/Wheel`), vlastní ikony techniky
-(`components/ContainerIcons`: vanový kontejner, abroll, auto s kontejnerem, minibagr – i jako volby ikony
-služby v CMS), auto s kontejnerem, které přijede do pruhu Výzva a v Postupu jede po lince podle scrollu,
-zkosený roh (`notch`) a červené rohy kolem fotky (`corner-marks`). Pohyb
-respektuje „omezit pohyb“. Úvodní fotka umí video na pozadí (pole Video na pozadí v bloku Úvodní fotka).
+**Značka** vychází ze skutečného auta klienta: žlutá kabina, tmavý žebrovaný kontejner a cedule KONTEJNERY
+úzkými verzálkami na dveřích.
+
+- **Barvy:** žlutá `brand` `#ffcb05` je barva ploch (tlačítka, kontejnery, Výzva), nikdy textu na bílé.
+  Asfaltová `ink` `#16191c` pro text a tmavé sekce, světle šedá betonu `surface` `#eef0f0`, bílá. Hranatě, bez
+  stínů; jediný přechod je v hero, kde se fotka vynořuje z tmavého podkladu.
+- **Písmo:** Sofia Sans Extra Condensed na nadpisy, ceny a telefon, Sofia Sans na text (OFL, variabilní,
+  `frontend/src/app/fonts`). Texty z CMS procházejí `lib/typography.ts` – jednopísmenné předložky nezůstávají
+  na konci řádku a číslo drží s jednotkou.
+- **Mřížka:** 12 sloupců v šířce 88rem. Každá stránka začíná stejně: bílý nadpis v prvních pěti
+  sloupcích na tmavém podkladu, ze kterého se vynořuje fotka nebo video až do kraje okna (`components/Hero`,
+  `hero-fade`). Stránka bez fotky v CMS dostane výchozí.
+- **Motivy:** logo je kontejner s nápisem COUFAL. Druhy odpadu jsou naložené kontejnery, náklad je fotka
+  (`components/LoadedContainers`). Auto (`components/Truck`) jede v Postupu podle scrollu a přijede do Výzvy,
+  v rohu patičky a formuláře se otáčí kolo (`components/Wheel`). Vlastní ikony techniky jsou v
+  `components/ContainerIcons` a dají se vybrat u služby v CMS. Pohyb respektuje „omezit pohyb“.
+
 Web nemá aktuality – kolekce Články je v administraci skrytá, šablona `/blog/<článek>` zůstává.
 
 Weby běží na sdíleném serveru u Forpsi (8 vCPU, 16 GB RAM) za centrální Caddy proxy z repozitáře
@@ -149,7 +159,7 @@ rozhraní (popisky polí formuláře, „Otevírací doba“, stránka 404).
 | **Stránky** | Název, adresa (`/` = úvod, `/o-nas`, `/o-nas/tym` …), stav, SEO a **bloky** shora dolů. Bloky se přidávají tlačítkem Vytvořit, řadí přetažením a mažou košem. Stránka ve stavu koncept nebo archiv na webu není. |
 | **Menu** | Odkazy v hlavičce a patičce: text, stránka (nebo jiný odkaz), zobrazit/skrýt, pořadí přetažením |
 | **Obsah** → Služby | Karta služby a její stránka `/sluzby/<adresa>`: ikona, fotka, text v Markdownu, body „Co zahrnuje“ |
-| **Obsah** → Provozovny | Sídlo a pobočky: adresa, mapa, telefon, e-mail, **otevírací doba** (řádky dny + čas), výzva na kartě. **E-mail provozovny určuje, kam chodí formuláře, které ji mají vybranou.** Telefon první provozovny je v mobilním menu. |
+| **Obsah** → Provozovny | Sídlo a pobočky: adresa, mapa, telefon, e-mail, **otevírací doba** (řádky dny + čas), výzva na kartě. **E-mail provozovny určuje, kam chodí formuláře, které ji mají vybranou.** Telefon první provozovny je v hlavičce, ve Výzvě a v patičce. |
 | **Obsah** → Články | Články pro blok „Výpis článků“ a stránky `/blog/<adresa>` |
 | **Obsah** → Bannery | Banner přes stránku (`features/promo-banner`), popis níže |
 
@@ -167,29 +177,28 @@ Komponenty jsou v `frontend/src/features/page-builder/blocks/`.
 
 | Blok | Co zobrazí |
 |---|---|
-| Úvodní fotka s nadpisem | Fotka přes celou šířku (3 výšky), nadpis, text, tlačítka. Stránka bez něj začíná tmavým pruhem s názvem. |
+| Úvodní fotka s nadpisem | Nadpis, text a tlačítka na tmavém podkladu, ze kterého se vynořuje fotka nebo video do kraje okna (3 výšky). Hlavní motiv fotky patří doprostřed nebo vpravo – levý okraj je pod textem. Stránka bez něj začíná stejně, se svým názvem a výchozí fotkou. |
 | Text | Nadpis a text v Markdownu, pod sebou nebo vedle sebe, pozadí, tlačítko, volitelně karta provozovny vedle |
-| Text s čísly | Text vlevo, velká čísla v barvě webu vpravo |
+| Text s čísly | Nadpis a text, pod nimi velká čísla (ceny) na boku tmavého kontejneru, vpravo tlačítko |
+| Ceník | Ceny ve skupinách vedle sebe na boku tmavého kontejneru: služba, cena a drobné upřesnění. „od“ před cenou se vypíše malým písmem. |
 | Přehled služeb | Karty z Obsah → Služby |
-| Fotodlaždice | Fotky s nadpisem a textem zadané přímo v bloku (řazení přetažením): text přes fotku, nebo karta s fotkou nahoře |
+| Fotodlaždice | Fotky s nadpisem a textem zadané přímo v bloku (řazení přetažením): naložené kontejnery (fotka odpadu jako náklad), text přes fotku, nebo karta s fotkou nahoře |
 | Fotka a text | Fotka vlevo nebo vpravo, nadpis, text, tlačítko, pozadí |
-| Tmavý pruh s výhodami | Tmavý pruh s fotkou v pozadí a odrážkami |
-| Postup (kroky) | Očíslované karty |
+| Tmavý pruh s výhodami | Fotka vlevo do kraje okna, vpravo text a odrážky na tmavém |
+| Postup (kroky) | Očíslované kroky pod silnicí, po které jede auto podle scrollu |
 | Časté dotazy | Rozbalovací otázky a odpovědi |
 | Provozovny | Karty provozoven s otevírací dobou a výzvou |
 | Kontaktní osoby | Kartičky lidí zadaných přímo v bloku (řazení přetažením): fotka nebo silueta muže či ženy, jméno, pozice, telefon, e-mail; pozadí. Řady se vyrovnávají podle počtu (5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3). |
 | Formulář | Formulář se zprávou na e-mail vybrané provozovny a její kontakty; kotva (`#formular`) pro tlačítka |
-| Výzva (barevný pruh) | Nadpis, text, tlačítko |
+| Výzva (barevný pruh) | Nadpis, text, tlačítko a velký telefon první provozovny |
 | Výpis článků | Všechny články, nebo zadaný počet |
 
 - **Nový typ bloku:** kolekce `block_<název>` v Directusu přidaná do vazby Many-to-Any pole
   `pages.blocks`, komponenta v `page-builder/blocks/`, větev ve `features/page-builder/index.tsx`
   a název kolekce v `BLOCK_COLLECTIONS` (`lib/directus/pages.ts`). Chybějící větev odhalí
   TypeScript. Nakonec `make cms-pull` a `make types`.
-- **Vzhled:** barva webu je škála `brand-*` (výchozí je Tailwind sky) a `on-brand` (text na ní)
-  v `@theme` v `frontend/src/app/globals.css`, spolu s tmavými `ink` / `ink-soft` a světlou
-  `surface`. Nový web je změní na jednom místě; jak dodržet kontrast, popisuje komentář tamtéž.
-  Písmo je systémové, vlastní se přidá přes `next/font/local`.
+- **Vzhled:** barvy (`brand`, `on-brand`, `ink`, `surface`), písma a velikosti nadpisů jsou v `@theme`
+  v `frontend/src/app/globals.css`; jak dodržet kontrast, popisuje komentář tamtéž.
 - **Pohyb:** plynulé scrollování (Lenis) a animace prvků při scrollu jsou v
   `components/ScrollEffects`. Animuje se prvek s atributem `data-reveal`. Položky mřížky navíc
   dostanou `style={revealDelay(index)}` z `lib/reveal.ts`, aby vyjížděly postupně. Úvodní fotka se
@@ -606,7 +615,7 @@ proměnnou repozitáře `PROJECT_SLUG`. V repozitáři šablony tedy běží jen
    `SITE_DOMAIN` a `DB_HOST_PORT` (unikátní na serveru). V `backup/crontab` zvol hodinu zálohy, kterou
    nepoužívá jiný web, a podle ní posuň cron v `backup-check.yml`.
 2. Vzhled a výchozí obsah klienta:
-   - barva webu (`brand-*`, `on-brand`) ve `frontend/src/app/globals.css`, favicon
+   - barva webu (`brand`, `on-brand`) ve `frontend/src/app/globals.css`, favicon
      `frontend/src/app/icon.svg`,
    - `cms/seed/content.mjs` a fotky a logo v `cms/seed/images/` (licence do `CREDITS.md`). Seed se
      nahraje při prvním nasazení do prázdného CMS, potom se obsah mění už jen v administraci,

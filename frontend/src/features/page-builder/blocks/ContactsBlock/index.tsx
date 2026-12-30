@@ -11,7 +11,7 @@ export function ContactsBlock({ block }: { block: BlockItems["block_contacts"] }
     <Section background={block.background}>
       {hasHeading && <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} tone={tone} />}
       {block.contacts.length > 0 && (
-        <div className={hasHeading ? "mt-14" : ""}>
+        <div className={hasHeading ? "mt-12" : ""}>
           <ContactCards contacts={block.contacts} tone={tone} />
         </div>
       )}

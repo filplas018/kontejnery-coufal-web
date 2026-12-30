@@ -6,11 +6,11 @@ import { useEffect } from "react";
 export const TRACK_SELECTOR = "[data-scroll-track]";
 
 /**
- * Pozice prvku v okně 0–1: 0 = horní hrana prvku právě vjíždí zespodu, 1 = horní hrana je ve 40 % výšky
- * okna (auto dojede, zatímco je silnice ještě dobře vidět).
+ * Pozice prvku v okně 0–1: 0 = horní hrana prvku je v 85 % výšky okna (auto se rozjede, až je silnice celá
+ * vidět), 1 = horní hrana je ve 25 % (auto dojede, zatímco jsou kroky pod silnicí na očích).
  */
 export function trackProgress(top: number, viewportHeight: number): number {
-  return Math.min(1, Math.max(0, (viewportHeight - top) / (viewportHeight * 0.6)));
+  return Math.min(1, Math.max(0, (viewportHeight * 0.85 - top) / (viewportHeight * 0.6)));
 }
 
 // Pohyb podle scrollu ve všech prohlížečích (CSS scroll-driven animations Firefox neumí): při scrollu

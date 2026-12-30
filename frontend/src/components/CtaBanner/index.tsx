@@ -1,38 +1,41 @@
 import { ButtonLink } from "@/components/ButtonLink";
-import { ContainerTruck } from "@/components/ContainerIcons";
 import { Container } from "@/components/Container";
-import { Wheel } from "@/components/Wheel";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Truck } from "@/components/Truck";
+import { phoneHref } from "@/lib/contact";
 
 type Props = {
   title?: string | null;
   text?: string | null;
   label?: string | null;
   href?: string | null;
+  /** Telefon první provozovny – většina lidí si kontejner objedná po telefonu. */
+  phone?: string | null;
 };
 
-// Výzva na konci stránky – červený pruh přes celou šířku. Dole silnice, po které přijede auto
-// s kontejnerem, když pruh vjede do obrazovky (truck-on-reveal v globals.css); v rohu kolo.
-export function CtaBanner({ title, text, label, href }: Props) {
+// Výzva na konci stránky: žlutý pruh s telefonem přes půl šířky. Vedle něj přijede auto s kontejnerem, když
+// pruh vjede do obrazovky (truck-on-reveal v globals.css) – jede po horní hraně tmavé patičky.
+export function CtaBanner({ title, text, label, href, phone }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-500 text-on-brand">
-      <Wheel corner="top-right" tone="brand" />
+    <section className="relative isolate overflow-hidden bg-brand text-on-brand">
       <Container className="pt-20 md:pt-24">
-        <div data-reveal>
-          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-3xl">
-              {title && <h2 className="display-heading text-3xl md:text-5xl">{title}</h2>}
-              {text && <p className="mt-6 text-lg leading-relaxed text-on-brand/85 md:text-xl">{text}</p>}
-            </div>
-            {label && href && (
-              <ButtonLink href={href} variant="dark" arrow className="justify-self-start lg:justify-self-end">
-                {label}
-              </ButtonLink>
-            )}
-          </div>
-          <div aria-hidden="true" className="relative mt-12 h-16">
-            <span className="absolute inset-x-0 bottom-3 border-t-2 border-dashed border-white/40" />
-            <ContainerTruck strokeWidth={1.5} className="truck-on-reveal absolute right-0 bottom-0 size-16 text-white" />
-          </div>
+        <SectionHeading title={title} text={text} tone="brand">
+          {label && href && (
+            <ButtonLink href={href} variant="dark" arrow>
+              {label}
+            </ButtonLink>
+          )}
+        </SectionHeading>
+        <div data-reveal className="mt-10 flex flex-wrap items-end justify-between gap-x-8 md:mt-14">
+          {phone && (
+            <a
+              href={phoneHref(phone)}
+              className="display-heading pb-10 text-[clamp(3rem,9vw,8.500rem)] whitespace-nowrap underline decoration-transparent decoration-[6px] underline-offset-8 transition-colors hover:decoration-ink focus-visible:outline-3 focus-visible:outline-ink md:pb-14"
+            >
+              {phone}
+            </a>
+          )}
+          <Truck className="truck-on-reveal ml-auto w-64 [--truck-cab:#fff] md:w-80 xl:w-96" />
         </div>
       </Container>
     </section>

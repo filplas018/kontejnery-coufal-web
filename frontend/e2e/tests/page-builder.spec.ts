@@ -84,7 +84,7 @@ test.describe("stránky skládané z bloků v CMS", () => {
 
     await nav.getByRole("link", { name: title }).click();
     await expect(page).toHaveURL(permalink);
-    // Stránka nezačíná úvodní fotkou → tmavý pruh s názvem stránky jako nadpis 1. úrovně
+    // Stránka nezačíná úvodní fotkou → hero s názvem stránky jako nadpis 1. úrovně a výchozí fotkou
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Blok textu z CMS" })).toBeVisible();
     await expect(page.locator("strong", { hasText: "tučným" })).toBeVisible();

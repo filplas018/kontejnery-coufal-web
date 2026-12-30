@@ -664,6 +664,66 @@
     "validation": null
   },
   {
+    "_syncId": "ff8acd16-9e4c-4309-a6e8-c601f690c832",
+    "action": "create",
+    "collection": "block_prices",
+    "fields": [
+      "*"
+    ],
+    "permissions": {},
+    "policy": "_sync_editor_policy",
+    "presets": null,
+    "validation": null
+  },
+  {
+    "_syncId": "d941a222-6811-4ca6-8973-77cf0234bafe",
+    "action": "delete",
+    "collection": "block_prices",
+    "fields": [
+      "*"
+    ],
+    "permissions": {},
+    "policy": "_sync_editor_policy",
+    "presets": null,
+    "validation": null
+  },
+  {
+    "_syncId": "765c0ca5-112c-48b9-a6f9-9d0e07d4f7d1",
+    "action": "read",
+    "collection": "block_prices",
+    "fields": [
+      "*"
+    ],
+    "permissions": {},
+    "policy": "_sync_editor_policy",
+    "presets": null,
+    "validation": null
+  },
+  {
+    "_syncId": "09cd04be-049e-4bff-a642-29966ac48a80",
+    "action": "update",
+    "collection": "block_prices",
+    "fields": [
+      "*"
+    ],
+    "permissions": {},
+    "policy": "_sync_editor_policy",
+    "presets": null,
+    "validation": null
+  },
+  {
+    "_syncId": "df2d74c6-14ac-4fb6-b92b-8ba75f27c95f",
+    "action": "read",
+    "collection": "block_prices",
+    "fields": [
+      "*"
+    ],
+    "permissions": {},
+    "policy": "_sync_web_reader_policy",
+    "presets": null,
+    "validation": null
+  },
+  {
     "_syncId": "035b62f6-ff71-486f-8cf6-8a94c6f32b4a",
     "action": "create",
     "collection": "block_services",

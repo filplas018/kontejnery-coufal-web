@@ -67,12 +67,14 @@ test.describe("obsah z Directusu", () => {
     );
   });
 
-  test("ceník: tabulka cen z Markdownu", async ({ page }) => {
+  test("ceník: ceny ve skupinách", async ({ page }) => {
     await page.goto("/cenik");
 
-    const prices = page.getByRole("main").getByRole("table");
-    await expect(prices.getByRole("row", { name: /Přistavení kontejneru/ })).toContainText("300 Kč");
-    await expect(prices.getByRole("row", { name: /Pronájem kontejneru/ })).toContainText("100 Kč za den");
+    const group = (title: string) =>
+      page.getByRole("main").locator("section section").filter({ has: page.getByRole("heading", { level: 3, name: title }) });
+    await expect(group("Kontejner")).toContainText(/Přistavení.*300\sKč/);
+    await expect(group("Kontejner")).toContainText(/Pronájem.*100\sKč.*za každý den/);
+    await expect(group("Doprava a stěhování")).toContainText(/Nákladní auto.*od 35\sKč.*za kilometr/);
   });
 
   test("kontakt: provozovna s otevírací dobou, výzvou s telefonem a fakturační údaje", async ({ page }) => {

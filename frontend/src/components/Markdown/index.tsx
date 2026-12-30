@@ -1,6 +1,8 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { tidyText } from "@/lib/typography";
+
 type Props = {
   content: string;
 };
@@ -20,7 +22,7 @@ export function Markdown({ content }: Props) {
   return (
     <div className="prose-content">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS} skipHtml>
-        {content}
+        {tidyText(content)}
       </ReactMarkdown>
     </div>
   );

@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 import type { LocationItem } from "@/lib/directus/collections";
 import { emailHref, phoneHref } from "@/lib/contact";
 
+const TONES = { light: "bg-white text-ink", surface: "bg-surface text-ink", dark: "bg-ink text-white" } as const;
+
 type Props = {
   location: LocationItem;
-  tone?: "light" | "dark";
+  /** Barva karty: light na šedém, surface na bílém, dark na obojím. */
+  tone?: keyof typeof TONES;
   /** Nadpis karty – bez něj se použije název provozovny. */
   title?: string;
   children?: ReactNode;
@@ -15,17 +18,17 @@ type Props = {
 // Adresa, telefon, e-mail a otevírací doba provozovny (Obsah → Provozovny v CMS).
 export function LocationCard({ location, tone = "light", title, children }: Props) {
   const dark = tone === "dark";
-  const muted = dark ? "text-white/70" : "text-ink/70";
-  const icon = `mt-0.5 size-5 shrink-0 ${dark ? "text-brand-400" : "text-brand-700"}`;
-  const link = `font-medium underline-offset-4 hover:underline ${dark ? "text-white" : "text-ink"}`;
+  const muted = dark ? "text-white/75" : "text-ink/75";
+  const icon = `mt-0.5 size-6 shrink-0 ${dark ? "text-brand" : "text-ink"}`;
+  const link = "font-semibold underline decoration-brand decoration-[3px] underline-offset-4 hover:decoration-current";
   const address = [location.street, location.city].filter(Boolean).join(", ");
 
   return (
-    <div data-reveal className={`border-t-4 border-brand-500 p-8 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}>
-      <h3 className="display-heading text-2xl">{title ?? location.name}</h3>
-      <ul className="mt-6 grid gap-4">
+    <div data-reveal className={`p-8 md:p-10 ${TONES[tone]}`}>
+      <h3 className="display-heading text-4xl">{title ?? location.name}</h3>
+      <ul className="mt-7 grid gap-5 text-lg">
         {address && (
-          <li className="flex gap-3">
+          <li className="flex gap-4">
             <MapPin aria-hidden="true" className={icon} />
             <span>
               <span className="sr-only">Adresa: </span>
@@ -40,7 +43,7 @@ export function LocationCard({ location, tone = "light", title, children }: Prop
           </li>
         )}
         {location.phone && (
-          <li className="flex gap-3">
+          <li className="flex gap-4">
             <Phone aria-hidden="true" className={icon} />
             <a href={phoneHref(location.phone)} className={link}>
               <span className="sr-only">Telefon: </span>
@@ -49,9 +52,9 @@ export function LocationCard({ location, tone = "light", title, children }: Prop
           </li>
         )}
         {location.email && (
-          <li className="flex gap-3">
+          <li className="flex gap-4">
             <Mail aria-hidden="true" className={icon} />
-            <a href={emailHref(location.email)} className={link}>
+            <a href={emailHref(location.email)} className={`${link} min-w-0 break-words`}>
               <span className="sr-only">E-mail: </span>
               {location.email}
             </a>
@@ -59,22 +62,22 @@ export function LocationCard({ location, tone = "light", title, children }: Prop
         )}
       </ul>
       {location.opening_hours && location.opening_hours.length > 0 && (
-        <div className="mt-6 border-t border-current/15 pt-6">
-          <p className="flex items-center gap-3 font-semibold">
-            <Clock aria-hidden="true" className={icon} />
-            Otevírací doba
-          </p>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 pl-8">
-            {location.opening_hours.map((row) => (
-              <div key={row.days} className="contents">
-                <dt className={muted}>{row.days}</dt>
-                <dd className="font-medium">{row.hours}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mt-7 flex gap-4 border-t border-current/20 pt-7 text-lg">
+          <Clock aria-hidden="true" className={icon} />
+          <div>
+            <p className="font-semibold">Otevírací doba</p>
+            <dl className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr] sm:gap-y-1.5">
+              {location.opening_hours.map((row) => (
+                <div key={row.days} className="contents">
+                  <dt className={muted}>{row.days}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       )}
-      {location.note && <p className={`mt-6 text-sm leading-relaxed ${muted}`}>{location.note}</p>}
+      {location.note && <p className={`mt-7 leading-relaxed ${muted}`}>{location.note}</p>}
       {children && <div className="mt-8">{children}</div>}
     </div>
   );

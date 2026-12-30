@@ -9,6 +9,7 @@ import type {
   BlockHero,
   BlockImageText,
   BlockLocation,
+  BlockPrice,
   BlockService,
   BlockStat,
   BlockStep,
@@ -29,6 +30,7 @@ export const BLOCK_COLLECTIONS = [
   "block_hero",
   "block_text",
   "block_stats",
+  "block_prices",
   "block_services",
   "block_tiles",
   "block_image_text",
@@ -65,6 +67,7 @@ export type BlockItems = {
   block_hero: WithImageUrls<BlockHero, "image" | "video">;
   block_text: Omit<BlockText, "location"> & { location: LocationItem | null };
   block_stats: BlockStat;
+  block_prices: BlockPrice;
   block_services: BlockService;
   block_tiles: Omit<BlockTile, "tiles"> & { tiles: TileItem[] };
   block_image_text: WithImageUrls<BlockImageText, "image">;

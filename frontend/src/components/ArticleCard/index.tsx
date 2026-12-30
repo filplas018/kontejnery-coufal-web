@@ -19,22 +19,22 @@ export function ArticleCard({ article }: Props) {
             alt=""
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition duration-500 group-hover:scale-[1.03]"
           />
         </Link>
       )}
-      <div className="flex-1 border-t-4 border-brand-500 p-7">
+      <div className="flex-1 p-7">
         {article.published_at && (
-          <time dateTime={article.published_at} className="text-sm font-medium text-brand-700">
+          <time dateTime={article.published_at} className="font-semibold text-ink/75">
             {formatDate(article.published_at)}
           </time>
         )}
-        <h3 className="mt-2 text-xl font-semibold">
-          <Link href={href} className="hover:underline">
+        <h3 className="display-heading mt-2 text-4xl">
+          <Link href={href} className="decoration-brand decoration-4 underline-offset-4 hover:underline">
             {article.title}
           </Link>
         </h3>
-        {article.perex && <p className="mt-3 leading-relaxed text-ink/70">{article.perex}</p>}
+        {article.perex && <p className="mt-3 leading-relaxed text-ink/75">{article.perex}</p>}
       </div>
     </article>
   );
