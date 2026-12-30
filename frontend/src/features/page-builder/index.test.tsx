@@ -24,6 +24,7 @@ vi.mock("./blocks/FormBlock", () => ({ FormBlock: stub("FormBlock") }));
 vi.mock("./blocks/HeroBlock", () => ({ HeroBlock: stub("HeroBlock") }));
 vi.mock("./blocks/ImageTextBlock", () => ({ ImageTextBlock: stub("ImageTextBlock") }));
 vi.mock("./blocks/LocationsBlock", () => ({ LocationsBlock: stub("LocationsBlock") }));
+vi.mock("./blocks/PricesBlock", () => ({ PricesBlock: stub("PricesBlock") }));
 vi.mock("./blocks/ServicesBlock", () => ({ ServicesBlock: stub("ServicesBlock") }));
 vi.mock("./blocks/StatsBlock", () => ({ StatsBlock: stub("StatsBlock") }));
 vi.mock("./blocks/StepsBlock", () => ({ StepsBlock: stub("StepsBlock") }));
@@ -47,6 +48,7 @@ describe("PageBlocks", () => {
       { id: 1, collection: "block_hero", item: { id: 1, title: "Hero", image: null, video: null } },
       { id: 2, collection: "block_text", item: { id: 1, title: "Text", location: null } },
       { id: 3, collection: "block_stats", item: { id: 1, title: "Čísla" } },
+      { id: 6, collection: "block_prices", item: { id: 1, title: "Ceník" } },
       { id: 4, collection: "block_services", item: { id: 1, title: "Služby" } },
       { id: 5, collection: "block_tiles", item: { id: 1, title: "Dlaždice", variant: "cards", tiles: [] } },
       { id: 7, collection: "block_image_text", item: { id: 1, title: "Fotka a text", image: null } },
@@ -68,6 +70,7 @@ describe("PageBlocks", () => {
       ["HeroBlock", "Hero"],
       ["TextBlock", "Text"],
       ["StatsBlock", "Čísla"],
+      ["PricesBlock", "Ceník"],
       ["ServicesBlock", "Služby"],
       ["TilesBlock", "Dlaždice"],
       ["ImageTextBlock", "Fotka a text"],
@@ -83,7 +86,7 @@ describe("PageBlocks", () => {
     ]);
   });
 
-  it("stránka začínající úvodní fotkou nemá navíc pruh s názvem stránky", () => {
+  it("stránka začínající úvodní fotkou nemá navíc hero s názvem stránky", () => {
     render(
       <PageBlocks
         page={page([
@@ -96,7 +99,7 @@ describe("PageBlocks", () => {
     expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
   });
 
-  it("stránka bez úvodní fotky na začátku dostane nahoře pruh s názvem stránky", () => {
+  it("stránka bez úvodní fotky na začátku dostane nahoře hero s názvem stránky a výchozí fotkou", () => {
     const { container } = render(
       <PageBlocks
         page={page([
@@ -107,6 +110,7 @@ describe("PageBlocks", () => {
     );
 
     const title = screen.getByRole("heading", { level: 1, name: "Kontakt" });
+    expect(container.querySelector("img")).toHaveAttribute("src", expect.stringContaining("fallback"));
     expect(title.compareDocumentPosition(screen.getByText("Text"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(renderedBlocks(container)).toEqual([
       ["TextBlock", "Text"],
@@ -126,7 +130,7 @@ describe("PageBlocks", () => {
     expect(renderedBlocks(container)).toEqual([["TextBlock", "Text"]]);
   });
 
-  it("stránka bez bloků zobrazí aspoň pruh s názvem", () => {
+  it("stránka bez bloků zobrazí aspoň hero s názvem", () => {
     render(<PageBlocks page={page([])} />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Kontakt" })).toBeInTheDocument();

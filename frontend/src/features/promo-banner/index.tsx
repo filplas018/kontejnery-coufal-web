@@ -21,8 +21,8 @@ const TITLE_ID = "promo-banner-title";
 // Motiv z CMS: pozadí panelu, barva textu a tlačítka (kontrast viz globals.css)
 const THEMES = {
   light: { panel: "bg-white text-ink", text: "text-ink/80", button: "primary" },
-  dark: { panel: "bg-ink text-white", text: "prose-on-dark text-white/80", button: "primary" },
-  brand: { panel: "bg-brand-500 text-on-brand", text: "prose-on-brand", button: "dark" },
+  dark: { panel: "bg-ink text-white", text: "prose-on-dark text-white/80", button: "primary-on-dark" },
+  brand: { panel: "bg-brand text-on-brand", text: "prose-on-brand", button: "dark" },
 } as const;
 
 const WIDTHS = { stacked: "max-w-lg", split: "max-w-3xl", image: "max-w-2xl" } as const;
@@ -48,7 +48,7 @@ export function PromoBanner({ banner, waitForConsent }: Props) {
       aria-labelledby={TITLE_ID}
       // Kolečko myši uvnitř banneru posouvá jeho obsah, ne stránku (Lenis)
       data-lenis-prevent
-      className={`promo-banner m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto border-0 bg-transparent p-0 shadow-2xl ${WIDTHS[banner.layout]}`}
+      className={`promo-banner m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto border-0 bg-transparent p-0 ${WIDTHS[banner.layout]}`}
       onCancel={(event) => {
         // Esc: zavře se přes dismiss(), aby si to prohlížeč zapamatoval a doběhla animace
         event.preventDefault();
@@ -65,7 +65,7 @@ export function PromoBanner({ banner, waitForConsent }: Props) {
         <button
           type="button"
           aria-label="Zavřít"
-          className="absolute top-0 right-0 z-10 bg-ink p-3 text-white transition-colors hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+          className="absolute top-0 right-0 z-10 bg-ink p-3 text-white transition-colors hover:bg-brand hover:text-on-brand focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-brand"
           onClick={dismiss}
         >
           <X aria-hidden="true" className="size-5" />
@@ -95,7 +95,7 @@ export function PromoBanner({ banner, waitForConsent }: Props) {
                 <BannerImage src={image} alt="" />
               ))}
             <div className="p-6 sm:p-8">
-              <h2 id={TITLE_ID} className="display-heading pr-10 text-2xl sm:text-3xl">
+              <h2 id={TITLE_ID} className="display-heading pr-10 text-4xl sm:text-5xl">
                 {banner.title}
               </h2>
               {banner.text && (

@@ -7,7 +7,7 @@ import { Section, toneOf } from "./index";
 describe("Section", () => {
   it("vykreslí obsah v sekci s kotvou pro odkazy", () => {
     const { container } = render(
-      <Section id="formular" background="dark" narrow>
+      <Section id="formular" background="dark">
         <p>Obsah sekce</p>
       </Section>,
     );
@@ -26,22 +26,21 @@ describe("Section", () => {
 
     expect(container.querySelector("section")).not.toHaveAttribute("id");
     expect(screen.getByText("Obsah sekce")).toBeInTheDocument();
-    expect(container.querySelector("svg")).toBeNull();
   });
 
+  // Podle pozadí předchozí sekce globals.css spojí dvojité odsazení do jednoho (section-stack)
   it.each([
-    ["dark", "text-brand-500/[0.14]"],
-    ["surface", "text-brand-500/[0.09]"],
-  ] as const)("kolo v rohu má na pozadí %s barvu %s a je skryté čtečkám", (background, toneClass) => {
+    ["dark", "dark"],
+    ["surface", "surface"],
+    [undefined, "white"],
+  ] as const)("pozadí %s je zapsané na sekci jako %s", (background, expected) => {
     const { container } = render(
-      <Section background={background} wheel="top-right">
+      <Section background={background}>
         <p>Obsah sekce</p>
       </Section>,
     );
 
-    const wheel = container.querySelector("svg");
-    expect(wheel).toHaveAttribute("aria-hidden", "true");
-    expect(wheel).toHaveClass(toneClass, "-right-40");
+    expect(container.querySelector("section")).toHaveAttribute("data-background", expected);
   });
 });
 

@@ -17,14 +17,21 @@ import { getSiteSettings } from "@/lib/directus/settings";
 import { getRuntimeEnv } from "@/lib/runtime-env";
 import { buildBusiness } from "@/lib/structured-data";
 
-// Archivo (OFL, soubor v app/fonts, latinka s českou diakritikou) – variabilní tloušťka i šířka; nadpisy
-// používají rozšířený řez (font-stretch v globals.css). Next.js ho servíruje z vlastní domény.
-const archivo = localFont({
-  src: "./fonts/Archivo-Variable.woff2",
-  variable: "--font-archivo",
+// Sofia Sans (text) a Sofia Sans Extra Condensed (nadpisy, ceny, telefon) – OFL, soubory v app/fonts,
+// latinka s českou diakritikou, variabilní tloušťka. Next.js je servíruje z vlastní domény.
+const sofiaSans = localFont({
+  src: "./fonts/SofiaSans-Variable.woff2",
+  variable: "--font-sofia-sans",
   display: "swap",
-  weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  weight: "1 1000",
+});
+const sofiaCondensed = localFont({
+  src: "./fonts/SofiaSansExtraCondensed-Variable.woff2",
+  variable: "--font-sofia-condensed",
+  display: "swap",
+  weight: "1 1000",
+  // Náhradní písmo je širší než úzké nadpisy – Arial Narrow v globals.css sedí lépe než dopočítaný Arial
+  adjustFontFallback: false,
 });
 
 // Animace při scrollu skrývají prvky jen s JavaScriptem a bez „omezit pohyb“ – třídu je nutné nastavit
@@ -45,7 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     // suppressHydrationWarning: skript níže přidá <html> třídu reveal-ready ještě před hydratací
-    <html lang="cs" suppressHydrationWarning className={archivo.variable}>
+    <html lang="cs" suppressHydrationWarning className={`${sofiaSans.variable} ${sofiaCondensed.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOTSTRAP }} />
         {/* Firma pro vyhledávače: sídlo = první provozovna, jako kontakty v hlavičce */}
@@ -67,11 +74,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader
           siteName={settings.site_name}
           logoUrl={settings.logo}
-          logoInvertedUrl={settings.logo_inverted}
           links={menus.header}
           ctaLabel={settings.header_cta_label ?? null}
           ctaUrl={settings.header_cta_url ?? null}
-          // Telefon v mobilním menu: první provozovna (pořadí v Obsah → Provozovny)
+          // Telefon v hlavičce: první provozovna (pořadí v Obsah → Provozovny)
           phone={locations[0]?.phone ?? null}
         />
         <main className="flex-1">{children}</main>

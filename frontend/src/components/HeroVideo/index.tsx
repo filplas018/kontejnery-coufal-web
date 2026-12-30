@@ -27,15 +27,16 @@ export function HeroVideo({ src }: { src: string }) {
         onPlaying={onPlaying}
         onPlay={onPlay}
         onPause={onPause}
-        className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000 ${started ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${started ? "opacity-100" : "opacity-0"}`}
       />
       <button
         type="button"
         onClick={toggle}
         aria-label={paused ? "Přehrát video na pozadí" : "Pozastavit video na pozadí"}
-        className="absolute right-5 bottom-5 z-10 inline-flex size-11 items-center justify-center border-2 border-white/50 text-white transition-colors hover:border-white hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 md:right-8 md:bottom-8"
+        // Na mobilu nahoře – dole přes video zasahuje text
+        className="absolute top-0 right-0 inline-flex size-12 items-center justify-center bg-ink/60 text-white transition-colors hover:bg-brand lg:top-auto lg:bottom-0 hover:text-on-brand focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-brand"
       >
-        {paused ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
+        {paused ? <Play aria-hidden="true" className="size-5" /> : <Pause aria-hidden="true" className="size-5" />}
       </button>
     </>
   );

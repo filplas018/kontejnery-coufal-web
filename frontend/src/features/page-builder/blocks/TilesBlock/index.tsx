@@ -8,14 +8,8 @@ export function TilesBlock({ block }: { block: BlockItems["block_tiles"] }) {
   const tone = toneOf(block.background);
   return (
     <Section background={block.background}>
-      <SectionHeading
-        eyebrow={block.eyebrow}
-        title={block.title}
-        text={block.text}
-        tone={tone}
-        align={block.variant === "overlay" ? "center" : "left"}
-      />
-      <div className="mt-14">
+      <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} tone={tone} />
+      <div className="mt-12 md:mt-16">
         <ImageTiles tiles={block.tiles} variant={block.variant} />
       </div>
     </Section>

@@ -9,8 +9,9 @@ import { Hero } from "@/components/Hero";
 import { InquirySection } from "@/components/InquirySection";
 import { INQUIRY_ANCHOR } from "@/components/InquirySection/anchor";
 import { Markdown } from "@/components/Markdown";
+import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ServiceGrid } from "@/components/ServiceGrid";
+import { ServiceList } from "@/components/ServiceList";
 import { StructuredData } from "@/components/StructuredData";
 import { getServiceBySlug, getServices } from "@/lib/directus/services";
 import { getSiteSettings } from "@/lib/directus/settings";
@@ -63,42 +64,42 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
         text={service.intro || service.summary}
         imageUrl={service.image}
         eyebrow={
-          <Link href="/sluzby" className="hover:text-white">
+          <Link href="/sluzby" className="underline-offset-4 hover:underline">
             ← Všechny služby
           </Link>
         }
       >
         {settings.service_cta_label && (
-          <ButtonLink href={`#${INQUIRY_ANCHOR}`} arrow>
+          <ButtonLink href={`#${INQUIRY_ANCHOR}`} variant="primary-on-dark" arrow>
             {settings.service_cta_label}
           </ButtonLink>
         )}
       </Hero>
 
-      <section className="py-24 md:py-32">
-        <Container className="grid gap-16 lg:grid-cols-[1fr_24rem] lg:gap-24">
-          <div data-reveal className="text-lg">
+      <Section>
+        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+          <div data-reveal className="text-lg text-ink/80 lg:col-span-7">
             {service.content && <Markdown content={service.content} />}
           </div>
           {service.highlights && service.highlights.length > 0 && (
-            <aside data-reveal className="self-start border-t-4 border-brand-500 bg-surface p-8">
+            <aside data-reveal className="self-start bg-surface p-8 md:p-10 lg:col-span-5">
               {settings.service_highlights_title && (
-                <h2 className="display-heading text-2xl">{settings.service_highlights_title}</h2>
+                <h2 className="display-heading text-4xl">{settings.service_highlights_title}</h2>
               )}
               <div className="mt-6">
                 <BulletList items={service.highlights.map((item) => item.text)} />
               </div>
             </aside>
           )}
-        </Container>
-      </section>
+        </div>
+      </Section>
 
       {otherServices.length > 0 && (
-        <section className="bg-white pb-24 md:pb-32">
+        <section className="bg-white pb-20 md:pb-28">
           <Container>
             <SectionHeading eyebrow={settings.service_other_eyebrow} title={settings.service_other_title} />
-            <div className="mt-12">
-              <ServiceGrid services={otherServices} />
+            <div className="mt-10">
+              <ServiceList services={otherServices} />
             </div>
           </Container>
         </section>

@@ -1,41 +1,50 @@
-import { ContainerTruck } from "@/components/ContainerIcons";
+import type { CSSProperties } from "react";
+
+import { Truck } from "@/components/Truck";
 import { revealDelay } from "@/lib/reveal";
+import { tidyText } from "@/lib/typography";
 
 type Props = {
   steps: { title: string; text: string }[];
 };
 
-// Postup (blok Postup): kroky za sebou spojené linkou, číslo v červeném čtverci – na počítači v jedné
-// řadě (do 4 kroků), na mobilu pod sebou se svislou linkou. Pod nimi silnice, po které jede auto
-// s kontejnerem podle toho, jak čtenář scrolluje (data-scroll-track, truck-along v globals.css).
+// Postup (blok Postup): nahoře silnice, po které jede auto podle toho, jak čtenář scrolluje
+// (data-scroll-track, truck-along v globals.css), pod ní kroky ve stejných sloupcích. Číslo kroku zežloutne,
+// když k němu auto dojede. Na mobilu jsou kroky pod sebou.
 export function ProcessSteps({ steps }: Props) {
   const columns = Math.min(steps.length, 4);
   return (
-    <div>
+    <div data-scroll-track style={{ "--steps": steps.length } as CSSProperties}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-28 [--truck-turns:3] [--truck-width:11rem] md:h-36 md:[--truck-turns:9] md:[--truck-width:16rem]"
+      >
+        <Truck className="truck-along absolute bottom-[5px] w-(--truck-width)" />
+        <span className="absolute inset-x-0 bottom-0 h-[5px] bg-ink" />
+      </div>
       <ol
-        className={`grid gap-y-10 ${columns === 4 ? "lg:grid-cols-4" : columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
+        className={`mt-10 grid gap-x-8 gap-y-10 ${columns === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}
       >
         {steps.map((step, index) => (
-          <li key={step.title} data-reveal style={revealDelay(index, columns)} className="relative pl-20 lg:pr-8 lg:pl-0">
-            {/* Spojovací linka k dalšímu kroku: na mobilu svislá, na počítači vodorovná */}
-            {index < steps.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute top-14 bottom-[-2.5rem] left-7 w-0.5 bg-ink/15 lg:top-7 lg:right-0 lg:bottom-auto lg:left-14 lg:h-0.5 lg:w-auto"
-              />
-            )}
-            <span className="display-heading absolute top-0 left-0 inline-flex size-14 items-center justify-center bg-brand-500 text-xl text-white tabular-nums lg:relative">
-              {String(index + 1).padStart(2, "0")}
+          <li
+            key={step.title}
+            data-reveal
+            style={revealDelay(index, columns)}
+            className="grid grid-cols-[3.5rem_1fr] items-start gap-x-5 lg:block"
+          >
+            <span
+              style={{ "--step": index } as CSSProperties}
+              className="step-marker display-heading inline-flex size-14 items-center justify-center text-4xl"
+            >
+              {index + 1}
             </span>
-            <h3 className="display-heading mt-0 text-xl lg:mt-7">{step.title}</h3>
-            <p className="mt-3 leading-relaxed text-ink/70">{step.text}</p>
+            <div className="lg:mt-6">
+              <h3 className="display-heading text-3xl md:text-4xl">{step.title}</h3>
+              <p className="mt-3 text-lg leading-relaxed text-ink/75">{tidyText(step.text)}</p>
+            </div>
           </li>
         ))}
       </ol>
-      <div aria-hidden="true" data-scroll-track className="pointer-events-none relative mt-16 h-14">
-        <span className="absolute inset-x-0 bottom-3 border-t-2 border-dashed border-ink/15" />
-        <ContainerTruck strokeWidth={1.5} className="truck-along absolute bottom-0 size-14 text-ink" />
-      </div>
     </div>
   );
 }

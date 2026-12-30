@@ -106,7 +106,7 @@ export interface BlockHero {
 	/** @required */
 	title: string;
 	text?: string | null;
-	/** @description Ideálně na šířku, alespoň 1920 px. Bez fotky = tmavý pruh. */
+	/** @description Ideálně na šířku, alespoň 1920 px. Hlavní motiv uprostřed nebo vpravo, levý okraj je pod textem. Bez fotky se použije výchozí. */
 	image?: DirectusFile | string | null;
 	/** @description Nepovinné. Krátké video bez zvuku (MP4 / H.264, 1280–1920 px na šířku, 8–15 s, do ~6 MB) hraje ve smyčce přes fotografii. Fotografie se ukáže, než se video načte, a místo videa návštěvníkům s omezeným pohybem nebo úsporou dat. */
 	video?: DirectusFile | string | null;
@@ -135,6 +135,16 @@ export interface BlockLocation {
 	/** @description Malý barevný text nad nadpisem */
 	eyebrow?: string | null;
 	title?: string | null;
+}
+
+export interface BlockPrice {
+	/** @primaryKey */
+	id: number;
+	/** @description Malý barevný text nad nadpisem */
+	eyebrow?: string | null;
+	title?: string | null;
+	text?: string | null;
+	groups?: Array<{ title: string; items: Array<{ name: string; price: string; detail: string }> }> | null;
 }
 
 export interface BlockService {
@@ -194,7 +204,7 @@ export interface BlockTile {
 	title?: string | null;
 	text?: string | null;
 	/** @required */
-	variant: 'overlay' | 'cards';
+	variant: 'containers' | 'overlay' | 'cards';
 	background?: 'white' | 'surface' | 'dark' | null;
 	tiles?: BlockTilesItem[] | string[];
 }
@@ -765,7 +775,7 @@ export interface PagesBlock {
 	/** @primaryKey */
 	id: number;
 	pages_id?: Page | string | null;
-	item?: BlockHero | BlockText | BlockStat | BlockService | BlockTile | BlockImageText | BlockFeatureBand | BlockStep | BlockFaq | BlockLocation | BlockContact | BlockForm | BlockCta | BlockArticle | string | null;
+	item?: BlockHero | BlockText | BlockStat | BlockPrice | BlockService | BlockTile | BlockImageText | BlockFeatureBand | BlockStep | BlockFaq | BlockLocation | BlockContact | BlockForm | BlockCta | BlockArticle | string | null;
 	collection?: string | null;
 	sort?: number | null;
 }
@@ -861,6 +871,7 @@ export interface Schema {
 	block_hero: BlockHero[];
 	block_image_text: BlockImageText[];
 	block_locations: BlockLocation[];
+	block_prices: BlockPrice[];
 	block_services: BlockService[];
 	block_stats: BlockStat[];
 	block_steps: BlockStep[];
@@ -918,6 +929,7 @@ export enum CollectionNames {
 	block_hero = 'block_hero',
 	block_image_text = 'block_image_text',
 	block_locations = 'block_locations',
+	block_prices = 'block_prices',
 	block_services = 'block_services',
 	block_stats = 'block_stats',
 	block_steps = 'block_steps',

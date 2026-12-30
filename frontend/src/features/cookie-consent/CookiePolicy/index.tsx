@@ -44,8 +44,8 @@ const COOKIES = [
 export function CookiePolicy({ gtmEnabled }: Props) {
   return (
     <section className="bg-white pb-20 text-ink md:pb-28">
-      <Container className="max-w-4xl">
-        <div className="prose-content text-lg text-ink/80">
+      <Container className="grid gap-x-8 lg:grid-cols-12">
+        <div className="prose-content text-lg text-ink/80 lg:col-span-8">
           <h2>Cookies</h2>
           {gtmEnabled ? (
             <>

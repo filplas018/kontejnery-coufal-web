@@ -12,6 +12,7 @@ import { FormBlock } from "./blocks/FormBlock";
 import { HeroBlock } from "./blocks/HeroBlock";
 import { ImageTextBlock } from "./blocks/ImageTextBlock";
 import { LocationsBlock } from "./blocks/LocationsBlock";
+import { PricesBlock } from "./blocks/PricesBlock";
 import { ServicesBlock } from "./blocks/ServicesBlock";
 import { StatsBlock } from "./blocks/StatsBlock";
 import { StepsBlock } from "./blocks/StepsBlock";
@@ -28,6 +29,8 @@ function renderBlock(block: PageBlock): ReactNode {
       return <TextBlock block={block.item} />;
     case "block_stats":
       return <StatsBlock block={block.item} />;
+    case "block_prices":
+      return <PricesBlock block={block.item} />;
     case "block_services":
       return <ServicesBlock block={block.item} />;
     case "block_tiles":
@@ -57,8 +60,8 @@ function renderBlock(block: PageBlock): ReactNode {
   }
 }
 
-// Stránka z CMS = bloky shora dolů. Hlavička je nad prvním blokem průhledná se světlým logem, proto
-// stránka bez úvodního bloku s fotkou dostane nahoře tmavý pruh se svým názvem.
+// Stránka z CMS = bloky shora dolů. Stránka bez úvodního bloku na začátku dostane hero se svým názvem
+// a výchozí fotkou (components/Hero).
 export function PageBlocks({ page }: { page: Page }) {
   const startsWithHero = page.blocks[0]?.collection === "block_hero";
   return (

@@ -6,7 +6,7 @@ import { trackProgress, useScrollMotion } from "./useScrollMotion";
 
 // jsdom nepočítá rozvržení – výšku stránky, scroll a pozici silnice řídí test
 let frames: FrameRequestCallback[] = [];
-let trackTop = 900;
+let trackTop = 750;
 
 function addTrack(): HTMLElement {
   const track = document.createElement("div");
@@ -29,7 +29,7 @@ const runFrames = () => {
 
 beforeEach(() => {
   frames = [];
-  trackTop = 900;
+  trackTop = 750;
   vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
   vi.stubGlobal("cancelAnimationFrame", vi.fn());
   vi.stubGlobal("innerHeight", 1000);
@@ -48,9 +48,9 @@ afterEach(() => {
 describe("trackProgress", () => {
   it.each([
     [1200, 0], // ještě pod oknem
-    [1000, 0], // právě vjíždí
-    [700, 0.5],
-    [400, 1], // ve 40 % výšky okna
+    [850, 0], // silnice je celá vidět, auto se rozjíždí
+    [550, 0.5],
+    [250, 1], // ve čtvrtině výšky okna
     [-300, 1], // už nad oknem
   ])("horní hrana %ipx v okně 1000px → %f", (top, progress) => {
     expect(trackProgress(top, 1000)).toBeCloseTo(progress);
@@ -77,7 +77,7 @@ describe("useScrollMotion", () => {
     expect(document.documentElement.style.getPropertyValue("--page-progress")).toBe("0");
     expect(Number(track.style.getPropertyValue("--track-progress"))).toBeCloseTo(1 / 6);
 
-    trackTop = 700;
+    trackTop = 550;
     scrollTo(1000);
     scrollTo(1000);
     expect(frames).toHaveLength(1);

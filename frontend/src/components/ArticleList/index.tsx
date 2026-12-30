@@ -10,10 +10,10 @@ type Props = {
 
 export function ArticleList({ articles, emptyText }: Props) {
   if (articles.length === 0) {
-    return emptyText ? <p className="text-lg text-ink/70">{emptyText}</p> : null;
+    return emptyText ? <p className="text-lg text-ink/75">{emptyText}</p> : null;
   }
   return (
-    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {articles.map((article, index) => (
         <li key={article.id} data-reveal style={revealDelay(index)}>
           <ArticleCard article={article} />

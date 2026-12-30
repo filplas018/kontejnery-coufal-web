@@ -9,7 +9,7 @@ export async function ArticlesBlock({ block }: { block: BlockItems["block_articl
   return (
     <Section>
       {(block.eyebrow || block.title) && (
-        <div className="mb-14">
+        <div className="mb-12">
           <SectionHeading eyebrow={block.eyebrow} title={block.title} />
         </div>
       )}

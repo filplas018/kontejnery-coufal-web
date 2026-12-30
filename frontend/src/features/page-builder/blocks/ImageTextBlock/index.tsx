@@ -9,12 +9,13 @@ export function ImageTextBlock({ block }: { block: BlockItems["block_image_text"
   return (
     <Section background={block.background}>
       <SplitFeature imageUrl={block.image} reverse={block.image_position === "right"}>
-        <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} tone={tone} />
-        {block.button_label && block.button_url && (
-          <ButtonLink href={block.button_url} variant={tone === "dark" ? "outline-light" : "primary"} arrow className="mt-10">
-            {block.button_label}
-          </ButtonLink>
-        )}
+        <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} tone={tone} stacked>
+          {block.button_label && block.button_url && (
+            <ButtonLink href={block.button_url} variant={tone === "dark" ? "outline-light" : "primary"} arrow>
+              {block.button_label}
+            </ButtonLink>
+          )}
+        </SectionHeading>
       </SplitFeature>
     </Section>
   );

@@ -14,6 +14,10 @@
     "options": {
       "choices": [
         {
+          "text": "Naložené kontejnery: fotka odpadu jako náklad",
+          "value": "containers"
+        },
+        {
           "text": "Text přes fotku",
           "value": "overlay"
         },

@@ -1,89 +1,78 @@
-import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { revealDelay } from "@/lib/reveal";
-
-import { Container } from "@/components/Container";
 import { HeroVideo } from "@/components/HeroVideo";
+import { revealDelay } from "@/lib/reveal";
+import { tidyText } from "@/lib/typography";
 
-/** Kotva hned za hero – na ni míří šipka dolů na úvodní fotce přes celou obrazovku. */
-export const CONTENT_ANCHOR = "obsah-stranky";
+import fallbackPhoto from "./fallback.jpg";
 
+// Výška hero na počítači a výška fotky nad textem na mobilu
 const SIZES = {
-  // Úvodní stránka – přes celou obrazovku se šipkou dolů
-  full: "min-h-svh pb-24 pt-36",
+  // Úvodní stránka – skoro celá obrazovka, zespodu vykukuje další sekce
+  full: { grid: "lg:min-h-[min(100svh-8.5rem,54rem)]", media: "h-[52svh] min-h-80 lg:h-auto", title: "text-hero" },
   // Hlavní stránky (Služby, Ceník, Kontakt, detail služby)
-  page: "min-h-[60svh] pb-20 pt-40 md:min-h-[68svh]",
-  // Nízký pruh (textové stránky, 404)
-  compact: "min-h-[22rem] pb-14 pt-36 md:min-h-[26rem] md:pb-16 md:pt-44",
-} as const;
-
-const TITLE_SIZES = {
-  full: "text-4xl sm:text-6xl lg:text-7xl",
-  page: "text-4xl sm:text-5xl lg:text-6xl",
-  compact: "text-3xl sm:text-4xl lg:text-5xl",
+  page: { grid: "lg:min-h-[34rem]", media: "h-[42svh] min-h-72 lg:h-auto", title: "text-title" },
+  // Nižší (textové stránky, 404)
+  compact: { grid: "lg:min-h-[24rem]", media: "h-[30svh] min-h-56 lg:h-auto", title: "text-title" },
 } as const;
 
 type Props = {
   title: string;
   text?: string | null;
   imageUrl?: string | null;
-  /** Video na pozadí přes fotku (bez zvuku, ve smyčce); fotka zůstává jako náhled a náhrada. */
+  /** Video přes fotku (bez zvuku, ve smyčce); fotka zůstává jako náhled a náhrada. */
   videoUrl?: string | null;
   size?: keyof typeof SIZES;
-  /** Malý text nad nadpisem (např. drobečková navigace). */
+  /** Odkaz zpět nebo datum nahoře. */
   eyebrow?: ReactNode;
-  /** Tlačítka pod textem. */
+  /** Tlačítka pod textem (na tmavém pozadí). */
   children?: ReactNode;
 };
 
-// Každá stránka začíná tmavým hero – průhledná hlavička nad ním má světlé logo (SiteHeader).
+// Začátek každé stránky: fotka nebo video se plynule vynořuje z tmavého podkladu (hero-fade v globals.css),
+// na počítači zleva za textem, na mobilu zespodu. Pod textem je přechod tak hustý, že je bílý text čitelný
+// s jakoukoliv fotkou z CMS, a zbytek fotky zůstává v plných barvách. Bez fotky v CMS se použije výchozí –
+// žádná stránka nezačíná prázdnou plochou.
 // Obsah vyjede postupně hned při načtení (CSS animace v globals.css, ne až po JavaScriptu).
 export function Hero({ title, text, imageUrl, videoUrl, size = "page", eyebrow, children }: Props) {
+  const { grid, media, title: titleSize } = SIZES[size];
   return (
-    <>
-      <section className={`relative isolate flex flex-col justify-end overflow-hidden bg-ink ${SIZES[size]}`}>
-        {(imageUrl || videoUrl) && (
-          <>
-            {imageUrl && (
-              <Image src={imageUrl} alt="" fill preload loading="eager" sizes="100vw" className="animate-hero-zoom -z-20 object-cover" />
-            )}
+    <section className="@container bg-ink text-white">
+      <div className={`relative grid lg:split-grid ${grid}`}>
+        <div className={`relative lg:absolute lg:inset-y-0 lg:right-0 lg:left-[calc(var(--panel)*0.5)] ${media}`}>
+          <div className="absolute inset-0 overflow-hidden">
+            <Image
+              src={imageUrl ?? fallbackPhoto}
+              // Výchozí fotka je v buildu, ne v Directusu – nemá presety šířek
+              unoptimized={!imageUrl}
+              alt=""
+              fill
+              preload
+              loading="eager"
+              sizes="(min-width: 1024px) 80vw, 100vw"
+              className="animate-hero-zoom object-cover"
+            />
             {videoUrl && <HeroVideo src={videoUrl} />}
-            {/* Ztmavení zdola a zleva – bílý text je čitelný na jakékoliv fotce z CMS */}
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 to-ink/25" />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-ink/80 via-ink/30 to-transparent" />
-          </>
-        )}
-        <Container>
-          {eyebrow && <div className="animate-reveal mb-6 text-sm font-semibold tracking-[0.14em] text-white/75 uppercase">{eyebrow}</div>}
-          <span aria-hidden="true" className="animate-reveal mb-7 block h-1.5 w-16 bg-brand-500" />
-          <h1 className={`animate-reveal display-heading max-w-5xl text-white ${TITLE_SIZES[size]}`}>{title}</h1>
+          </div>
+          {/* O pixel přes hranu fotky, jinak při výšce na zlomky pixelu (svh) prosvítá linka */}
+          <div aria-hidden="true" className="hero-fade pointer-events-none absolute top-0 right-0 -bottom-px -left-px lg:bottom-0" />
+        </div>
+        <div className="relative -mt-14 flex flex-col justify-end px-5 pb-12 sm:px-8 lg:mt-0 lg:pt-10 lg:pr-4 lg:pb-16 lg:pl-(--edge)">
+          {eyebrow && <div className="mb-auto pb-4 font-semibold lg:pb-8">{eyebrow}</div>}
+          <h1 className={`animate-reveal display-heading ${titleSize}`}>{tidyText(title)}</h1>
           {text && (
-            <p className="animate-reveal mt-7 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl" style={revealDelay(1, 4)}>
-              {text}
+            <p className="animate-reveal mt-6 max-w-[32rem] text-lg leading-relaxed text-white/90 md:text-xl md:leading-relaxed" style={revealDelay(1, 4)}>
+              {tidyText(text)}
             </p>
           )}
           {children && (
-            <div className="animate-reveal mt-10 flex flex-wrap gap-4" style={revealDelay(2, 4)}>
+            <div className="animate-reveal mt-8 flex flex-wrap gap-3" style={revealDelay(2, 4)}>
               {children}
             </div>
           )}
-          {size === "full" && (
-            <a
-              href={`#${CONTENT_ANCHOR}`}
-              aria-label="Posunout na obsah"
-              style={revealDelay(3, 4)}
-              className="animate-reveal mt-14 inline-flex size-12 items-center justify-center border-2 border-white/50 text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
-            >
-              <ArrowDown aria-hidden="true" className="size-5" />
-            </a>
-          )}
-        </Container>
-        {/* Červený pruh na spodní hraně – navazuje na linku nad nadpisem a odděluje hero od obsahu */}
-        <span aria-hidden="true" className="absolute bottom-0 left-0 h-2 w-[clamp(6rem,28vw,22rem)] bg-brand-500" />
-      </section>
-      {size === "full" && <div id={CONTENT_ANCHOR} />}
-    </>
+        </div>
+      </div>
+    </section>
   );
 }

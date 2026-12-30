@@ -1,8 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { revealDelay } from "@/lib/reveal";
-
 type Props = {
   imageUrl: string | null;
   /** Fotka vpravo místo vlevo. */
@@ -10,19 +8,16 @@ type Props = {
   children: ReactNode;
 };
 
-// Fotka a text vedle sebe (blok Fotka a text). Kolem fotky vykukují červené rohy (corner-marks v globals.css).
+// Fotka a text vedle sebe (blok Fotka a text): fotka sedm sloupců, text zbylých pět.
 export function SplitFeature({ imageUrl, reverse = false, children }: Props) {
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div className="grid items-center gap-x-8 gap-y-10 lg:grid-cols-12">
       {imageUrl && (
-        <div data-reveal className={`relative isolate p-3 ${reverse ? "lg:order-2" : ""}`}>
-          <span aria-hidden="true" className="corner-marks absolute inset-0 -z-10" />
-          <div className="relative aspect-4/3 overflow-hidden bg-surface">
-            <Image src={imageUrl} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
+        <div data-reveal className={`relative aspect-3/2 overflow-hidden bg-ink/10 lg:col-span-7 ${reverse ? "lg:order-2" : ""}`}>
+          <Image src={imageUrl} alt="" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
         </div>
       )}
-      <div data-reveal style={revealDelay(1)}>
+      <div className={`lg:col-span-5 ${reverse ? "lg:pr-8" : "lg:pl-8"}`}>
         {children}
       </div>
     </div>

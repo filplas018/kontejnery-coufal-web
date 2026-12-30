@@ -10,7 +10,7 @@ export async function ServicesBlock({ block }: { block: BlockItems["block_servic
   return (
     <Section background={block.background}>
       <SectionHeading eyebrow={block.eyebrow} title={block.title} text={block.text} tone={toneOf(block.background)} />
-      <div className="mt-14">
+      <div className="mt-12 md:mt-16">
         <ServiceGrid services={services} />
       </div>
     </Section>

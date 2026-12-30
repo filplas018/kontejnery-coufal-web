@@ -1,21 +1,26 @@
 import Image from "next/image";
 
+import { LoadedContainers } from "@/components/LoadedContainers";
 import { revealDelay } from "@/lib/reveal";
+import { tidyText } from "@/lib/typography";
 
 export type ImageTile = { id: number; title: string; text?: string | null; image: string | null };
-export type ImageTilesVariant = "overlay" | "cards";
+export type ImageTilesVariant = "containers" | "overlay" | "cards";
 
 type Props = {
   tiles: ImageTile[];
-  /** overlay = text přes fotku (do tmavé sekce), cards = fotka nad textem. */
+  /** containers = fotka jako náklad v kontejneru, overlay = text přes fotku, cards = fotka nad textem. */
   variant: ImageTilesVariant;
 };
 
 const SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 
-// Fotodlaždice z bloku Fotodlaždice v CMS – typy zákazníků, sortiment, reference…
+const VARIANTS = { containers: LoadedContainers, overlay: OverlayTiles, cards: CardTiles };
+
+// Fotodlaždice z bloku Fotodlaždice v CMS – druhy odpadu, typy zákazníků, sortiment, reference…
 export function ImageTiles({ tiles, variant }: Props) {
-  return variant === "overlay" ? <OverlayTiles tiles={tiles} /> : <CardTiles tiles={tiles} />;
+  const Tiles = VARIANTS[variant];
+  return <Tiles tiles={tiles} />;
 }
 
 /**
@@ -35,7 +40,7 @@ function overlaySpan(index: number, count: number): string {
 
 function OverlayTiles({ tiles }: { tiles: ImageTile[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+    <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
       {tiles.map((tile, index) => (
         <li
           key={tile.id}
@@ -49,16 +54,12 @@ function OverlayTiles({ tiles }: { tiles: ImageTile[] }) {
               alt=""
               fill
               sizes={SIZES}
-              className="-z-20 object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-90"
+              className="-z-20 object-cover transition duration-700 group-hover:scale-[1.03]"
             />
           )}
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 to-transparent" />
-          <span
-            aria-hidden="true"
-            className="mb-5 block h-1.5 w-12 bg-brand-500 transition-[width] duration-500 group-hover:w-20"
-          />
-          <h3 className="display-heading text-2xl text-white">{tile.title}</h3>
-          {tile.text && <p className="mt-3 max-w-md leading-relaxed text-white/80">{tile.text}</p>}
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/60 to-transparent" />
+          <h3 className="display-heading text-4xl text-white">{tile.title}</h3>
+          {tile.text && <p className="mt-3 max-w-md leading-relaxed text-white/85">{tidyText(tile.text)}</p>}
         </li>
       ))}
     </ul>
@@ -67,25 +68,22 @@ function OverlayTiles({ tiles }: { tiles: ImageTile[] }) {
 
 function CardTiles({ tiles }: { tiles: ImageTile[] }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {tiles.map((tile, index) => (
-        <li key={tile.id} data-reveal style={revealDelay(index)} className="group flex flex-col bg-white text-ink">
-          <div className="notch relative aspect-3/2 overflow-hidden bg-ink-soft">
+        <li key={tile.id} data-reveal style={revealDelay(index)} className="group">
+          <div className="relative aspect-3/2 overflow-hidden bg-ink-soft">
             {tile.image && (
               <Image
                 src={tile.image}
                 alt=""
                 fill
                 sizes={SIZES}
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-500 group-hover:scale-[1.03]"
               />
             )}
           </div>
-          <div className="flex-1 border-x border-b border-ink/10 p-7">
-            <span aria-hidden="true" className="block h-1.5 w-12 bg-brand-500" />
-            <h3 className="display-heading mt-5 text-2xl">{tile.title}</h3>
-            {tile.text && <p className="mt-3 leading-relaxed text-ink/70">{tile.text}</p>}
-          </div>
+          <h3 className="display-heading mt-6 text-4xl">{tile.title}</h3>
+          {tile.text && <p className="mt-3 leading-relaxed text-current/75">{tidyText(tile.text)}</p>}
         </li>
       ))}
     </ul>

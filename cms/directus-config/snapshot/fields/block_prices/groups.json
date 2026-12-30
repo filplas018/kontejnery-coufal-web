@@ -1,0 +1,124 @@
+{
+  "collection": "block_prices",
+  "field": "groups",
+  "meta": {
+    "collection": "block_prices",
+    "conditions": null,
+    "display": null,
+    "display_options": null,
+    "field": "groups",
+    "group": null,
+    "hidden": false,
+    "interface": "list",
+    "note": null,
+    "options": {
+      "addLabel": "Přidat skupinu",
+      "fields": [
+        {
+          "field": "title",
+          "meta": {
+            "field": "title",
+            "interface": "input",
+            "required": true,
+            "type": "string",
+            "width": "full"
+          },
+          "name": "Název skupiny",
+          "type": "string"
+        },
+        {
+          "field": "items",
+          "meta": {
+            "field": "items",
+            "interface": "list",
+            "options": {
+              "addLabel": "Přidat cenu",
+              "fields": [
+                {
+                  "field": "name",
+                  "meta": {
+                    "field": "name",
+                    "interface": "input",
+                    "required": true,
+                    "type": "string",
+                    "width": "half"
+                  },
+                  "name": "Služba",
+                  "type": "string"
+                },
+                {
+                  "field": "price",
+                  "meta": {
+                    "field": "price",
+                    "interface": "input",
+                    "note": "Např. 300 Kč nebo od 1 500 Kč",
+                    "required": true,
+                    "type": "string",
+                    "width": "half"
+                  },
+                  "name": "Cena",
+                  "type": "string"
+                },
+                {
+                  "field": "detail",
+                  "meta": {
+                    "field": "detail",
+                    "interface": "input",
+                    "note": "Malý text pod názvem, např. za kilometr",
+                    "required": false,
+                    "type": "string",
+                    "width": "full"
+                  },
+                  "name": "Upřesnění",
+                  "type": "string"
+                }
+              ],
+              "template": "{{name}} – {{price}}"
+            },
+            "required": true,
+            "type": "json",
+            "width": "full"
+          },
+          "name": "Ceny",
+          "type": "json"
+        }
+      ],
+      "template": "{{title}}"
+    },
+    "readonly": false,
+    "required": false,
+    "searchable": true,
+    "sort": 5,
+    "special": [
+      "cast-json"
+    ],
+    "translations": [
+      {
+        "language": "cs-CZ",
+        "translation": "Skupiny cen"
+      }
+    ],
+    "validation": null,
+    "validation_message": null,
+    "width": "full"
+  },
+  "schema": {
+    "data_type": "json",
+    "default_value": null,
+    "foreign_key_column": null,
+    "foreign_key_table": null,
+    "generation_expression": null,
+    "has_auto_increment": false,
+    "is_generated": false,
+    "is_indexed": false,
+    "is_nullable": true,
+    "is_primary_key": false,
+    "is_unique": false,
+    "max_length": null,
+    "name": "groups",
+    "numeric_precision": null,
+    "numeric_scale": null,
+    "table": "block_prices"
+  },
+  "type": "json"
+}

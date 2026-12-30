@@ -1,24 +1,29 @@
-import { revealDelay } from "@/lib/reveal";
+import { Price } from "@/components/Price";
+import { PriceContainer } from "@/components/PriceContainer";
+import { tidyText } from "@/lib/typography";
 
 type Props = {
   items: { value: string; label: string }[];
 };
 
-// Velká čísla v barvě webu nad černou linkou, pod nimi popisek (blok Text s čísly).
+// Velká čísla na boku kontejneru (blok Text s čísly), každé ve svém poli mezi žebry. Na mobilu řádky
+// jako v ceníku: popisek vlevo, číslo vpravo.
 export function Stats({ items }: Props) {
   return (
-    <dl className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
-      {items.map((item, index) => (
-        <div
-          key={`${item.value}-${item.label}`}
-          data-reveal
-          style={revealDelay(index, 2)}
-          className="flex flex-col-reverse border-t-2 border-ink pt-5"
-        >
-          <dt className="mt-3 max-w-60 leading-relaxed text-ink/70">{item.label}</dt>
-          <dd className="display-heading text-5xl text-brand-500 tabular-nums md:text-6xl">{item.value}</dd>
-        </div>
-      ))}
-    </dl>
+    <PriceContainer>
+      <dl className="container-ribs grid sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item) => (
+          <div
+            key={`${item.value}-${item.label}`}
+            className="flex items-center justify-between gap-5 px-5 py-5 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-3 sm:px-7 sm:py-9 lg:px-6 xl:px-8 xl:py-11"
+          >
+            <dt className="leading-snug text-balance text-white/80 sm:text-lg">{tidyText(item.label)}</dt>
+            <dd className="display-heading text-4xl text-brand sm:text-6xl lg:text-5xl xl:text-7xl">
+              <Price value={item.value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </PriceContainer>
   );
 }
